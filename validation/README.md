@@ -70,6 +70,15 @@ calibrate any estimator constant. The first run of P1 is kept and labeled
 discarded because it lacked the flags that print the memory breakdown. These logs are not anonymized:
 `summary.txt` contains the author's Linux home path on the test PC.
 
+## RTX 2060: partial offload with the current formula (2026-11-29)
+
+[`offload-2060-20261129/`](offload-2060-20261129/README.md) holds the RTX 2060 offload campaign: one control that fits
+(Qwen2.5-3B), the B001-R8/R9 model (Qwen2.5-7B Q4_K_M) at four contexts and a heavy offload (Qwen2.5-14B), on native
+Windows with llama.cpp b11889 CUDA. The predictions in `predicciones/` were written before measuring, with Jaull at commit
+`e6f2199`; the method and hypotheses are in [`preregistre-offload-2060.md`](../docs/TFG/preregistre-offload-2060.md).
+Paths under the user profile are written as `C:\Users\<user>`. One GPU on one day: it does not calibrate anything.
+**Status: predictions only, no measurement yet.**
+
 ## Retention policy
 
 - Keep one self-contained, validated bundle per scientifically distinct case
