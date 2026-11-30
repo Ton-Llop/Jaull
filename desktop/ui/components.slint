@@ -165,6 +165,9 @@ export component ChatInput inherits Rectangle {
     in-out property <string> text <=> input.text;
     callback send(string);
     callback edited();
+    // Bumping it puts the cursor in the box (the window's 'i' key).
+    in property <int> focus-request;
+    changed focus-request => { if (root.enabled) { input.focus(); } }
     height: clamp(input.preferred-height + 16px, 34px, 140px);
     border-radius: 4px;
     border-width: 1px;

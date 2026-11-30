@@ -3,14 +3,14 @@
 use std::io::{BufRead, BufReader};
 use std::process::Stdio;
 use std::rc::Rc;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use serde_json::Value;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::format::{gib, text, thousands, GIB};
-use crate::{jaull, AppWindow, Rec, Step};
+use crate::jaull::{self, Job};
+use crate::{AppWindow, Rec, Step};
 
 // The CLI values for each option, in the order the window lists them (the TUI's order).
 const USE_CASES: [&str; 6] =
@@ -21,22 +21,6 @@ const CONCURRENCY: [&str; 4] = ["single", "small", "medium", "large"];
 const DOCUMENT_SCALES: [&str; 4] = ["short", "medium", "long", "collection"];
 const COMMERCIAL: [&str; 4] = ["yes", "no", "no_preference", "not_sure"];
 const DOCUMENT_QA: i32 = 2;
-
-/// The search that is running, so Cancel can end it.
-#[derive(Default)]
-pub struct Search {
-    pub pid: Mutex<Option<u32>>,
-    cancelled: AtomicBool,
-}
-
-impl Search {
-    pub fn cancel(&self) -> bool {
-        let Some(pid) = *self.pid.lock().unwrap() else { return false };
-        self.cancelled.store(true, Ordering::SeqCst);
-        jaull::kill_tree(pid);
-        true
-    }
-}
 
 fn pick(options: &[&'static str], index: i32) -> &'static str {
     options[(index.max(0) as usize).min(options.len() - 1)]
@@ -76,7 +60,8 @@ fn answer_args(window: &AppWindow) -> Vec<String> {
     args
 }
 
-pub fn start_search(window: &AppWindow, search: &Arc<Search>) {
+/// `search` is the running search, so Cancel can end it.
+pub fn start_search(window: &AppWindow, search: &Arc<Job>) {
     let mut cmd = jaull::command();
     cmd.args(["recommend", "--json"]).args(answer_args(window));
     cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
@@ -93,8 +78,7 @@ pub fn start_search(window: &AppWindow, search: &Arc<Search>) {
     window.set_recs(ModelRc::from(Rc::new(VecModel::<Rec>::default())));
     window.set_selected(0);
     window.set_search_status("Checking this machine and preparing the search (about 15 s)…".into());
-    *search.pid.lock().unwrap() = Some(child.id());
-    search.cancelled.store(false, Ordering::SeqCst);
+    search.started(child.id());
 
     let stdout = child.stdout.take().expect("stdout is piped");
     let stderr = child.stderr.take().expect("stderr is piped");
@@ -134,8 +118,7 @@ pub fn start_search(window: &AppWindow, search: &Arc<Search>) {
         }
         let _ = child.wait();
         let last_error = errors.join().unwrap_or_default();
-        *search.pid.lock().unwrap() = None;
-        let cancelled = search.cancelled.load(Ordering::SeqCst);
+        let cancelled = search.ended();
         let _ = slint::invoke_from_event_loop(move || {
             let Some(window) = weak.upgrade() else { return };
             window.set_searching(false);

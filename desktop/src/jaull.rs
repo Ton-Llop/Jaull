@@ -1,7 +1,9 @@
 //! Starting the Python engine: one `python -m jaull <command>` process per action.
 
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::{Command, Output, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Mutex;
 
 use serde_json::Value;
 
@@ -40,6 +42,49 @@ pub fn kill_tree(pid: u32) {
     cmd.args(["/F", "/T", "/PID", &pid.to_string()]).stdout(Stdio::null()).stderr(Stdio::null());
     hide_console(&mut cmd);
     let _ = cmd.status();
+}
+
+/// A Jaull process the window can cancel: a search, a model start, a tool, a llama.cpp install.
+#[derive(Default)]
+pub struct Job {
+    pid: Mutex<Option<u32>>,
+    cancelled: AtomicBool,
+}
+
+impl Job {
+    pub fn started(&self, pid: u32) {
+        *self.pid.lock().unwrap() = Some(pid);
+        self.cancelled.store(false, Ordering::SeqCst);
+    }
+
+    /// The process ended; true when it ended because of `cancel`.
+    pub fn ended(&self) -> bool {
+        *self.pid.lock().unwrap() = None;
+        self.cancelled.load(Ordering::SeqCst)
+    }
+
+    pub fn running(&self) -> bool {
+        self.pid.lock().unwrap().is_some()
+    }
+
+    /// Ends the process tree; false when nothing was running.
+    pub fn cancel(&self) -> bool {
+        let Some(pid) = *self.pid.lock().unwrap() else { return false };
+        self.cancelled.store(true, Ordering::SeqCst);
+        kill_tree(pid);
+        true
+    }
+
+    /// Like `Command::output`, but `cancel` can end it: then it returns `None`.
+    pub fn output(&self, mut cmd: Command) -> std::io::Result<Option<Output>> {
+        let child = cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
+        self.started(child.id());
+        let out = child.wait_with_output();
+        if self.ended() {
+            return Ok(None);
+        }
+        out.map(Some)
+    }
 }
 
 /// Runs a command that prints one JSON document and waits for it.

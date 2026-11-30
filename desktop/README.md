@@ -69,9 +69,30 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    can reach it, then start it. A file whose quantization Jaull does not recognise is shown but
    cannot be started from here.
 7. **Advanced tools**: Scan (opens Hardware), Inspect, Estimate and Doctor, which run the CLI and
-   show its plain-text report.
+   show its plain-text report. **Cancel** ends a tool that takes long.
 8. **Free disk space**: the downloaded files and the evaluation logs with their sizes; **Remove**
    asks for confirmation on the same row. Saved results are never removed.
+
+Every page has a **Back** button, and the header has one too. Back first closes a question about
+removing a file, then cancels a search that is running, then goes to the previous page (from the
+chat, to the page that opened it). **Install llama.cpp** can be cancelled as well; nothing is
+installed then, though a temporary `.install-*` folder with the partial download may stay in
+Jaull's runtime folder.
+
+### Keys
+
+Vim-style keys, shown in the status line for each page. Letters and arrows only count when no text
+box has the focus, so typing never moves anything.
+
+| Key | What it does |
+|---|---|
+| `j` `k`, `↓` `↑` | Move in the list on the page: home menu, results, downloaded models, tools, files |
+| `g` `G`, `Home` `End` | First or last item |
+| `Enter` | The page's main button: open, continue, find, run a tool. It never starts or downloads a model |
+| `l`, `→` | Next page, never an action |
+| `h`, `←`, `Backspace`, `Esc` | Back. In a text box, `Esc` only leaves the box |
+| `i` | In the chat, put the cursor in the message box |
+| `d`, then `d` or `y` | In Free disk space, ask about the selected row, then remove it; `n` keeps it |
 
 The shark is the same four frames as the website's GIF (`ui/shark/`, 148×141, 140 ms each). Slint
 does not play GIFs, so a `Timer` changes frame and position; it exists only while a search is shown.
@@ -122,8 +143,9 @@ cargo run --release
 ```
 
 The executable is `desktop\target\release\jaull-desktop.exe`. It looks for Jaull in this order:
-the `JAULL_PYTHON` environment variable (a Python with Jaull installed), the repository's
-`.venv\Scripts\python.exe`, and `jaull` on `PATH`. `SLINT_BACKEND` can override the renderer.
+the `JAULL_PYTHON` environment variable (a Python with Jaull installed), the Python the installer
+puts next to the executable (`python\python.exe`), the repository's `.venv\Scripts\python.exe`, and
+`jaull` on `PATH`. `SLINT_BACKEND` can override the renderer.
 
 ## Measurements (one laptop, Ryzen 5 5500U, 2026-11-26)
 
@@ -159,6 +181,12 @@ character message followed by another one, with the first left out to fit an 8,1
 checked against a fake Jaull with slow steps, because a cached real search goes through them too fast
 to see. **Sharing on the local network was not tested**: it opens a port, and Windows may ask about
 the firewall.
+
+On 2026-11-30, with real key presses: the home menu, Advanced tools, results and downloaded models
+with `j`/`k`/`G`; a search started with `Enter` only; **Cancel** on a running Doctor (`Cancelled.`, no
+Python process left); `j` and `k` typed into a text box stay text, and `Esc` leaves the box; `d` then
+`n` in Free disk space; `i`, `Esc` and `h` in the chat, which went back to Set up a local server.
+Cancelling **Install llama.cpp** was not tried, because llama.cpp is already installed here.
 
 ## Not done
 

@@ -10,7 +10,8 @@ use serde_json::Value;
 use slint::{ComponentHandle, ModelRc, VecModel};
 
 use crate::format::{text, thousands};
-use crate::{jaull, AppWindow, Msg};
+use crate::jaull::{self, Job};
+use crate::{AppWindow, Msg};
 
 /// Where the chat sends its requests.
 #[derive(Clone)]
@@ -42,8 +43,7 @@ pub struct Server {
     /// The conversation sent with every message (role, content).
     pub history: Mutex<Vec<(String, String)>>,
     /// The `serve start` still downloading or starting, so it can be cancelled.
-    start_pid: Mutex<Option<u32>>,
-    start_cancelled: AtomicBool,
+    start: Job,
     /// Set once Jaull has planned the server: from then on llama-server may be up.
     launching: AtomicBool,
 }
@@ -169,8 +169,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
             return;
         }
     };
-    *server.start_pid.lock().unwrap() = Some(child.id());
-    server.start_cancelled.store(false, Ordering::SeqCst);
+    server.start.started(child.id());
     server.launching.store(false, Ordering::SeqCst);
     window.set_server_busy(true);
     window.set_server_starting(true);
@@ -204,8 +203,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
             }
         }
         let _ = child.wait();
-        *server.start_pid.lock().unwrap() = None;
-        let cancelled = server.start_cancelled.load(Ordering::SeqCst);
+        let cancelled = server.start.ended();
         if cancelled {
             // Ended halfway: a llama-server it had already launched must not stay behind.
             if server.launching.load(Ordering::SeqCst) || server.started_here.load(Ordering::SeqCst) {
@@ -243,10 +241,9 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
 
 /// Cancel: ends the `serve start` that is downloading or starting the model.
 pub fn cancel_start(window: &AppWindow, server: &Server) {
-    let Some(pid) = *server.start_pid.lock().unwrap() else { return };
-    server.start_cancelled.store(true, Ordering::SeqCst);
-    window.set_server_status("Cancelling…".into());
-    jaull::kill_tree(pid);
+    if server.start.cancel() {
+        window.set_server_status("Cancelling…".into());
+    }
 }
 
 pub fn stop_model(window: &AppWindow, server: &Arc<Server>) {
@@ -274,35 +271,37 @@ pub fn stop_model(window: &AppWindow, server: &Arc<Server>) {
 /// When the window closes: end a start that is still running, and stop a model this
 /// window started, so neither keeps gigabytes of memory busy. Other servers are left alone.
 pub fn shut_down(server: &Server) {
-    let starting = *server.start_pid.lock().unwrap();
-    if let Some(pid) = starting {
-        server.start_cancelled.store(true, Ordering::SeqCst);
-        jaull::kill_tree(pid);
-    }
-    let launched = starting.is_some() && server.launching.load(Ordering::SeqCst);
+    let starting = server.start.cancel();
+    let launched = starting && server.launching.load(Ordering::SeqCst);
     if launched || server.started_here.load(Ordering::SeqCst) {
         jaull::serve_stop();
     }
 }
 
 /// `jaull runtime install --backend <b>`: the pinned llama.cpp build, downloaded and checked.
-pub fn install_runtime(window: &AppWindow, backend: &str) {
+/// `job` lets Cancel end it.
+pub fn install_runtime(window: &AppWindow, job: &Arc<Job>, backend: &str) {
+    if job.running() {
+        return;
+    }
     window.set_runtime_installing(true);
     window.set_server_status(format!("Installing llama.cpp ({backend})… a few hundred MB.").into());
     let mut cmd = jaull::command();
     cmd.args(["runtime", "install", "--backend", backend]).env("NO_COLOR", "1");
     let weak = window.as_weak();
+    let job = Arc::clone(job);
     std::thread::spawn(move || {
-        let result = cmd.output();
+        let result = job.output(cmd);
         let _ = slint::invoke_from_event_loop(move || {
             let Some(window) = weak.upgrade() else { return };
             window.set_runtime_installing(false);
             match result {
-                Ok(out) if out.status.success() => {
+                Ok(None) => window.set_server_status("llama.cpp install cancelled. Nothing was installed.".into()),
+                Ok(Some(out)) if out.status.success() => {
                     window.set_runtime_backend("".into());
                     window.set_server_status("llama.cpp is installed. Start the model again.".into());
                 }
-                Ok(out) => {
+                Ok(Some(out)) => {
                     let err = String::from_utf8_lossy(&out.stderr);
                     window.set_server_status(format!("Could not install llama.cpp: {}", jaull::strip_ansi(err.trim())).into());
                 }

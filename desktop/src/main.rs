@@ -35,7 +35,9 @@ fn main() -> Result<(), slint::PlatformError> {
         std::env::set_var("SLINT_BACKEND", "winit-software");
     }
     let window = AppWindow::new()?;
-    let search = Arc::new(search::Search::default());
+    let search = Arc::new(jaull::Job::default());
+    let tool = Arc::new(jaull::Job::default());
+    let install = Arc::new(jaull::Job::default());
     let server = Arc::new(server::Server::default());
     let turn = Arc::new(chat::Turn::default());
 
@@ -75,7 +77,12 @@ fn main() -> Result<(), slint::PlatformError> {
     on!(on_cancel_start, |w| server::cancel_start(&w, &s));
     let s = Arc::clone(&server);
     on!(on_stop_model, |w| server::stop_model(&w, &s));
-    on!(on_install_runtime, |w, backend| server::install_runtime(&w, &backend));
+    let j = Arc::clone(&install);
+    on!(on_install_runtime, |w, backend| server::install_runtime(&w, &j, &backend));
+    let j = Arc::clone(&install);
+    on!(on_cancel_install, |_w| {
+        j.cancel();
+    });
 
     let (s, t) = (Arc::clone(&server), Arc::clone(&turn));
     on!(on_send, |w, message| chat::send(&w, &s, &t, &message));
@@ -86,14 +93,22 @@ fn main() -> Result<(), slint::PlatformError> {
     on!(on_refresh_storage, |w| storage::refresh(&w));
     on!(on_remove_model, |w, repo, filename| storage::remove(&w, vec![repo.to_string(), filename.to_string()]));
     on!(on_remove_logs, |w| storage::remove(&w, vec!["--evaluation-logs".to_string()]));
-    on!(on_run_tool, |w, tool, repo, quant, context| tools::run_tool(&w, tool, &repo, &quant, &context));
+    let j = Arc::clone(&tool);
+    on!(on_run_tool, |w, which, repo, quant, context| tools::run_tool(&w, &j, which, &repo, &quant, &context));
+    let j = Arc::clone(&tool);
+    on!(on_cancel_tool, |_w| {
+        j.cancel();
+    });
 
     hardware::start_scan(&window);
     server::check_server(&window, &server);
     let result = window.run();
-    // Closing the window must not leave a search running in the background, a download or
-    // start half done, nor a model this window started holding gigabytes of memory.
+    // Closing the window must not leave a search, a tool or an install running in the
+    // background, a download or start half done, nor a model this window started holding
+    // gigabytes of memory.
     search.cancel();
+    tool.cancel();
+    install.cancel();
     server::shut_down(&server);
     result
 }
