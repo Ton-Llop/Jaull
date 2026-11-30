@@ -1,0 +1,7 @@
+id,repo,quant,ctx
+C0,Qwen/Qwen2.5-3B-Instruct-GGUF,Q4_K_M,4096
+O1,bartowski/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,4096
+O2,bartowski/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,8192
+O3,bartowski/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,16384
+O4,bartowski/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,32768
+O5,bartowski/Qwen2.5-14B-Instruct-GGUF,Q4_K_M,4096

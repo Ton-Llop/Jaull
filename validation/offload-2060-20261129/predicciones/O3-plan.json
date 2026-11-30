@@ -1,0 +1,4 @@
+{
+  "refused": "ServerSizingError",
+  "message": "The model does not fit for serving 1 user on this machine, even with 4096 tokens of context. Try a smaller quantization or model."
+}

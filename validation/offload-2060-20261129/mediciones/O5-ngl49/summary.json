@@ -1,0 +1,31 @@
+{
+  "case": "O5",
+  "ngl": "49",
+  "ctx": 4096,
+  "fill": false,
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-server.exe --model C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\bartowski\\Qwen2.5-14B-Instruct-GGUF\\Qwen2.5-14B-Instruct-Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 49 -np 1 -lv 4 --host 127.0.0.1 --port 18080",
+  "free_vram_before_mib": 5682,
+  "available_ram_before_mib": 9467,
+  "healthy": false,
+  "exit_code_during_load": 1,
+  "final_exit_code": 1,
+  "stopped_for_ram": true,
+  "offloaded": "49/49",
+  "memory_lines": [
+    "0.00.535.622 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |",
+    "0.00.535.629 I common_memory_breakdown_print: |   - CUDA0 (RTX 2060)   |  6143 = 5103 + (9041 =  8148 +     768 +     125) +       -8000 |",
+    "0.00.535.629 I common_memory_breakdown_print: |   - Host               |                  461 =   417 +       0 +      44                |",
+    "0.00.556.022 I common_params_fit_impl: projected to use 9041 MiB of device memory vs. 5103 MiB of free device memory",
+    "0.01.750.886 I load_tensors:   CPU_Mapped model buffer size =   417.66 MiB",
+    "0.01.750.887 I load_tensors:        CUDA0 model buffer size =  8148.38 MiB"
+  ],
+  "min_available_ram_mib": 995,
+  "max_server_private_mib": 8749,
+  "max_vram_used_mib": 5481,
+  "min_vram_free_mib": 465,
+  "timeline": [
+    "    0.1s server started",
+    "   24.8s never healthy",
+    "   25.8s server stopped"
+  ]
+}

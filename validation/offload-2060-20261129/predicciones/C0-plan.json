@@ -1,0 +1,59 @@
+{
+  "alias": "Qwen2.5-3B-Instruct-GGUF",
+  "backend": "cuda",
+  "build": "b11889",
+  "server_binary": "llama-server.exe",
+  "load_mode": "dio",
+  "sleep_idle_seconds": null,
+  "prompt_cache_bytes": 7265453671,
+  "sizing": {
+    "parallel": 1,
+    "context_per_user": 4096,
+    "total_context": 4096
+  },
+  "context_limit_per_user": 32768,
+  "launch_flags": {
+    "--model": "Qwen2.5-3B-Instruct-GGUF.Q4_K_M.gguf",
+    "--ctx-size": "4096",
+    "--n-gpu-layers": "-1",
+    "--device": "CUDA0"
+  },
+  "launch_reasons": [
+    "Model fits in VRAM (comfortable); using --n-gpu-layers -1 (all).",
+    "Prompt-token batching uses the llama.cpp runtime default. The estimate's sequence batch size is not a --batch-size token limit."
+  ],
+  "launch_warnings": [
+    "Local tensor refinement not applied: Runtime build is not verified."
+  ],
+  "hardware_fit": {
+    "mode": "gpu_resident",
+    "memory_topology": "discrete_memory",
+    "weights_bytes": 2104932768,
+    "kv_cache_bytes": 150994944,
+    "overhead_bytes": 268435456,
+    "device_reserve_bytes": 1073741824,
+    "ram_reserve_bytes": 0,
+    "safety_margin_bytes": 0,
+    "available_vram_bytes": 5527187456,
+    "available_ram_bytes": 10682834944,
+    "gpu_required_bytes": 3598104992,
+    "gpu_weight_bytes": 2104932768,
+    "gpu_overhead_bytes": 268435456,
+    "gpu_safety_margin_bytes": 0,
+    "ram_required_bytes": 0,
+    "ram_weight_bytes": 0,
+    "ram_overhead_bytes": 0,
+    "ram_safety_margin_bytes": 0,
+    "gpu_kv_cache_bytes": 150994944,
+    "ram_kv_cache_bytes": 0,
+    "gpu_transformer_blocks": 36,
+    "total_transformer_blocks": 36,
+    "placement_method": "transformer_blocks",
+    "offload_diagnostics": null,
+    "non_block_placement_bounds": null,
+    "reason": "Weights, KV cache, overhead, reserve, and margin fit in VRAM.",
+    "warnings": [],
+    "gpu_physical_bytes": 2524363168,
+    "ram_physical_bytes": 0
+  }
+}
