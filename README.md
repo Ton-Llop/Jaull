@@ -120,7 +120,7 @@ not signed, so Windows SmartScreen warns when you run it by hand ("More info" > 
 llama.cpp is not included: when a model needs it, the app offers **Install llama.cpp**.
 
 A release is built by GitHub Actions ([`release.yml`](.github/workflows/release.yml)) when a tag
-like `v0.1.0` is pushed. To build the installer yourself you need [Rust](https://rustup.rs/)
+like `v0.2.0` is pushed. To build the installer yourself you need [Rust](https://rustup.rs/)
 (MSVC toolchain), [uv](https://docs.astral.sh/uv/) and Inno Setup 6
 (`winget install JRSoftware.InnoSetup`):
 

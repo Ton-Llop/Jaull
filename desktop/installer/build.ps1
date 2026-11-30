@@ -2,7 +2,7 @@
 # uv.lock pins, packed with Inno Setup. Run from anywhere:
 #   powershell -ExecutionPolicy Bypass -File desktop\installer\build.ps1
 # Needs: Rust (cargo), uv, and Inno Setup 6 (ISCC.exe). Output: desktop\target\installer\Jaull-Setup-<version>.exe
-param([string]$PythonVersion = '3.12', [string]$Version = '0.1.0')
+param([string]$PythonVersion = '3.12', [string]$Version = '0.2.0')
 $ErrorActionPreference = 'Stop'
 $desktop = Split-Path -Parent $PSScriptRoot
 $repo = Split-Path -Parent $desktop
