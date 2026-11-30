@@ -18,21 +18,48 @@ targeta (model + context + còmput, línia `memory breakdown`), i «Host», el q
   que hagués generat o no és UNVERIFIED.
 - **`serve start` rebutja O1 a O5** (codi 6), com estava previst: només serveix models sencers a la GPU o a la CPU.
 - **El full offload del 7B (`-ngl 29`) arrenca als quatre contextos**, de 4.096 a 32.768. A O1 i O2 hi cap de debò
-  (618 i 807 MiB lliures): són falsos negatius de `--device gpu` a nivell 2 i 3. A O3 i sobretot a O4 **no hi cap**: llama.cpp
+  (807 i 618 MiB lliures): són falsos negatius de `--device gpu` a nivell 2 i 3. A O3 i sobretot a O4 **no hi cap**: llama.cpp
   projecta 5.219 i 6.131 MiB amb 5.103 lliures, i arrenca igualment perquè el driver de Windows desborda la part que falta a
   la memòria del sistema.
 - **La prudència costa velocitat:** a `llama-bench`, `tg128` amb `-ngl 29` és 1,9 a 4,6 vegades el del `-ngl` de Jaull, i
   `pp512`, 1,2 a 1,6 vegades. Aquest benchmark fa servir context 640, on el 29 hi cap; al context real d'O3 i O4 no hi cap,
   i a O4 amb el context ple el 29 genera a 15,7 tok/s, gairebé com el de Jaull.
 - **Nivell 3:** el 29 aguanta 512 tokens amb el context ple al 86 % als quatre contextos del 7B, sense cap error de memòria.
-- **L'estimació de VRAM a la GPU és bona:** l'error va de −344 (C0) a +7 MiB (O2). H3 («sempre sobreestima») no es compleix
-  per 7 MiB a O2.
+- **Amb la mateixa col·locació que va fer servir llama.cpp, Jaull sobreestima la VRAM de la GPU entre 222 i 336 MiB i es queda
+  curt a la RAM de Host entre 211 i 300 MiB; el total encerta, entre −9 i +77 MiB** (CALCULAT a posteriori, vegeu «Mateixa
+  col·locació»). La diferència és on van els embeddings: Jaull els compta a la GPU a propòsit, per anar segur, i llama.cpp
+  els deixa a la CPU.
+- **La taula d'error del preregistre no mesura l'error de Jaull.** Compara la VRAM que Jaull calcula per als blocs del seu
+  `hardware_fit` (23 a O1) amb la que fa servir llama.cpp amb el `-ngl` que Jaull emet, que hi posa 1 o 2 blocs més. Per això
+  H3, puntuada tal com es va preregistrar, surt «no complerta per 7 MiB», i aquests 7 MiB no són una mesura de res.
 
 ## Ha encertat Jaull?
 
+### Resum
+
+Amb el criteri de marge de les altres campanyes: amb el `-ngl` que emet Jaull, la configuració arrenca, genera i deixa almenys
+1.024 MiB de VRAM lliures després de carregar.
+
+| Cas | Model | Context | `-ngl` de Jaull | VRAM lliure després de carregar (MES.) | Ha encertat? |
+|---|---|---:|---:|---:|:-:|
+| C0 | Qwen2.5-3B Q4_K_M | 4.096 | −1 (tot) | 3.245 | ✅ |
+| O1 | Qwen2.5-7B Q4_K_M | 4.096 | 26 | 1.175 | ✅ |
+| O2 | Qwen2.5-7B Q4_K_M | 8.192 | 25 | 1.133 | ✅ |
+| O3 | Qwen2.5-7B Q4_K_M | 16.384 | 22 | 1.324 | ✅ |
+| O4 | Qwen2.5-7B Q4_K_M | 32.768 | 19 | 1.382 | ✅ |
+| O5 | Qwen2.5-14B Q4_K_M | 4.096 | 20 | — | parat per RAM |
+| **Encerts** | | | | | **5 de 5 avaluables** |
+
+O5 no té veredicte: la GPU hi cabia, però la RAM del sistema va baixar a 387 MiB i la tirada es va parar abans de generar.
+Amb aquest mateix criteri, el `insufficient` de `--device gpu` al full offload d'O1 i O2 també és correcte (hi queden 807 i
+618 MiB, per sota de 1.024). Que el full offload hi arrenqui i aguanti el nivell 3 és el que el fa fals negatiu als nivells
+2 i 3, no al de marge.
+
 ### El `-ngl` de Jaull
 
-Una tirada per cas. **Previst a GPU** és el `gpu_physical_bytes` de Jaull (pesos + KV + overhead, sense la reserva).
+Una tirada per cas. **Previst a GPU** és pesos + KV + overhead que Jaull posa a la GPU per als blocs del seu `hardware_fit`
+(és `gpu_required_bytes` menys la reserva de 1.024 MiB; el camp `gpu_physical_bytes` surt buit quan hi ha offload).
+Aquesta columna i la d'error són les del preregistre, i **no comparen la mateixa col·locació** (vegeu «Mateixa col·locació»).
 **Lliure** és la VRAM lliure de `nvidia-smi` 2 s després de `/health` ok. **Arrenca** vol dir `/health` ok i 32 tokens generats.
 
 | Cas | Model, context | `-ngl` | `offloaded` | Previst a GPU (CALC.) | CUDA0 (MES.) | Error | Lliure (MES.) | Arrenca? |
@@ -50,8 +77,37 @@ Una tirada per cas. **Previst a GPU** és el `gpu_physical_bytes` de Jaull (peso
   carrega amb mmap.
 - La línia `projected to use ... vs 5103 MiB of free device memory` de llama.cpp dona sempre 5.103 MiB lliures, mentre que
   `nvidia-smi` en dona entre 5.404 i 5.697 abans d'arrencar (MESURAT). La diferència no s'ha investigat.
-- La línia `offloaded` coincideix amb el `-ngl` que emet Jaull, no amb els blocs que diu que hi posa (23 blocs a O1, però
-  26/29). Malgrat això, la VRAM prevista encaixa amb la mesurada.
+- El `-ngl` que emet Jaull no és el nombre de blocs del `hardware_fit` (23 blocs a O1, `-ngl 26`). Està fet així: el
+  `hardware_fit` reparteix en blocs de transformer, i la política de llançament (`src/jaull/runtime/llama_cpp_launch_policy.py`)
+  tria el nombre per a llama.cpp amb un pressupost propi. El mateix fitxer diu que les dues xifres no fan servir la mateixa
+  unitat ni s'espera que coincideixin, i un test d'arquitectura impedeix que la política llegeixi els blocs del `hardware_fit`.
+- Amb `-ngl N`, llama.cpp posa a la GPU N − 1 blocs i la capa de sortida, i deixa els embeddings a la CPU (MESURAT: a O1 el KV
+  de CUDA0 és de 200 MiB, 25 capes de 8 MiB; amb el full offload queden 292 MiB de pesos a `CPU_Mapped`). A O1 a O5 això dona
+  1 o 2 blocs més que el `hardware_fit`.
+
+### Mateixa col·locació
+
+CALCULAT a posteriori, no preregistrat. S'apliquen els components del mateix informe de Jaull (pes per bloc, pesos que no són
+de cap bloc, KV per capa i overhead) a la col·locació que va fer llama.cpp, amb el nombre de blocs llegit del seu KV a CUDA0.
+Les regles són les de Jaull: els pesos que no són de cap bloc (639 MiB al 7B, 904 al 14B) i l'overhead de GPU van a la GPU.
+L'overhead no es reparteix de nou per a la col·locació nova, de manera que és una aproximació. **A aquesta taula l'error és
+Jaull menys la mesura** (positiu: Jaull en preveu més), al revés que a la taula del preregistre. Es refà amb
+`python3 scripts/offload-2060/same_placement.py`.
+
+| Cas | Blocs (`hardware_fit`) | Blocs (llama.cpp) | GPU: Jaull | GPU: CUDA0 | Error | Host: Jaull | Host | Error | Total: error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| O1 | 23 | 25 | 4.473 | 4.137 | +336 | 474 | 774 | −300 | +35 |
+| O2 | 22 | 24 | 4.512 | 4.213 | +299 | 658 | 944 | −286 | +13 |
+| O3 | 20 | 21 | 4.373 | 4.060 | +313 | 1.245 | 1.504 | −259 | +54 |
+| O4 | 17 | 18 | 4.417 | 4.195 | +222 | 2.097 | 2.328 | −231 | −9 |
+| O5 | 18 | 19 | 4.354 | 4.067 | +287 | 5.241 | 5.452 | −211 | +77 |
+
+- **A la GPU, Jaull sobreestima entre 222 i 336 MiB:** és el costat prudent. Amb aquesta comparació, H3 es compliria, però no
+  és la mètrica que es va preregistrar i no canvia el veredicte de la taula d'hipòtesis.
+- **A la RAM de Host es queda curt entre 211 i 300 MiB, i el total encerta (−9 a +77 MiB).** El que es desplaça són sobretot els
+  embeddings, que llama.cpp deixa a la CPU (292 MiB al 7B) i que Jaull compta a la GPU. La política de llançament ho fa a
+  propòsit, i ho diu: compta els pesos que no són de cap bloc com un cost fix de GPU, perquè no sap on els posarà el backend.
+- C0, que és tot a la GPU, té el mateix patró amb aquest conveni: +344 a la GPU i −186 a Host.
 
 ### La RAM de la part que queda a la CPU
 
@@ -64,9 +120,11 @@ Una tirada per cas. **Previst a GPU** és el `gpu_physical_bytes` de Jaull (peso
 | O4 | 19 | 2.297,7 | 2.328 | +30 | 9.245 → 4.035 | 5.210 |
 | O5 | 20 | 5.417,0 | 5.452 | +35 | 9.350 → **387** | 8.963 |
 
-- **El que llama.cpp reserva a Host encaixa amb Jaull** (error de −20 a +90 MiB). **El que baixa la RAM del sistema no hi
-  encaixa:** amb mmap, als casos del 7B baixa entre 4,7 i 5,2 GiB, més o menys el fitxer sencer (4,4 GiB) més el KV de CPU, i
-  al 14B baixa uns 9 GiB amb un fitxer de 8,4 GiB. És el mateix fenomen que la limitació de mmap de la campanya CPU 2 i l'avís
+- **L'encaix d'aquesta taula (error de −20 a +90 MiB) és casual**, pel mateix motiu que el de la VRAM: «Previst a RAM» és per
+  als blocs del `hardware_fit` (5 a la CPU a O1), i llama.cpp n'hi va deixar menys (3) però hi va posar els embeddings. Amb la
+  mateixa col·locació, Jaull es queda curt a Host entre 211 i 300 MiB (vegeu «Mateixa col·locació»).
+- **El que baixa la RAM del sistema no encaixa amb cap de les dues xifres:** amb mmap, als casos del 7B baixa entre 4,7 i
+  5,2 GiB, més o menys el fitxer sencer (4,4 GiB) més el KV de CPU, i al 14B baixa uns 9 GiB amb un fitxer de 8,4 GiB. És el mateix fenomen que la limitació de mmap de la campanya CPU 2 i l'avís
   de `serve` (`ce25f0c`), ara amb offload. La causa exacta (pàgines del fitxer al conjunt de treball) és UNVERIFIED.
 - La memòria privada del procés (a `summary.json`) **no** mesura RAM en aquesta màquina: amb WDDM inclou també les
   reserves de la GPU (5.112 MiB al full offload d'O1, que té 324 MiB a Host). No es fa servir per a cap conclusió.
@@ -164,7 +222,7 @@ funciona i el full offload hi cap a 4.096 i 8.192.
 |---|---|---|
 | H1 | Amb el `-ngl` de Jaull, tot arrenca | **Complerta a 5 de 6.** C0 i O1 a O4 arrenquen i generen. O5 es para pel nostre llindar de RAM abans de generar: no és un fals positiu segons les regles, però tampoc no es pot donar per bo. |
 | H2 | Queda la reserva de 1.024 MiB | **Complerta a O1 a O4** (1.133 a 1.382 MiB lliures). O5 no avaluable. |
-| H3 | Jaull sobreestima la VRAM a la GPU | **No complerta per poc:** negatiu a 5 casos (−344 a −21) i +7 MiB a O2. |
+| H3 | Jaull sobreestima la VRAM a la GPU | **No complerta per poc, amb la mètrica preregistrada:** negatiu a 5 casos (−344 a −21) i +7 MiB a O2. Aquesta mètrica compara col·locacions diferents (vegeu «Mateixa col·locació»). Amb la mateixa col·locació, Jaull sobreestima la GPU als cinc casos amb offload (+222 a +336 MiB), però és una anàlisi a posteriori i no canvia el veredicte. |
 | H4 | El full offload del 7B arrenca amb contextos curts | **Complerta** a O1 i O2, que també aguanten el nivell 3. A O4, on no s'esperava, arrenca desbordant 1.028 MiB a la RAM; O3 arrenca amb 116 MiB projectats de més. |
 | H5 | La prudència costa velocitat | **Complerta:** `tg128` 1,9 a 4,6 vegades més alt amb el 29; vegeu la reserva sobre O3 i O4. |
 | H6 | Nivell 3 (obert) | Els quatre aguanten els 512 tokens. O1 i O2 sense desbordar; O3 amb indicis de desbordament (41,9 tok/s); O4 desbordant, a 15,7 tok/s, gairebé com el `-ngl` de Jaull. |
@@ -179,14 +237,21 @@ funciona i el full offload hi cap a 4.096 i 8.192.
 2. **No fer servir «arrenca» com a prova de «hi cap» a Windows.** On Jaull validi una configuració amb GPU (Validate,
    `serve`), hauria de llegir la línia `projected to use X vs Y free` o comparar la reserva amb la VRAM lliure, perquè el
    driver accepta més del que hi cap.
-3. **El `-ngl` contra els blocs.** El `-ngl` que emet Jaull no és el nombre de blocs del `hardware_fit` (26 contra 23 a O1).
-   La VRAM encaixa, de manera que sembla un problema de com s'informa i no de la col·locació, però no s'ha llegit el codi per
-   confirmar-ho (UNVERIFIED).
+3. **El `-ngl` contra els blocs.** Que no coincideixin no és un error: està fet així (`llama_cpp_launch_policy.py`). El que
+   es pot millorar és com es llegeix. Les raons de la recomanació ja ho diuen en anglès («26 llama.cpp GPU units», «non-block
+   weight aggregate is charged to GPU»), però l'informe mostra els blocs del `hardware_fit` (23) i el `-ngl` (26) sense dir
+   al costat que llama.cpp en farà 25 blocs i la capa de sortida. Una línia a la secció del `hardware_fit` ho aclariria; no
+   canvia cap col·locació.
+4. **Els embeddings a la CPU.** Amb llama.cpp, els embeddings es queden a la CPU (MESURAT en aquesta campanya). Si la política
+   de llançament ho tingués en compte, es podria posar 1 o 2 blocs més a la GPU amb el mateix marge. És un canvi de la fórmula,
+   i abans caldria mesurar-ho en més d'una GPU i amb més d'un model.
 
 ## Què no demostra
 
 - **Una sola GPU, una sola màquina, un sol dia** i una tirada per punt (excepte `llama-bench`): no calibra res ni es pot
   generalitzar a altres targetes, drivers o sistemes. A Linux o WSL no hi ha el desbordament del driver de Windows.
+- **La comparació amb la mateixa col·locació és a posteriori**: no estava al preregistre, fa servir una aproximació de
+  l'overhead i compta els blocs a partir del KV de llama.cpp. Serveix per entendre l'error, no per puntuar-lo.
 - **No diu si O5 hauria generat.** El llindar de 1.024 MiB de RAM és nostre. Windows hauria pogut paginar i seguir.
 - **No diu quin és el `-ngl` més alt que hi cap sense desbordar** a O3 i O4: només que el 29 desborda i que el de Jaull no.
   No es va fer cap bisecció per sota del 29, perquè el preregistre buscava el més alt que arrenca.

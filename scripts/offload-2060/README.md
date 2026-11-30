@@ -60,7 +60,11 @@ contexts (O1 to O4, Qwen2.5-7B Q4_K_M at 4,096 to 32,768) and a heavy offload (O
 - `jaull serve start` has no JSON output and only plans models that fit whole on the GPU (or CPU-only), so for O1 to O5 it
   refuses the model. The `-ngl` under test is the one from `jaull estimate --device auto`.
 - The `-ngl` Jaull emits is not its count of transformer blocks on the GPU (23 blocks give `-ngl 26` for the 7B at 4,096).
-  Measurements record llama.cpp's own `offloaded N/M layers` line.
+  This is by design: `src/jaull/runtime/llama_cpp_launch_policy.py` picks llama.cpp's unit count with its own budget. With
+  `-ngl N` llama.cpp puts N − 1 blocks and the output layer on the GPU and keeps the embeddings on the CPU. Measurements
+  record llama.cpp's own `offloaded N/M layers` line.
+- `same_placement.py` (post-hoc, reads files only) re-applies Jaull's memory components to the placement llama.cpp used,
+  taking the block count from its CUDA0 KV buffer. It is the source of the "Mateixa col·locació" table.
 - On Windows the NVIDIA driver can spill device allocations into shared system memory, so a server can start with more on
   "the GPU" than the card has. Compare llama.cpp's `projected to use X MiB ... vs Y MiB of free device memory` line.
 - The process private memory in `summary.json` is not RAM: under WDDM it also counts GPU allocations.
