@@ -33,6 +33,12 @@ ArchitecturesInstallIn64BitMode=x64compatible
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 
+; Installing over an earlier version: start from an empty Python, so packages that a newer
+; uv.lock dropped or renamed do not stay behind next to the new ones. Models and caches live in
+; %LOCALAPPDATA%\jaull, outside {app}, and are not touched.
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\python"
+
 [Files]
 Source: "{#Stage}\Jaull.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\python\*"; DestDir: "{app}\python"; Flags: ignoreversion recursesubdirs createallsubdirs

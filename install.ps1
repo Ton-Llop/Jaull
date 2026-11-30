@@ -12,7 +12,9 @@ $setup = Join-Path $env:TEMP 'Jaull-Setup.exe'
 
 Write-Host 'Downloading the Jaull installer (about 140 MB)...'
 Invoke-WebRequest "$base/Jaull-Setup.exe" -OutFile $setup -UseBasicParsing
-$sums = (Invoke-WebRequest "$base/SHA256SUMS.txt" -UseBasicParsing).Content
+$raw = (Invoke-WebRequest "$base/SHA256SUMS.txt" -UseBasicParsing).Content
+# GitHub serves release files as binary, so Windows PowerShell hands back bytes, not text.
+$sums = if ($raw -is [byte[]]) { [Text.Encoding]::ASCII.GetString($raw) } else { [string]$raw }
 $pattern = '^\s*([0-9a-f]{64})\s+\*?Jaull-Setup\.exe\s*$'
 $line = ($sums -split "`r?`n") | Where-Object { $_ -match $pattern } | Select-Object -First 1
 if (-not $line -or $line -notmatch $pattern) { throw 'SHA256SUMS.txt has no entry for Jaull-Setup.exe; nothing was installed.' }
