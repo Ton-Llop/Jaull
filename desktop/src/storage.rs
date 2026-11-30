@@ -59,6 +59,8 @@ pub fn refresh(window: &AppWindow) {
             let first_usable = models.iter().position(|m| !m.quant.is_empty()).unwrap_or(0);
             window.set_setup_selected(first_usable as i32);
             window.set_local_models(ModelRc::from(Rc::new(VecModel::from(models))));
+            // Set up a local server shows the largest context for the selected model.
+            window.invoke_request_limit();
         });
     });
 }

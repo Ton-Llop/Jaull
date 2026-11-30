@@ -79,6 +79,7 @@ export component Option inherits Rectangle {
             color: !root.enabled ? Theme.muted : root.on ? Theme.cyan : Theme.subtle;
             font-size: Theme.text;
             vertical-alignment: center;
+            overflow: elide;
         }
     }
     ta := TouchArea {
@@ -118,6 +119,11 @@ export component Field inherits Rectangle {
     in property <bool> enabled: true;
     in-out property <string> text <=> input.text;
     callback accepted(string);
+    // Bumping it puts the cursor in the field; with focus-on-init it takes it when it appears.
+    in property <int> focus-request;
+    in property <bool> focus-on-init: false;
+    changed focus-request => { if (root.enabled) { input.focus(); } }
+    init => { if (root.focus-on-init && root.enabled) { input.focus(); } }
     height: 34px;
     border-radius: 4px;
     border-width: 1px;
@@ -219,6 +225,64 @@ export component ChatInput inherits Rectangle {
     }
 }
 
+// A box around one question of Your needs. The one the keys are on has a cyan border.
+export component Card inherits Rectangle {
+    in property <bool> focused;
+    border-radius: 4px;
+    background: root.focused ? Theme.cyan.transparentize(94%) : transparent;
+    Rectangle { x: 0; width: 2px; height: parent.height; background: root.focused ? Theme.cyan : transparent; }
+    VerticalLayout {
+        padding-left: 12px;
+        padding-right: 8px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        alignment: start;
+        @children
+    }
+}
+
+// A question as in a TUI form: its title, then its answers in a row (a second row for
+// questions with many answers; its indexes follow the first row's).
+export component InlineQuestion inherits VerticalLayout {
+    in property <int> n;
+    in property <string> label;
+    in property <[string]> options;
+    in property <[string]> more;
+    in property <string> note;
+    in-out property <int> selected;
+    in property <bool> enabled: true;
+    spacing: 2px;
+    HorizontalLayout {
+        alignment: start;
+        spacing: 12px;
+        Text { text: "\{root.n}"; color: Theme.cyan; font-size: Theme.text; }
+        Text { text: root.label; color: Theme.fg; font-size: Theme.text; }
+    }
+    HorizontalLayout {
+        padding-left: 18px;
+        spacing: 6px;
+        alignment: start;
+        for o[i] in root.options: Option {
+            label: o;
+            on: i == root.selected;
+            enabled: root.enabled;
+            pick => { root.selected = i; }
+        }
+        if root.note != "": Muted { text: root.note; vertical-alignment: center; }
+    }
+    if root.more.length > 0: HorizontalLayout {
+        padding-left: 18px;
+        spacing: 6px;
+        alignment: start;
+        for o[i] in root.more: Option {
+            label: o;
+            on: i + root.options.length == root.selected;
+            enabled: root.enabled;
+            pick => { root.selected = i + root.options.length; }
+        }
+    }
+}
+
 // How much of the machine's memory a plan takes.
 export component MemoryBar inherits Rectangle {
     in property <float> fraction;
@@ -276,8 +340,12 @@ export component Toggle inherits Rectangle {
     in-out property <bool> on;
     in property <string> label;
     in property <bool> enabled: true;
+    // The keyboard is on this one (Your needs' languages).
+    in property <bool> cursor: false;
     height: 24px;
-    width: row.preferred-width;
+    width: row.preferred-width + 8px;
+    border-radius: 3px;
+    background: root.cursor ? Theme.overlay : transparent;
     row := HorizontalLayout {
         spacing: 8px;
         Text { text: root.on ? "[x]" : "[ ]"; color: root.on ? Theme.cyan : Theme.muted; font-size: Theme.text; vertical-alignment: center; }

@@ -26,6 +26,11 @@ does not change how Jaull estimates or recommends. It only calls the CLI and sho
     read the message.
   - `jaull serve status --json` (with the certificate when the server uses HTTPS and the context
     per person) and `jaull serve stop`.
+  - `jaull serve limit <repo> -q <quant> --users N --json`: the largest context per person this PC
+    can serve, before downloading anything (what the TUI shows before starting). `serve start`
+    also takes `--https/--no-https`, `--web-ui`, `--no-prompt-cache`, `--port` and, unless the
+    person keeps it on, `--no-opencode-config`; its `started` line adds the opencode commands for
+    this PC and for WSL.
   - `jaull storage list --json` and `jaull storage remove <repo> <file> | --evaluation-logs --json`:
     what the TUI's Free disk space screen does.
   - `jaull inspect`, `jaull estimate` and `jaull doctor`, read as text for Advanced tools.
@@ -51,7 +56,9 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
 2. **Hardware**: what `jaull scan` detects.
 3. **Your needs**: the TUI wizard's seven questions, with its options, labels and defaults: use,
    how requests are processed, priority, languages (four listed plus Other), people at once, text
-   size (only for document work, numbered as the TUI does) and commercial use.
+   size (only for document work, numbered as the TUI does) and commercial use. One question under
+   another with its answers in a row, so they fit on screen; a narrow window shortens the answers
+   with "…", and a short one scrolls.
 4. **Results**: the search checklist while it runs (with Cancel and the TUI's shark swimming),
    then the ranked list with memory bars per model, GPU and RAM apart as Jaull's hardware fit
    counts them (what the model takes in each pool against what that pool has free; one RAM bar on
@@ -59,15 +66,22 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    for the chat, with the context of the estimate), **Serve it for other people** (people at once,
    context per person, shared context, local network, as in the demo's Serve view), fit, required
    memory, reasons and warnings.
-5. **Chat**: the server's URLs, the API key (hidden until asked), the firewall rule when shared, the
+5. **Chat**: the server's URLs, the API key (hidden until asked), the firewall rule when shared,
+   llama.cpp's chat page when it is on, the command to run opencode so it trusts the certificate
+   (and the same command for opencode inside WSL), the
    conversation, **Stop** to end an answer halfway (what was written stays in the conversation),
    **Cancel** while a model downloads or starts, and **Stop model** to free its memory. Only the
    latest turns that fit the server's context per person are sent (a rough count of 3 characters
    per token, leaving a quarter for the answer), and the window says how many were left out. The
    message box wraps: Enter sends, Shift+Enter adds a line.
-6. **Set up a local server**: pick a downloaded model, people at once, context per person and who
-   can reach it, then start it. A file whose quantization Jaull does not recognise is shown but
-   cannot be started from here.
+6. **Set up a local server**: the TUI's form, one step under another. A downloaded model; people at
+   once and context per person, with the largest context that fits (`jaull serve limit`, shown as
+   a bar and offered as **Max**; Start waits for a context within it); who can reach it (this PC or
+   the local network) and HTTPS, which sharing turns on and either can change; and the TUI's other
+   options: shared context, llama.cpp's chat page, the prompt cache, adding the server to opencode
+   on this PC, and the port. WSL does not see Windows' 127.0.0.1, so using the server from WSL
+   needs the local network with HTTPS; the chat page then shows the opencode command for WSL. A
+   file whose quantization Jaull does not recognise is shown but cannot be started from here.
 7. **Advanced tools**: Scan (opens Hardware), Inspect, Estimate and Doctor, which run the CLI and
    show its plain-text report. **Cancel** ends a tool that takes long.
 8. **Free disk space**: the downloaded files and the evaluation logs with their sizes; **Remove**
@@ -91,7 +105,10 @@ box has the focus, so typing never moves anything.
 | `Enter` | The page's main button: open, continue, find, run a tool. It never starts or downloads a model |
 | `l`, `→` | Next page, never an action |
 | `h`, `←`, `Backspace`, `Esc` | Back. In a text box, `Esc` only leaves the box |
-| `i` | In the chat, put the cursor in the message box |
+| `Tab` `l` `→`, `Shift+Tab` `h` `←` | In Your needs, next or previous question (`j`/`k` change the answer) |
+| `Space` | In Your needs' languages, tick or untick the language the keys are on |
+| `i` | In the chat, put the cursor in the message box; in Your needs' Other, in the languages box |
+| `q` | Close the app, as closing the window does |
 | `d`, then `d` or `y` | In Free disk space, ask about the selected row, then remove it; `n` keeps it |
 
 The shark is the same four frames as the website's GIF (`ui/shark/`, 148×141, 140 ms each). Slint
@@ -127,7 +144,7 @@ installer is not code-signed, so Windows SmartScreen will warn the first time.
 ## Code
 
 `src/main.rs` only connects the window to the modules: `jaull.rs` (starting the engine, ending its
-processes), `format.rs`, `hardware.rs` (Hardware), `search.rs` (Your needs and Results), `server.rs`
+processes), `format.rs`, `icon.rs` (the window icon at the screen's scale), `hardware.rs` (Hardware), `search.rs` (Your needs and Results), `server.rs`
 (start, cancel, stop, llama.cpp install), `chat.rs`, `storage.rs` and `tools.rs` (Advanced tools).
 The window is `ui/app.slint`, with the colours in `ui/theme.slint` and the small pieces (buttons,
 options, fields, memory bars) in `ui/components.slint`. `cargo test` runs the Rust tests.

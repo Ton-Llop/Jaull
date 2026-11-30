@@ -30,6 +30,11 @@ struct ServerInfo {
     lan_url: String,
     firewall_rule: String,
     sharing: String,
+    /// llama.cpp's own chat page, when it was asked for.
+    chat_page: String,
+    /// How to run opencode so it trusts the certificate, on this PC and inside WSL.
+    opencode_command: String,
+    wsl_command: String,
 }
 
 /// The model server, as far as this window knows it.
@@ -58,6 +63,9 @@ fn set_server_ready(window: &AppWindow, server: &Server, endpoint: Endpoint, inf
     window.set_server_lan_url(info.lan_url.into());
     window.set_firewall_rule(info.firewall_rule.into());
     window.set_server_sharing(info.sharing.into());
+    window.set_chat_page_url(info.chat_page.into());
+    window.set_opencode_command(info.opencode_command.into());
+    window.set_wsl_command(info.wsl_command.into());
     *server.endpoint.lock().unwrap() = Some(endpoint);
     window.set_server_running(true);
     window.set_server_status(format!("{} is running.", info.alias).into());
@@ -96,11 +104,35 @@ pub struct ServeRequest {
     pub context: String,
     pub shared: bool,
     pub lan: bool,
+    /// The TUI's other choices: HTTPS, llama.cpp's chat page, the prompt cache, adding the
+    /// server to the opencode on this PC, and a port (empty: Jaull's).
+    pub https: bool,
+    pub web_ui: bool,
+    pub cache: bool,
+    pub opencode: bool,
+    pub port: String,
+}
+
+impl ServeRequest {
+    /// For this window's chat: this PC only, and nothing else on the PC changes.
+    pub fn for_chat(context: String) -> Self {
+        Self {
+            users: 1,
+            context,
+            shared: false,
+            lan: false,
+            https: false,
+            web_ui: false,
+            cache: true,
+            opencode: false,
+            port: String::new(),
+        }
+    }
 }
 
 /// What `serve start` ended with.
 enum Outcome {
-    Started(Endpoint, ServerInfo, u64),
+    Started(Endpoint, Box<ServerInfo>, u64),
     /// The message, and the backend to install when llama.cpp is what is missing.
     Failed(String, Option<String>),
 }
@@ -125,13 +157,22 @@ fn started(event: &Value) -> Outcome {
         alias: text(&event["alias"]),
         cert: event["tls_cert"].as_str().map(str::to_string),
     };
+    let field = |name: &str| event[name].as_str().unwrap_or("").to_string();
+    let chat_page = if event["web_ui"].as_bool() == Some(true) {
+        format!("{}/", event["lan_url"].as_str().or(event["url"].as_str()).unwrap_or(""))
+    } else {
+        String::new()
+    };
     let info = ServerInfo {
         alias: text(&event["alias"]),
-        lan_url: event["lan_url"].as_str().unwrap_or("").to_string(),
-        firewall_rule: event["firewall_rule"].as_str().unwrap_or("").to_string(),
+        lan_url: field("lan_url"),
+        firewall_rule: field("firewall_rule"),
         sharing,
+        chat_page,
+        opencode_command: field("opencode_command"),
+        wsl_command: field("wsl_command"),
     };
-    Outcome::Started(endpoint, info, context)
+    Outcome::Started(endpoint, Box::new(info), context)
 }
 
 fn failed(event: &Value) -> Outcome {
@@ -147,7 +188,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
         return;
     }
     let mut cmd = jaull::command();
-    cmd.args(["serve", "start", repo, "--json", "--no-opencode-config"]);
+    cmd.args(["serve", "start", repo, "--json"]);
     if !quant.is_empty() {
         cmd.args(["-q", quant]);
     }
@@ -160,6 +201,20 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
     }
     if request.lan {
         cmd.arg("--lan");
+    }
+    // Explicit, so what the window shows is what runs (Jaull's default follows --lan).
+    cmd.arg(if request.https { "--https" } else { "--no-https" });
+    if request.web_ui {
+        cmd.arg("--web-ui");
+    }
+    if !request.cache {
+        cmd.arg("--no-prompt-cache");
+    }
+    if !request.opencode {
+        cmd.arg("--no-opencode-config");
+    }
+    if let Ok(port) = request.port.trim().parse::<u16>() {
+        cmd.args(["--port", &port.to_string()]);
     }
     cmd.stdout(Stdio::piped()).stderr(Stdio::null());
     let mut child = match cmd.spawn() {
@@ -225,7 +280,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
                     server.context_per_user.store(context, Ordering::SeqCst);
                     window.set_messages(ModelRc::from(Rc::new(VecModel::<Msg>::default())));
                     window.set_chat_note("".into());
-                    set_server_ready(&window, &server, endpoint, info);
+                    set_server_ready(&window, &server, endpoint, *info);
                 }
                 Some(Outcome::Failed(message, backend)) => {
                     if let Some(backend) = backend {
@@ -263,6 +318,69 @@ pub fn stop_model(window: &AppWindow, server: &Arc<Server>) {
                 window.set_server_status("The model is stopped and its memory is free.".into());
             } else {
                 window.set_server_status("Jaull could not stop the model.".into());
+            }
+        });
+    });
+}
+
+/// Which limit check is the latest: an older answer that arrives late is dropped.
+#[derive(Default)]
+pub struct LimitChecks(AtomicU64);
+
+/// `jaull serve limit`: the largest context per person for a downloaded model and a number of
+/// people, as the TUI's Set up a local server shows it before starting.
+pub fn check_limit(window: &AppWindow, checks: &Arc<LimitChecks>, repo: &str, quant: &str, users: i32) {
+    let mine = checks.0.fetch_add(1, Ordering::SeqCst) + 1;
+    window.set_limit_largest(-1);
+    window.set_limit_status("Working out the largest context…".into());
+    let mut cmd = jaull::command();
+    cmd.args(["serve", "limit", repo, "--users", &users.max(1).to_string(), "--json"]);
+    if !quant.is_empty() {
+        cmd.args(["-q", quant]);
+    }
+    let weak = window.as_weak();
+    let checks = Arc::clone(checks);
+    std::thread::spawn(move || {
+        let answer = cmd.output().map_err(|e| e.to_string()).and_then(|out| {
+            serde_json::from_slice::<Value>(&out.stdout)
+                .map_err(|_| String::from_utf8_lossy(&out.stderr).trim().to_string())
+        });
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(window) = weak.upgrade() else { return };
+            if checks.0.load(Ordering::SeqCst) != mine {
+                return;
+            }
+            let limit = match answer {
+                Ok(limit) if limit["error"].is_null() => limit,
+                Ok(limit) => {
+                    let message = text(&limit["error"]);
+                    window.set_limit_status(format!("Could not work out the largest context: {message}").into());
+                    return;
+                }
+                Err(message) => {
+                    window.set_limit_status(format!("Could not work out the largest context: {message}").into());
+                    return;
+                }
+            };
+            let users = limit["users"].as_u64().unwrap_or(1);
+            let who = if users == 1 { "one person".to_string() } else { format!("each of {users} people") };
+            let native = limit["native"]
+                .as_u64()
+                .map(|n| format!(" The model was trained for {}.", thousands(n)))
+                .unwrap_or_default();
+            match limit["largest_per_user"].as_u64() {
+                Some(largest) => {
+                    window.set_limit_largest(largest.min(i32::MAX as u64) as i32);
+                    window.set_limit_status(
+                        format!("Largest context for {who} on this machine now: {} tokens.{native}", thousands(largest)).into(),
+                    );
+                }
+                None => {
+                    window.set_limit_largest(0);
+                    window.set_limit_status(
+                        format!("This model does not fit for serving {who} on this machine now: free memory counts.").into(),
+                    );
+                }
             }
         });
     });

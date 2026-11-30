@@ -22,7 +22,14 @@ from jaull.domain.hardware import ComputeBackend
 from jaull.exceptions import InvalidModelReferenceError, JaullError, QuantizationNotFoundError
 from jaull.execution.server_process import ServerProcessError
 from jaull.presentation.console import make_console
-from jaull.presentation.serving import certificate_lines, plan_lines, start_lines, status_lines
+from jaull.presentation.serving import (
+    certificate_lines,
+    opencode_run_command,
+    plan_lines,
+    start_lines,
+    status_lines,
+    wsl_run_command,
+)
 
 
 @dataclass(frozen=True)
@@ -145,12 +152,67 @@ def run_serve_start(
             context_per_user=plan.sizing.context_per_user,
             total_context=plan.sizing.total_context,
             shared_context=options.shared_context,
+            # How to run opencode so it trusts the certificate, on this PC and inside WSL.
+            opencode_command=opencode_run_command(started.state),
+            wsl_command=wsl_run_command(started.state),
+            # Jaull itself runs inside WSL: other devices cannot reach the server.
+            wsl=started.wsl,
         )
         return 0
     _print_started(console, started)
     notice = resolved.llama_cpp_update_notice()
     if notice is not None:
         console.print(f"\nNote: {notice}", highlight=False)
+    return 0
+
+
+def run_serve_limit(
+    reference: str,
+    *,
+    quantization: str | None,
+    users: int,
+    backend: ComputeBackend | None = None,
+    advisor: AdvisorService | None = None,
+    as_json: bool = False,
+) -> int:
+    """The largest context per person this PC can serve for a model, before any download."""
+    console = make_console()
+
+    def fail(code: int, message: str) -> int:
+        if as_json:
+            sys.stdout.write(json.dumps({"schema_version": 1, "error": message}) + "\n")
+        else:
+            _error(console, message)
+        return code
+
+    resolved = advisor or AdvisorService.default()
+    try:
+        limit =resolved.server_context_limit(
+            normalize_repo_id(reference), quantization=quantization, users=users, backend=backend,
+        )
+    except InvalidModelReferenceError as exc:
+        return fail(2, str(exc))
+    except QuantizationNotFoundError as exc:
+        return fail(3, str(exc))
+    except (ArtifactError, ServerSizingError, ExecutionPlanningError, JaullError) as exc:
+        return fail(6, str(exc))
+    if as_json:
+        payload = {
+            "schema_version": 1,
+            "users": limit.users,
+            # None when not even the smallest context fits.
+            "largest_per_user": limit.largest_per_user,
+            "native": limit.native,
+        }
+        sys.stdout.write(json.dumps(payload) + "\n")
+        return 0
+    who ="one person" if limit.users == 1 else f"each of {limit.users} people"
+    if limit.largest_per_user is None:
+        console.print(f"This model does not fit for serving {who} on this machine.")
+        return 0
+    native = f" The model was trained for {limit.native}." if limit.native else ""
+    console.print(f"Largest context for {who} on this machine: {limit.largest_per_user} "
+                  f"tokens.{native}", highlight=False)
     return 0
 
 

@@ -5,6 +5,7 @@
 // This file only connects the window (ui/app.slint) to the modules that do the work:
 //   jaull     starting the engine and ending its processes
 //   format    JSON values as words (GiB, thousands)
+//   icon      the window's icon at the screen's scale (Windows)
 //   hardware  the Hardware screen (jaull scan)
 //   search    Your needs and Results (jaull recommend)
 //   server    starting, cancelling and stopping the model (jaull serve), installing llama.cpp
@@ -16,6 +17,7 @@
 mod chat;
 mod format;
 mod hardware;
+mod icon;
 mod jaull;
 mod search;
 mod server;
@@ -55,6 +57,11 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     on!(on_rescan, |w| hardware::start_scan(&w));
+    // q: the same as closing the window, so the clean-up after `run` happens.
+    on!(on_quit, |w| {
+        let _ = w.hide();
+        let _ = slint::quit_event_loop();
+    });
 
     let s = Arc::clone(&search);
     on!(on_find, |w| search::start_search(&w, &s));
@@ -65,14 +72,26 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let s = Arc::clone(&server);
     on!(on_use_model, |w, repo, quant, context| {
-        let request = server::ServeRequest { users: 1, context: context.to_string(), shared: false, lan: false };
+        let request = server::ServeRequest::for_chat(context.to_string());
         server::use_model(&w, &s, &repo, &quant, request);
     });
     let s = Arc::clone(&server);
     on!(on_serve_model, |w, repo, quant, users, context, shared, lan| {
-        let request = server::ServeRequest { users, context: context.to_string(), shared, lan };
+        let request = server::ServeRequest {
+            users,
+            context: context.to_string(),
+            shared,
+            lan,
+            https: w.get_serve_https(),
+            web_ui: w.get_serve_web_ui(),
+            cache: w.get_serve_cache(),
+            opencode: w.get_serve_opencode(),
+            port: w.get_serve_port().to_string(),
+        };
         server::use_model(&w, &s, &repo, &quant, request);
     });
+    let limits = Arc::new(server::LimitChecks::default());
+    on!(on_check_limit, |w, repo, quant, users| server::check_limit(&w, &limits, &repo, &quant, users));
     let s = Arc::clone(&server);
     on!(on_cancel_start, |w| server::cancel_start(&w, &s));
     let s = Arc::clone(&server);
@@ -102,7 +121,17 @@ fn main() -> Result<(), slint::PlatformError> {
 
     hardware::start_scan(&window);
     server::check_server(&window, &server);
-    let result = window.run();
+    // `run`, split so the icon can be set once the window exists.
+    window.show()?;
+    // Once the event loop runs: Slint sets its own 256-pixel icon while it prepares the window.
+    let weak = window.as_weak();
+    slint::Timer::single_shot(std::time::Duration::from_millis(200), move || {
+        if let Some(window) = weak.upgrade() {
+            icon::use_exe_icon(window.window());
+        }
+    });
+    let result = slint::run_event_loop();
+    let _ = window.hide();
     // Closing the window must not leave a search, a tool or an install running in the
     // background, a download or start half done, nor a model this window started holding
     // gigabytes of memory.

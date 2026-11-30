@@ -15,8 +15,15 @@ from typer.testing import CliRunner
 
 from jaull.application.serving import ServerSizing, ServerSizingError
 from jaull.application.serving.models import ServerPlan, ServerStart
+from jaull.application.serving.planner import ContextLimit
 from jaull.cli.app import app
-from jaull.cli.serve import ServeOptions, run_serve_start, run_serve_status, run_serve_stop
+from jaull.cli.serve import (
+    ServeOptions,
+    run_serve_limit,
+    run_serve_start,
+    run_serve_status,
+    run_serve_stop,
+)
 from jaull.domain.artifacts import ModelArtifact
 from jaull.domain.estimation import (
     EstimationConfidence,
@@ -138,6 +145,11 @@ class FakeAdvisor:
     def server_api_key_path(self) -> Path:
         return Path("/data/serve/api-key")
 
+    def server_context_limit(self, repo_id: str, **kwargs: Any) -> ContextLimit:
+        self.limit_calls = [*getattr(self, "limit_calls", []), (repo_id, kwargs)]
+        users = kwargs["users"]
+        return ContextLimit(users=users, largest_per_user=65536 // users, native=32768)
+
 
 def test_start_json_streams_progress_and_never_prints_the_key(
     capsys: pytest.CaptureFixture[str],
@@ -181,6 +193,34 @@ def test_start_json_on_the_network_says_which_certificate_to_trust(
     last = json.loads(capsys.readouterr().out.splitlines()[-1])
     assert last["tls_cert"] == str(CERTIFICATE.cert_path)
     assert last["url"].startswith("https://") and last["users"] == 8
+    # Without --ssl-cert-file in this fake argv there is no command to give; the keys are there.
+    assert last["opencode_command"] is None and last["wsl_command"] is None
+    assert last["wsl"] is False
+
+
+def test_limit_json_gives_the_largest_context_per_person(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app's Set up a local server shows it and offers it as "Max", as the TUI does.
+    advisor = FakeAdvisor()
+    code = run_serve_limit(  # type: ignore[arg-type]
+        "a/b", quantization="Q4_K_M", users=2, advisor=advisor, as_json=True,
+    )
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert (payload["users"], payload["largest_per_user"], payload["native"]) == (2, 32768, 32768)
+    assert advisor.limit_calls == [("a/b", {"quantization": "Q4_K_M", "users": 2, "backend": None})]
+
+
+def test_limit_json_says_when_nothing_fits(capsys: pytest.CaptureFixture[str]) -> None:
+    class TooBig(FakeAdvisor):
+        def server_context_limit(self, repo_id: str, **kwargs: Any) -> ContextLimit:
+            return ContextLimit(users=kwargs["users"], largest_per_user=None, native=None)
+
+    assert run_serve_limit(  # type: ignore[arg-type]
+        "a/b", quantization=None, users=1, advisor=TooBig(), as_json=True,
+    ) == 0
+    assert json.loads(capsys.readouterr().out)["largest_per_user"] is None
 
 
 def test_start_json_reports_errors_with_the_exit_code(

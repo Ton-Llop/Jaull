@@ -34,6 +34,7 @@ from jaull.cli.scan import run_scan
 from jaull.cli.serve import (
     ServeOptions,
     run_serve_cert,
+    run_serve_limit,
     run_serve_start,
     run_serve_status,
     run_serve_stop,
@@ -634,6 +635,26 @@ def serve_start_command(
         opencode_config=not no_opencode_config, load_mode=load_mode, https=https,
         json=as_json,
     )))
+
+
+@serve_app.command(
+    "limit",
+    help="Largest context per person this PC can serve for a model, before downloading it.",
+)
+def serve_limit_command(
+    model_ref: str = typer.Argument(..., help="Hugging Face repo id or URL of a GGUF model."),
+    quantization: str | None = typer.Option(None, "--quantization", "-q"),
+    users: int = typer.Option(
+        SERVE_DEFAULT_USERS, "--users", min=1, help="People using the server at the same time.",
+    ),
+    backend: ComputeBackend | None = typer.Option(
+        None, "--backend", case_sensitive=False, help="Override the detected backend.",
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Emit one JSON document to stdout."),
+) -> None:
+    raise typer.Exit(code=run_serve_limit(
+        model_ref, quantization=quantization, users=users, backend=backend, as_json=as_json,
+    ))
 
 
 @serve_app.command(

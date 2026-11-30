@@ -3,7 +3,7 @@
 import "fonts/DepartureMono-Regular.otf";
 
 import { Theme } from "theme.slint";
-import { Label, Muted, TButton, Dot, Option, Question, Field, MemoryRow, ChatInput, Hr, Chip, Toggle, Copyable, KV } from "components.slint";
+import { Label, Muted, TButton, Dot, Option, Question, InlineQuestion, Field, MemoryBar, MemoryRow, ChatInput, Card, Hr, Chip, Toggle, Copyable, KV } from "components.slint";
 
 export struct Row {
     label: string,
@@ -89,6 +89,17 @@ export component AppWindow inherits Window {
     in-out property <int> concurrency: 0;         // one, 2-5, 6-10, 10+
     in-out property <int> doc-scale: 1;           // short, medium, long, collection
     in-out property <int> commercial: 0;          // required, non-commercial ok, no preference, not sure
+    // The keyboard on Your needs: which question (the TUI's order, 0 to 6; 5 is the text size,
+    // only for document work) and which language row. Clicking an answer moves it there too.
+    property <int> need-q: 0;
+    property <int> lang-cursor: 2;
+    property <int> other-focus: 0;
+    changed use-case => { root.need-q = 0; }
+    changed workload-mode => { root.need-q = 1; }
+    changed priority => { root.need-q = 2; }
+    changed concurrency => { root.need-q = 4; }
+    changed doc-scale => { root.need-q = 5; }
+    changed commercial => { root.need-q = 6; }
     property <bool> any-language: root.lang-es || root.lang-ca || root.lang-en || root.lang-pt || (root.lang-other && root.other-languages != "");
 
     // Search and results
@@ -136,9 +147,36 @@ export component AppWindow inherits Window {
     property <[int]> people-options: [1, 2, 4, 8];
     property <[int]> context-options: [8192, 16384, 32768, 65536, 131072];
     in-out property <int> serve-people: 2;
-    in-out property <int> serve-context: 2;
+    in-out property <int> serve-context-tokens: 32768;
     in-out property <bool> serve-shared: true;
     in-out property <bool> serve-lan: false;
+    // The TUI's other choices. Sharing on the network turns HTTPS on, as in the TUI; either can
+    // be changed afterwards.
+    in-out property <bool> serve-https: false;
+    in-out property <bool> serve-web-ui: false;
+    in-out property <bool> serve-cache: true;
+    in-out property <bool> serve-opencode: true;
+    in-out property <string> serve-port;
+    changed serve-lan => { root.serve-https = root.serve-lan; }
+    // Largest context per person for the model and people chosen in Set up a local server:
+    // -1 not known yet, 0 nothing fits, otherwise tokens (`jaull serve limit`).
+    in property <int> limit-largest: -1;
+    in property <string> limit-status: "";
+    callback check-limit(string, string, int);
+    property <bool> context-ok: root.limit-largest != 0 && !(root.limit-largest > 0 && root.serve-context-tokens > root.limit-largest);
+    property <bool> port-ok: root.serve-port == "" || root.serve-port.is-float();
+    public function request-limit() {
+        if (root.page == 5 && root.local-models.length > 0 && root.local-models[root.setup-selected].quant != "") {
+            root.check-limit(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant,
+                root.people-options[root.serve-people]);
+        }
+    }
+    changed setup-selected => { root.request-limit(); }
+    changed serve-people => { root.request-limit(); }
+    // Shown on the chat page once the server runs.
+    in property <string> chat-page-url;
+    in property <string> opencode-command;
+    in property <string> wsl-command;
     property <bool> show-key: false;
     // A new server (or none) hides the key again.
     changed server-key => { root.show-key = false; }
@@ -180,6 +218,7 @@ export component AppWindow inherits Window {
     // Bumped by 'i' to put the cursor in the chat box, as vim's insert.
     property <int> chat-focus: 0;
     property <[int]> home-targets: [1, 5, 6, 7, 4];
+    callback quit();
     forward-focus: keys;
 
     function parent-of(p: int) -> int {
@@ -207,6 +246,8 @@ export component AppWindow inherits Window {
     function move(step: int) {
         if (root.page == 0) {
             root.cursor = clamp(root.cursor + step, 0, root.server-running ? 4 : 3);
+        } else if (root.page == 2 && !root.searching) {
+            root.need-move(step);
         } else if (root.page == 3 && !root.searching && root.recs.length > 0) {
             root.selected = clamp(root.selected + step, 0, root.recs.length - 1);
         } else if (root.page == 5 && root.local-models.length > 0 && !root.server-busy) {
@@ -217,6 +258,33 @@ export component AppWindow inherits Window {
             // The evaluation logs are the row after the last file.
             root.cursor = clamp(root.cursor + step, 0, root.local-models.length);
         }
+    }
+
+    // Your needs: the next or previous question, skipping the text size unless it is asked.
+    function need-step(step: int) {
+        root.need-q = clamp(root.need-q + step, 0, 6);
+        if (root.need-q == 5 && root.use-case != 2) {
+            root.need-q = step > 0 ? 6 : 4;
+        }
+    }
+
+    // Your needs: j/k change the answer of the question the keys are on.
+    function need-move(step: int) {
+        if (root.need-q == 0) { root.use-case = clamp(root.use-case + step, 0, 5); }
+        else if (root.need-q == 1) { root.workload-mode = clamp(root.workload-mode + step, 0, 1); }
+        else if (root.need-q == 2) { root.priority = clamp(root.priority + step, 0, 3); }
+        else if (root.need-q == 3) { root.lang-cursor = clamp(root.lang-cursor + step, 0, 4); }
+        else if (root.need-q == 4) { root.concurrency = clamp(root.concurrency + step, 0, 3); }
+        else if (root.need-q == 5) { root.doc-scale = clamp(root.doc-scale + step, 0, 3); }
+        else { root.commercial = clamp(root.commercial + step, 0, 3); }
+    }
+
+    function toggle-language() {
+        if (root.lang-cursor == 0) { root.lang-es = !root.lang-es; }
+        else if (root.lang-cursor == 1) { root.lang-ca = !root.lang-ca; }
+        else if (root.lang-cursor == 2) { root.lang-en = !root.lang-en; }
+        else if (root.lang-cursor == 3) { root.lang-pt = !root.lang-pt; }
+        else { root.lang-other = !root.lang-other; }
     }
 
     // l and the right arrow: the next page, never an action.
@@ -259,7 +327,8 @@ export component AppWindow inherits Window {
     }
 
     function keys-hint() -> string {
-        if (root.page == 0) { return "j/k move · enter open"; }
+        if (root.page == 0) { return "j/k move · enter open · q quit"; }
+        if (root.page == 2) { return "j/k answer · tab next question · space tick · enter find"; }
         if (root.page == 4) { return "i write · esc leave the box · h back"; }
         if (root.page == 7) { return "j/k move · d remove · esc back"; }
         if (root.page == 3 || root.page == 5 || root.page == 6) { return "j/k move · h back"; }
@@ -305,6 +374,29 @@ export component AppWindow inherits Window {
                 return accept;
             }
             if (!self.has-focus) { return reject; }
+            // q closes the app, as closing the window does (the model it started is stopped).
+            if (event.text == "q") { root.quit(); return accept; }
+            // Your needs: Tab, l and the right arrow go to the next question; Shift+Tab, h and the
+            // left arrow to the previous one (from the first, h goes back as on other pages).
+            if (root.page == 2 && !root.searching) {
+                if ((event.text == Key.Tab && !event.modifiers.shift) || event.text == "l" || event.text == Key.RightArrow) {
+                    root.need-step(1);
+                    return accept;
+                }
+                if (event.text == Key.Backtab || (event.text == Key.Tab && event.modifiers.shift)
+                    || (root.need-q > 0 && (event.text == "h" || event.text == Key.LeftArrow || event.text == Key.Backspace))) {
+                    root.need-step(-1);
+                    return accept;
+                }
+                if (event.text == " " && root.need-q == 3) {
+                    root.toggle-language();
+                    return accept;
+                }
+                if (event.text == "i" && root.need-q == 3 && root.lang-cursor == 4) {
+                    if (root.lang-other) { root.other-focus += 1; } else { root.lang-other = true; }
+                    return accept;
+                }
+            }
             if (event.text == "j" || event.text == Key.DownArrow) { root.move(1); return accept; }
             if (event.text == "k" || event.text == Key.UpArrow) { root.move(-1); return accept; }
             if (event.text == "g" || event.text == Key.Home) { root.move(-1000); return accept; }
@@ -489,48 +581,81 @@ export component AppWindow inherits Window {
                 if root.page == 2: VerticalLayout {
                     padding: 20px;
                     spacing: 14px;
-                    HorizontalLayout {
-                        spacing: 32px;
+                    // One question under another, as in the TUI, each with its answers in a row so
+                    // the seven fit on screen. A narrow window shortens the answers with "…"; a short
+                    // one scrolls, and Tab brings the next question into view.
+                    needs-flick := Flickable {
+                        vertical-stretch: 1;
                         VerticalLayout {
+                            width: needs-flick.width;
                             alignment: start;
-                            spacing: 18px;
-                            Question { n: 1; label: "What will you use it for?"; options: root.use-cases; selected <=> root.use-case; enabled: !root.searching; }
-                            Question { n: 2; label: "How will requests be processed?"; options: ["Interactive", "Batch processing"]; selected <=> root.workload-mode; enabled: !root.searching; }
-                            HorizontalLayout { padding-left: 18px; Muted { text: root.workload-mode == 0 ? "Someone is waiting for the answer." : "Jobs run offline or asynchronously."; } }
-                        }
-                        VerticalLayout {
-                            alignment: start;
-                            spacing: 18px;
-                            Question { n: 3; label: "What matters most?"; options: root.priorities; selected <=> root.priority; enabled: !root.searching; }
-                            VerticalLayout {
-                                spacing: 6px;
-                                HorizontalLayout {
-                                    alignment: start;
-                                    spacing: 12px;
-                                    Text { text: "4"; color: Theme.cyan; }
-                                    Text { text: "Which languages?"; color: Theme.fg; }
-                                }
+                            spacing: 2px;
+                            Card {
+                                focused: root.need-q == 0;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: 1; label: "What will you use it for?"; options: ["General chat and assistant", "Programming and code", "Documents and company knowledge"]; more: ["Summarization and extraction", "Reasoning and problem solving", "Writing and translation"]; selected <=> root.use-case; enabled: !root.searching; }
+                            }
+                            Card {
+                                focused: root.need-q == 1;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: 2; label: "How will requests be processed?"; options: ["Interactive", "Batch processing"]; note: root.workload-mode == 0 ? "Someone is waiting for the answer." : "Jobs run offline or asynchronously."; selected <=> root.workload-mode; enabled: !root.searching; }
+                            }
+                            Card {
+                                focused: root.need-q == 2;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: 3; label: "What matters most?"; options: root.priorities; selected <=> root.priority; enabled: !root.searching; }
+                            }
+                            Card {
+                                focused: root.need-q == 3;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
                                 VerticalLayout {
-                                    padding-left: 18px;
                                     spacing: 2px;
-                                    Toggle { label: "Spanish"; on <=> root.lang-es; enabled: !root.searching; }
-                                    Toggle { label: "Catalan"; on <=> root.lang-ca; enabled: !root.searching; }
-                                    Toggle { label: "English"; on <=> root.lang-en; enabled: !root.searching; }
-                                    Toggle { label: "Portuguese"; on <=> root.lang-pt; enabled: !root.searching; }
-                                    Toggle { label: "Other"; on <=> root.lang-other; enabled: !root.searching; }
-                                    if root.lang-other: Field { placeholder: "e.g. fr, italian"; text <=> root.other-languages; enabled: !root.searching; }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        spacing: 12px;
+                                        Text { text: "4"; color: Theme.cyan; }
+                                        Text { text: "Which languages?"; color: Theme.fg; }
+                                    }
+                                    HorizontalLayout {
+                                        padding-left: 18px;
+                                        spacing: 10px;
+                                        alignment: start;
+                                        Toggle { label: "Spanish"; on <=> root.lang-es; enabled: !root.searching; cursor: root.need-q == 3 && root.lang-cursor == 0; }
+                                        Toggle { label: "Catalan"; on <=> root.lang-ca; enabled: !root.searching; cursor: root.need-q == 3 && root.lang-cursor == 1; }
+                                        Toggle { label: "English"; on <=> root.lang-en; enabled: !root.searching; cursor: root.need-q == 3 && root.lang-cursor == 2; }
+                                        Toggle { label: "Portuguese"; on <=> root.lang-pt; enabled: !root.searching; cursor: root.need-q == 3 && root.lang-cursor == 3; }
+                                        Toggle { label: "Other"; on <=> root.lang-other; enabled: !root.searching; cursor: root.need-q == 3 && root.lang-cursor == 4; }
+                                        // Ticking Other puts the cursor here; Esc leaves it.
+                                        if root.lang-other: Field {
+                                            height: 26px;
+                                            min-width: 120px;
+                                            preferred-width: 240px;
+                                            placeholder: "e.g. fr, italian";
+                                            text <=> root.other-languages;
+                                            enabled: !root.searching;
+                                            focus-on-init: true;
+                                            focus-request: root.other-focus;
+                                        }
+                                    }
                                 }
                             }
-                        }
-                        VerticalLayout {
-                            alignment: start;
-                            spacing: 18px;
-                            Question { n: 5; label: "How many people at once?"; options: ["One user", "2-5 users", "6-10 users", "10+ users"]; selected <=> root.concurrency; enabled: !root.searching; }
-                            if root.use-case == 2: Question { n: 6; label: "How much text at a time?"; options: ["Short questions and snippets", "Medium reports", "Long documents", "Large document collections"]; selected <=> root.doc-scale; enabled: !root.searching; }
-                            Question { n: root.use-case == 2 ? 7 : 6; label: "Must it allow commercial use?"; options: ["Commercial required", "Non-commercial acceptable", "No preference", "Not sure"]; selected <=> root.commercial; enabled: !root.searching; }
+                            Card {
+                                focused: root.need-q == 4;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: 5; label: "How many people at once?"; options: ["One user", "2-5 users", "6-10 users", "10+ users"]; selected <=> root.concurrency; enabled: !root.searching; }
+                            }
+                            if root.use-case == 2: Card {
+                                focused: root.need-q == 5;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: 6; label: "How much text at a time?"; options: ["Short questions and snippets", "Medium reports", "Long documents", "Large document collections"]; selected <=> root.doc-scale; enabled: !root.searching; }
+                            }
+                            Card {
+                                focused: root.need-q == 6;
+                                changed focused => { if (self.focused) { needs-flick.content-y = min(0px, max(needs-flick.height - needs-flick.content-height, 4px - self.y)); } }
+                                InlineQuestion { n: root.use-case == 2 ? 7 : 6; label: "Must it allow commercial use?"; options: ["Commercial required", "Non-commercial acceptable", "No preference", "Not sure"]; selected <=> root.commercial; enabled: !root.searching; }
+                            }
                         }
                     }
-                    Rectangle { vertical-stretch: 1; }
                     HorizontalLayout {
                         spacing: 16px;
                         TButton { label: "Back"; clicked => { root.back(); } }
@@ -686,7 +811,7 @@ export component AppWindow inherits Window {
                             alignment: start;
                             spacing: 6px;
                             Text { text: "Context per person"; width: 170px; color: Theme.subtle; vertical-alignment: center; }
-                            for c[i] in root.context-options: Chip { label: "\{c / 1024}K"; on: i == root.serve-context; enabled: !root.server-busy; pick => { root.serve-context = i; } }
+                            for c[i] in root.context-options: Chip { label: "\{c / 1024}K"; on: c == root.serve-context-tokens; enabled: !root.server-busy; pick => { root.serve-context-tokens = c; } }
                         }
                         HorizontalLayout {
                             alignment: start;
@@ -701,7 +826,7 @@ export component AppWindow inherits Window {
                                 enabled: !root.server-busy && !root.server-running && !root.replying;
                                 clicked => {
                                     root.serve-model(root.recs[root.selected].repo, root.recs[root.selected].quant,
-                                        root.people-options[root.serve-people], root.context-options[root.serve-context],
+                                        root.people-options[root.serve-people], root.serve-context-tokens,
                                         root.serve-shared, root.serve-lan);
                                 }
                             }
@@ -709,7 +834,7 @@ export component AppWindow inherits Window {
                         Muted {
                             text: root.serve-lan
                                 ? "On the network it uses HTTPS with a certificate made for this PC. Jaull does not change the firewall: it shows the rule for an administrator."
-                                : "Only this PC can reach it.";
+                                : "Only this PC can reach it. Set up a local server has the other options.";
                         }
                         Rectangle { height: 8px; }
                         Hr { }
@@ -742,68 +867,129 @@ export component AppWindow inherits Window {
                     }
                 }
 
-                // Set up a local server: one of the downloaded models, sized for the people who use it.
+                // Set up a local server: the TUI's form. A downloaded model, people and context (with
+                // the largest that fits), who can reach it, and the TUI's other options.
                 if root.page == 5: VerticalLayout {
                     padding: 20px;
                     spacing: 10px;
                     Label { text: "Leave a model running for this PC or the local network."; }
                     Muted { text: "Pick a downloaded model. To get a new one, use Guided analysis and its Use this model."; color: Theme.subtle; }
-                    Rectangle { height: 4px; }
-                    Label { text: "1  Model"; color: Theme.fg; }
-                    if root.local-models.length == 0: Muted { text: root.storage-busy ? "Reading the downloaded models…" : "No downloaded models yet."; }
-                    VerticalLayout {
-                        padding-left: 18px;
-                        spacing: 2px;
-                        for lm[i] in root.local-models: Option {
-                            label: lm.repo + " · " + (lm.quant == "" ? "quantization not recognised" : lm.quant) + " · " + lm.size;
-                            on: i == root.setup-selected;
-                            enabled: lm.quant != "" && !root.server-busy;
-                            pick => { root.setup-selected = i; }
+                    // One step under another, as in the TUI. The form scrolls when it is taller than the window.
+                    setup-flick := Flickable {
+                        vertical-stretch: 1;
+                        VerticalLayout {
+                            width: setup-flick.width;
+                            alignment: start;
+                            spacing: 8px;
+                            Label { text: "1  Model"; }
+                            if root.local-models.length == 0: Muted { text: root.storage-busy ? "Reading the downloaded models…" : "No downloaded models yet."; }
+                            VerticalLayout {
+                                padding-left: 18px;
+                                spacing: 2px;
+                                for lm[i] in root.local-models: Option {
+                                    label: lm.repo + " · " + (lm.quant == "" ? "quantization not recognised" : lm.quant) + " · " + lm.size;
+                                    on: i == root.setup-selected;
+                                    enabled: lm.quant != "" && !root.server-busy;
+                                    pick => { root.setup-selected = i; }
+                                }
+                            }
+                            Rectangle { height: 6px; }
+                            Label { text: "2  People and context"; }
+                            HorizontalLayout {
+                                alignment: start;
+                                spacing: 6px;
+                                padding-left: 18px;
+                                Text { text: "People at once"; width: 170px; color: Theme.subtle; vertical-alignment: center; }
+                                for p[i] in root.people-options: Chip { label: "\{p}"; on: i == root.serve-people; enabled: !root.server-busy; pick => { root.serve-people = i; } }
+                            }
+                            HorizontalLayout {
+                                alignment: start;
+                                spacing: 6px;
+                                padding-left: 18px;
+                                Text { text: "Context per person"; width: 170px; color: Theme.subtle; vertical-alignment: center; }
+                                for c[i] in root.context-options: Chip { label: "\{c / 1024}K"; on: c == root.serve-context-tokens; enabled: !root.server-busy; pick => { root.serve-context-tokens = c; } }
+                                // The largest context that fits, as the TUI's Max.
+                                Chip {
+                                    label: "Max";
+                                    on: root.limit-largest > 0 && root.serve-context-tokens == root.limit-largest;
+                                    enabled: root.limit-largest > 0 && !root.server-busy;
+                                    pick => { root.serve-context-tokens = root.limit-largest; }
+                                }
+                            }
+                            HorizontalLayout {
+                                padding-left: 18px;
+                                spacing: 10px;
+                                Text { text: "\{floor(root.serve-context-tokens / 1024)}K per person"; width: 170px; color: (root.limit-largest > 0 && root.serve-context-tokens > root.limit-largest) ? Theme.red : Theme.fg; vertical-alignment: center; }
+                                if root.limit-largest > 0: VerticalLayout {
+                                    alignment: center;
+                                    horizontal-stretch: 1;
+                                    MemoryBar { fraction: root.serve-context-tokens / root.limit-largest; tone: (root.limit-largest > 0 && root.serve-context-tokens > root.limit-largest) ? Theme.red : Theme.cyan.transparentize(25%); }
+                                }
+                                if root.limit-largest > 0: Text { text: "max \{floor(root.limit-largest / 1024)}K"; color: Theme.muted; vertical-alignment: center; }
+                            }
+                            HorizontalLayout {
+                                padding-left: 18px;
+                                Muted {
+                                    text: root.limit-status;
+                                    color: root.limit-largest == 0 || (root.limit-largest > 0 && root.serve-context-tokens > root.limit-largest) ? Theme.amber : Theme.subtle;
+                                }
+                            }
+                            Rectangle { height: 6px; }
+                            Label { text: "3  Who can reach it"; }
+                            VerticalLayout {
+                                padding-left: 18px;
+                                spacing: 2px;
+                                Option { label: "Only this PC"; on: !root.serve-lan; enabled: !root.server-busy; pick => { root.serve-lan = false; } }
+                                Option { label: "Share on the local network"; on: root.serve-lan; enabled: !root.server-busy; pick => { root.serve-lan = true; } }
+                                Toggle { label: "Encrypt the connection (HTTPS)"; on <=> root.serve-https; enabled: !root.server-busy; }
+                                Muted {
+                                    color: root.serve-lan && !root.serve-https ? Theme.amber : Theme.subtle;
+                                    text: root.serve-lan && root.serve-https
+                                        ? "Other devices, and WSL, use the network address over HTTPS. The certificate is self-signed: each client has to trust its file, and the chat page shows the opencode command. Jaull does not change the firewall: it shows the rule."
+                                        : root.serve-lan
+                                        ? "Without HTTPS, anyone on the network can read the conversations and the API key."
+                                        : root.serve-https
+                                        ? "Only this PC can reach it, encrypted with a self-signed certificate."
+                                        : "Only this PC can reach it. WSL cannot: it does not see this PC's 127.0.0.1. To use it from WSL, share it on the network with HTTPS.";
+                                }
+                            }
+                            Rectangle { height: 6px; }
+                            Label { text: "4  Options"; }
+                            VerticalLayout {
+                                padding-left: 18px;
+                                spacing: 2px;
+                                Toggle { label: "Share the context"; on <=> root.serve-shared; enabled: !root.server-busy; }
+                                Toggle { label: "Enable the chat page"; on <=> root.serve-web-ui; enabled: !root.server-busy; }
+                                Toggle { label: "Cache conversations between turns"; on <=> root.serve-cache; enabled: !root.server-busy; }
+                                Toggle { label: "Add it to opencode on this PC"; on <=> root.serve-opencode; enabled: !root.server-busy; }
+                                Muted {
+                                    text: (root.serve-shared ? "One pool for everyone: one person can use all of it. " : "Each person has their own context. ")
+                                        + (root.serve-cache ? "Replies are faster; the server keeps recent conversations in memory." : "More private, much slower on long chats.");
+                                }
+                                HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 10px;
+                                    Text { text: "Port"; color: Theme.subtle; vertical-alignment: center; }
+                                    Field { placeholder: "8090"; text <=> root.serve-port; width: 110px; enabled: !root.server-busy; }
+                                    if !root.port-ok: Text { text: "a number"; color: Theme.amber; vertical-alignment: center; }
+                                }
+                            }
                         }
                     }
-                    Rectangle { height: 4px; }
-                    Label { text: "2  People and context"; }
-                    HorizontalLayout {
-                        alignment: start;
-                        spacing: 6px;
-                        padding-left: 18px;
-                        Text { text: "People at once"; width: 170px; color: Theme.subtle; vertical-alignment: center; }
-                        for p[i] in root.people-options: Chip { label: "\{p}"; on: i == root.serve-people; enabled: !root.server-busy; pick => { root.serve-people = i; } }
-                    }
-                    HorizontalLayout {
-                        alignment: start;
-                        spacing: 6px;
-                        padding-left: 18px;
-                        Text { text: "Context per person"; width: 170px; color: Theme.subtle; vertical-alignment: center; }
-                        for c[i] in root.context-options: Chip { label: "\{c / 1024}K"; on: i == root.serve-context; enabled: !root.server-busy; pick => { root.serve-context = i; } }
-                    }
-                    Rectangle { height: 4px; }
-                    Label { text: "3  Who can reach it"; }
-                    HorizontalLayout {
-                        alignment: start;
-                        spacing: 24px;
-                        padding-left: 18px;
-                        Toggle { label: "Share the context"; on <=> root.serve-shared; enabled: !root.server-busy; }
-                        Toggle { label: "Share on the local network"; on <=> root.serve-lan; enabled: !root.server-busy; }
-                    }
-                    Muted {
-                        text: root.serve-lan
-                            ? "On the network it uses HTTPS with a certificate made for this PC. Jaull does not change the firewall: it shows the rule for an administrator."
-                            : "Only this PC can reach it.";
-                    }
-                    Rectangle { vertical-stretch: 1; }
                     HorizontalLayout {
                         spacing: 10px;
                         TButton { label: "Back"; clicked => { root.back(); } }
                         Rectangle { horizontal-stretch: 1; }
+                        if !root.context-ok: Muted { text: root.limit-largest == 0 ? "Nothing fits now." : "Choose a context within the limit."; color: Theme.amber; vertical-alignment: center; }
                         if root.server-running: TButton { label: "Open chat"; clicked => { root.page = 4; } }
                         TButton {
                             label: "Start server";
                             primary: true;
-                            enabled: !root.server-busy && !root.server-running && !root.replying && root.local-models.length > 0 && root.local-models[root.setup-selected].quant != "";
+                            enabled: !root.server-busy && !root.server-running && !root.replying && root.local-models.length > 0
+                                && root.local-models[root.setup-selected].quant != "" && root.context-ok && root.port-ok;
                             clicked => {
                                 root.serve-model(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant,
-                                    root.people-options[root.serve-people], root.context-options[root.serve-context],
+                                    root.people-options[root.serve-people], root.serve-context-tokens,
                                     root.serve-shared, root.serve-lan);
                             }
                         }
@@ -979,6 +1165,10 @@ export component AppWindow inherits Window {
                             Copyable { value: root.show-key ? root.server-key : "••••••••••••••••"; tone: Theme.amber; horizontal-stretch: 1; }
                             TButton { label: root.show-key ? "Hide" : "Show"; clicked => { root.show-key = !root.show-key; } }
                         }
+                        if root.chat-page-url != "": KV { key: "Chat page"; value: root.chat-page-url; tone: Theme.cyan; }
+                        // opencode trusts the self-signed certificate only when told where it is.
+                        if root.opencode-command != "": KV { key: "opencode"; value: root.opencode-command; tone: Theme.subtle; }
+                        if root.wsl-command != "": KV { key: "opencode in WSL"; value: root.wsl-command; tone: Theme.subtle; }
                         if root.firewall-rule != "": VerticalLayout {
                             spacing: 2px;
                             Muted { text: "Jaull does not change the firewall. An administrator can allow this network with:"; color: Theme.amber; }
