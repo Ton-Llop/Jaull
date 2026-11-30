@@ -96,6 +96,46 @@ uv run jaull runtime install --backend vulkan   # or cuda, or cpu
 
 If something doesn't work, `uv run jaull doctor` tells you what is missing for each action.
 
+### Windows desktop app (no terminal)
+
+A small native window over the same engine, for people who will not open a terminal: the TUI's
+screens (Guided analysis, Set up a local server, Advanced tools, Free disk space) plus a chat with
+the model it starts. It idles at about 10 MiB and runs Jaull only while it works. Details in
+[`desktop/README.md`](desktop/README.md).
+
+Install it from PowerShell, for your user and without administrator rights:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 | iex"
+```
+
+[`install.ps1`](install.ps1) downloads the latest `Jaull-Setup.exe` from
+[Releases](https://github.com/Ton-Llop/Jaull/releases/latest), checks it against the release's
+`SHA256SUMS.txt` and runs it silently. You can also download the installer from Releases and
+double-click it. It carries its own Python with Jaull inside, so the PC needs nothing else, and
+it adds a Start menu entry (and, if you want, a desktop shortcut).
+
+It goes to `%LOCALAPPDATA%\Programs\Jaull` and uninstalls from Settings > Apps. The installer is
+not signed, so Windows SmartScreen warns when you run it by hand ("More info" > "Run anyway").
+llama.cpp is not included: when a model needs it, the app offers **Install llama.cpp**.
+
+A release is built by GitHub Actions ([`release.yml`](.github/workflows/release.yml)) when a tag
+like `v0.1.0` is pushed. To build the installer yourself you need [Rust](https://rustup.rs/)
+(MSVC toolchain), [uv](https://docs.astral.sh/uv/) and Inno Setup 6
+(`winget install JRSoftware.InnoSetup`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File desktop\installer\build.ps1
+```
+
+To try it from the repository without installing (it uses the repository's `.venv`):
+
+```powershell
+uv sync --locked
+cd desktop
+cargo run --release
+```
+
 ### Serve a model for your team
 
 Jaull can also leave the model running for the people who need it. The **Set up a local
