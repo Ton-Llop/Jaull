@@ -32,6 +32,9 @@ pub fn command() -> Command {
         }
         None => Command::new("jaull"),
     };
+    // Into a pipe, Python on Windows writes in the old code page (cp1252), and the window reads
+    // UTF-8: ✓, … and accented paths came out as ◆?. Ask for UTF-8 everywhere.
+    cmd.env("PYTHONUTF8", "1").env("PYTHONIOENCODING", "utf-8");
     hide_console(&mut cmd);
     cmd
 }
@@ -61,6 +64,14 @@ impl Job {
     pub fn ended(&self) -> bool {
         *self.pid.lock().unwrap() = None;
         self.cancelled.load(Ordering::SeqCst)
+    }
+
+    /// Forgets `pid` if it is still the job's: a newer process may have taken its place.
+    pub fn ended_if(&self, pid: u32) {
+        let mut current = self.pid.lock().unwrap();
+        if *current == Some(pid) {
+            *current = None;
+        }
     }
 
     pub fn running(&self) -> bool {

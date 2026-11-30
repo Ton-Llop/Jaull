@@ -283,6 +283,30 @@ export component InlineQuestion inherits VerticalLayout {
     }
 }
 
+// A number with its name, as the monitor's top row shows them.
+export component StatCard inherits Rectangle {
+    in property <string> label;
+    in property <string> value;
+    in property <string> unit;
+    in property <color> tone: Theme.fg;
+    horizontal-stretch: 1;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: Theme.line;
+    background: Theme.mantle;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 4px;
+        Text { text: root.label; color: Theme.subtle; font-size: Theme.small; }
+        HorizontalLayout {
+            alignment: start;
+            spacing: 6px;
+            Text { text: root.value; color: root.tone; font-size: 22px; vertical-alignment: bottom; }
+            if root.unit != "": Text { text: root.unit; color: Theme.muted; font-size: Theme.small; vertical-alignment: bottom; }
+        }
+    }
+}
+
 // How much of the machine's memory a plan takes.
 export component MemoryBar inherits Rectangle {
     in property <float> fraction;

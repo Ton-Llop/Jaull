@@ -26,11 +26,17 @@ does not change how Jaull estimates or recommends. It only calls the CLI and sho
     read the message.
   - `jaull serve status --json` (with the certificate when the server uses HTTPS and the context
     per person) and `jaull serve stop`.
+  - `jaull benchmark <repo> -q <quant> --json`: the TUI's speed measurement for one downloaded
+    model; `progress` lines, then `result` (both speeds and where it ran) or `error`.
   - `jaull serve limit <repo> -q <quant> --users N --json`: the largest context per person this PC
     can serve, before downloading anything (what the TUI shows before starting). `serve start`
     also takes `--https/--no-https`, `--web-ui`, `--no-prompt-cache`, `--port` and, unless the
     person keeps it on, `--no-opencode-config`; its `started` line adds the opencode commands for
-    this PC and for WSL.
+    this PC and for WSL, and the path of the opencode.json written for the server (read from its
+    file, like the key, never printed).
+  - `jaull serve monitor`: JSON lines, one a second, while the Monitor page is open: a `server`
+    line, then `snapshot` lines with the TUI monitor's figures (`ServerMonitor` and `throughput`),
+    `unavailable` while it does not answer and `stopped` at the end.
   - `jaull storage list --json` and `jaull storage remove <repo> <file> | --evaluation-logs --json`:
     what the TUI's Free disk space screen does.
   - `jaull inspect`, `jaull estimate` and `jaull doctor`, read as text for Advanced tools.
@@ -88,10 +94,24 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    on this PC, and the port. WSL does not see Windows' 127.0.0.1, so using the server from WSL
    needs the local network with HTTPS; the chat page then shows the opencode command for WSL. A
    file whose quantization Jaull does not recognise is shown but cannot be started from here.
+   **Speed on this PC** measures the selected model (`jaull benchmark --json`: llama-bench, pp512
+   and tg128, five runs, on the placement Jaull would use) and shows how fast it writes and reads
+   a prompt; Jaull stores the record. It never downloads, can be cancelled, and is off while a
+   model runs, since both would share the memory and the GPU.
 7. **Advanced tools**: Scan (opens Hardware), Inspect, Estimate and Doctor, which run the CLI and
    show its plain-text report. **Cancel** ends a tool that takes long.
 8. **Free disk space**: the downloaded files and the evaluation logs with their sizes; **Remove**
    asks for confirmation on the same row. Saved results are never removed.
+9. **Server monitor**: opens once a server started from the form runs, and from **Monitor** on the
+   chat and setup pages. People answering and waiting, writing and prompt-reading speed, a minute
+   of writing speed as bars, the context in use (all and per conversation), system RAM with the
+   TUI's low-RAM warning, and llama-server's own RAM (VRAM per process only on NVIDIA). It reads
+   the server only while the page is open.
+
+In the chat, each answer ends with llama-server's own figures for it (tokens per second, tokens,
+the prompt and what came from the cache), from the `timings` of its last streamed chunk. Questions
+and answers can be selected and copied. With a server started from the window, the chat page also
+has the opencode.json to **Copy** (or **Show**) for opencode on another PC or in WSL.
 
 Every page has a **Back** button, and the header has one too. Back first closes a question about
 removing a file, then cancels a search that is running, then goes to the previous page (from the

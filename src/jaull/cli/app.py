@@ -11,6 +11,7 @@ from jaull.application.serving.policies import (
     SERVE_DEFAULT_CONTEXT_PER_USER,
     SERVE_DEFAULT_USERS,
 )
+from jaull.cli.benchmark import run_benchmark_speed
 from jaull.cli.cases import (
     CaseOptions,
     CreateCaseOptions,
@@ -35,6 +36,7 @@ from jaull.cli.serve import (
     ServeOptions,
     run_serve_cert,
     run_serve_limit,
+    run_serve_monitor,
     run_serve_start,
     run_serve_status,
     run_serve_stop,
@@ -350,6 +352,22 @@ def estimate_command(
         context_sweep=context_sweep,
     )
     raise typer.Exit(code=run_estimate(reference, options))
+
+
+@app.command(
+    "benchmark",
+    help="Measure the speed of a downloaded GGUF model on this PC (llama_bench_v2) and store it.",
+)
+def benchmark_command(
+    reference: str = typer.Argument(..., help="Hugging Face repo id or URL of a GGUF model."),
+    quantization: str | None = typer.Option(None, "--quantization", "-q"),
+    as_json: bool = typer.Option(
+        False, "--json", help="Emit JSON lines (progress, then result or error) for a front end."
+    ),
+) -> None:
+    raise typer.Exit(
+        code=run_benchmark_speed(reference, quantization=quantization, as_json=as_json)
+    )
 
 
 @app.command("run", help="Run a resolved GGUF artifact with llama-cli.")
@@ -680,6 +698,17 @@ def serve_status_command(
     as_json: bool = typer.Option(False, "--json", help="Emit one JSON object for a front end."),
 ) -> None:
     raise typer.Exit(code=run_serve_status(as_json=as_json))
+
+
+@serve_app.command(
+    "monitor",
+    help="JSON lines, one per second: what the running server is doing (the TUI's monitor).",
+)
+def serve_monitor_command(
+    interval: float = typer.Option(1.0, "--interval", min=0.2, help="Seconds between lines."),
+    count: int | None = typer.Option(None, "--count", min=1, help="Stop after this many lines."),
+) -> None:
+    raise typer.Exit(code=run_serve_monitor(interval=interval, count=count))
 
 
 @quality_app.command("setup", help="Check local evaluator; optionally prepare its pinned dataset.")

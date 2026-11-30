@@ -3,6 +3,7 @@
 import "fonts/DepartureMono-Regular.otf";
 
 import { Theme } from "theme.slint";
+import { StatCard } from "components.slint";
 import { Label, Muted, TButton, Dot, Option, Question, InlineQuestion, Field, MemoryBar, MemoryRow, ChatInput, Card, Hr, Chip, Toggle, Copyable, KV } from "components.slint";
 
 export struct Row {
@@ -35,9 +36,19 @@ export struct Rec {
     placement: string,
 }
 
+// One conversation slot of the running server, for the monitor.
+export struct SlotRow {
+    label: string,
+    fraction: float,
+    text: string,
+    busy: bool,
+}
+
 export struct Msg {
     mine: bool,
     text: string,
+    // Under an answer: llama-server's own speed for it (tok/s, tokens, prompt), as its web page shows.
+    stats: string,
 }
 
 // A downloaded model file, as `jaull storage list --json` gives it.
@@ -188,11 +199,50 @@ export component AppWindow inherits Window {
                 root.people-options[root.serve-people]);
         }
     }
-    changed setup-selected => { root.request-limit(); }
+    changed setup-selected => {
+        root.request-limit();
+        // A speed belongs to the model it measured.
+        if (!root.speed-running) {
+            root.speed-result = "";
+            root.speed-status = "";
+        }
+    }
     changed serve-people => { root.request-limit(); }
+    // Speed on this PC (Set up a local server): `jaull benchmark` for the selected model.
+    in property <bool> speed-running: false;
+    in-out property <string> speed-status: "";
+    in-out property <string> speed-result: "";
+    callback measure-speed(string, string);
+    callback cancel-speed();
+    // A new result is below the fold: the form scrolls to it once, when it arrives.
+    property <bool> speed-scroll: false;
+    changed speed-result => { if (root.speed-result != "") { root.speed-scroll = true; } }
+    // Server monitor (page 8): `jaull serve monitor`, read only while the page is open.
+    callback monitor-visible(bool);
+    in property <bool> monitor-live: false;
+    in property <string> monitor-header;
+    in property <int> monitor-answering;
+    in property <int> monitor-waiting;
+    in property <string> monitor-generation: "–";
+    in property <string> monitor-prompt: "–";
+    in property <[float]> monitor-chart;
+    in property <string> monitor-peak;
+    in property <float> monitor-pool-fraction;
+    in property <string> monitor-pool-text;
+    in property <[SlotRow]> monitor-slots;
+    in property <float> monitor-ram-used;
+    in property <string> monitor-ram-text;
+    in property <bool> monitor-ram-low;
+    in property <string> monitor-process;
+    in property <string> monitor-note;
+    property <int> monitor-from: 4;
     // Shown on the chat page once the server runs.
     in property <string> chat-page-url;
     in property <string> opencode-command;
+    // The opencode.json written for the server (it holds the API key), to copy by hand.
+    in property <string> opencode-config;
+    property <bool> show-opencode-config: false;
+    property <string> copied-note;
     in property <string> wsl-command;
     property <bool> show-key: false;
     // A new server (or none) hides the key again.
@@ -200,9 +250,9 @@ export component AppWindow inherits Window {
 
     property <[string]> use-cases: ["General chat and assistant", "Programming and code", "Documents and company knowledge", "Summarization and extraction", "Reasoning and problem solving", "Writing and translation"];
     property <[string]> priorities: ["Best quality", "Balanced", "Fast responses", "Lowest memory usage"];
-    property <[string]> titles: ["Home", "Hardware", "Your needs", "Results", "Chat", "Set up a local server", "Advanced tools", "Free disk space"];
-    property <[string]> slugs: ["home", "hardware", "your-needs", "results", "chat", "setup", "advanced", "storage"];
-    property <[string]> modes: ["NORMAL", "COMMAND", "INSERT", "NORMAL", "INSERT", "INSERT", "COMMAND", "NORMAL"];
+    property <[string]> titles: ["Home", "Hardware", "Your needs", "Results", "Chat", "Set up a local server", "Advanced tools", "Free disk space", "Server monitor"];
+    property <[string]> slugs: ["home", "hardware", "your-needs", "results", "chat", "setup", "advanced", "storage", "monitor"];
+    property <[string]> modes: ["NORMAL", "COMMAND", "INSERT", "NORMAL", "INSERT", "INSERT", "COMMAND", "NORMAL", "NORMAL"];
 
     // Downloaded files (Set up a local server, Free disk space)
     in property <[LocalModel]> local-models;
@@ -220,7 +270,9 @@ export component AppWindow inherits Window {
         root.confirm-logs = false;
         if (root.page == 5 || root.page == 7) { root.refresh-storage(); }
         // Back from the chat returns to the page that opened it.
-        if (root.page == 4 && root.shown-page != 4) { root.chat-from = root.shown-page == 0 || root.shown-page == 5 ? root.shown-page : 3; }
+        if (root.page == 4 && root.shown-page != 4 && root.shown-page != 8) { root.chat-from = root.shown-page == 0 || root.shown-page == 5 ? root.shown-page : 3; }
+        if (root.page == 8 && root.shown-page != 8) { root.monitor-from = root.shown-page == 4 ? 4 : 5; }
+        root.monitor-visible(root.page == 8);
         root.shown-page = root.page;
         root.cursor = 0;
         keys.focus();
@@ -235,11 +287,15 @@ export component AppWindow inherits Window {
     // Bumped by 'i' to put the cursor in the chat box, as vim's insert.
     property <int> chat-focus: 0;
     property <[int]> home-targets: [1, 5, 6, 7, 4];
+    // The chat page can be reached while a model runs and also while one downloads, starts,
+    // stops or llama.cpp installs: leaving it during a download must not lose the way back.
+    property <bool> chat-open: root.server-running || root.server-busy || root.runtime-installing;
     callback quit();
     forward-focus: keys;
 
     function parent-of(p: int) -> int {
         if (p == 4) { return root.chat-from; }
+        if (p == 8) { return root.monitor-from; }
         if (p >= 1 && p <= 3) { return p - 1; }
         return 0;
     }
@@ -262,7 +318,7 @@ export component AppWindow inherits Window {
     // j/k and the arrows: the selection of the list on this page.
     function move(step: int) {
         if (root.page == 0) {
-            root.cursor = clamp(root.cursor + step, 0, root.server-running ? 4 : 3);
+            root.cursor = clamp(root.cursor + step, 0, root.chat-open ? 4 : 3);
         } else if (root.page == 2 && !root.searching) {
             root.need-move(step);
         } else if (root.page == 3 && !root.searching && root.recs.length > 0) {
@@ -309,7 +365,7 @@ export component AppWindow inherits Window {
         if (root.page == 0) { root.page = root.home-targets[root.cursor]; }
         else if (root.page == 1 && !root.busy) { root.page = 2; }
         else if (root.page == 2) { root.page = 3; }
-        else if (root.page == 3 && root.server-running) { root.page = 4; }
+        else if (root.page == 3 && root.chat-open) { root.page = 4; }
     }
 
     // Enter: what the page's main button does, except starting or downloading a model.
@@ -347,6 +403,7 @@ export component AppWindow inherits Window {
         if (root.page == 0) { return "j/k move · enter open · q quit"; }
         if (root.page == 2) { return "j/k answer · tab next question · space tick · enter find"; }
         if (root.page == 4) { return "i write · esc leave the box · h back"; }
+        if (root.page == 8) { return "h back · refreshed every second"; }
         if (root.page == 7) { return "j/k move · d remove · esc back"; }
         if (root.page == 3 || root.page == 5 || root.page == 6) { return "j/k move · h back"; }
         return "enter continue · h back";
@@ -529,15 +586,24 @@ export component AppWindow inherits Window {
                                 }
                                 menu := TouchArea { mouse-cursor: pointer; clicked => { root.page = m.to; } }
                             }
-                            if root.server-running: Rectangle {
+                            if root.chat-open: Rectangle {
                                 height: 40px;
                                 border-radius: 4px;
-                                background: chat-entry.has-hover || root.cursor == 4 ? Theme.green.transparentize(92%) : transparent;
+                                background: chat-entry.has-hover || root.cursor == 4 ? (root.server-running ? Theme.green : Theme.cyan).transparentize(92%) : transparent;
                                 HorizontalLayout {
                                     padding-left: 16px;
+                                    padding-right: 16px;
                                     spacing: 10px;
-                                    VerticalLayout { alignment: center; Dot { on: true; tone: Theme.green; } }
-                                    Text { text: "Chat · " + root.server-status; color: Theme.green; font-size: Theme.text; vertical-alignment: center; }
+                                    VerticalLayout { alignment: center; Dot { on: root.server-running; tone: Theme.green; } }
+                                    // While it downloads or starts: its progress, and the way back to Cancel.
+                                    Text {
+                                        text: "Chat · " + root.server-status;
+                                        color: root.server-running ? Theme.green : Theme.subtle;
+                                        font-size: Theme.text;
+                                        vertical-alignment: center;
+                                        overflow: elide;
+                                        horizontal-stretch: 1;
+                                    }
                                 }
                                 chat-entry := TouchArea { mouse-cursor: pointer; clicked => { root.page = 4; } }
                             }
@@ -608,6 +674,8 @@ export component AppWindow inherits Window {
                     // one scrolls, and Tab brings the next question into view.
                     needs-flick := Flickable {
                         vertical-stretch: 1;
+                        horizontal-stretch: 1;
+                        max-width: 100000px;
                         VerticalLayout {
                             width: needs-flick.width;
                             alignment: start;
@@ -810,12 +878,15 @@ export component AppWindow inherits Window {
                         Rectangle { height: 8px; }
                         HorizontalLayout {
                             alignment: start;
+                            spacing: 10px;
                             TButton {
                                 label: "Use this model";
                                 primary: true;
                                 enabled: !root.server-busy && !root.server-running && !root.replying;
                                 clicked => { root.use-model(root.recs[root.selected].repo, root.recs[root.selected].quant, root.recs[root.selected].context); }
                             }
+                            // A model already running or still downloading: the way back to it.
+                            if root.chat-open: TButton { label: "Open chat"; clicked => { root.page = 4; } }
                         }
                         Muted { text: "Starts it on this PC for the Chat tab, with the context of this estimate."; }
                         Rectangle { height: 8px; }
@@ -899,6 +970,15 @@ export component AppWindow inherits Window {
                     // One step under another, as in the TUI. The form scrolls when it is taller than the window.
                     setup-flick := Flickable {
                         vertical-stretch: 1;
+                        // Otherwise it takes the width of its widest row, and the form used half the window.
+                        horizontal-stretch: 1;
+                        max-width: 100000px;
+                        changed content-height => {
+                            if (root.speed-scroll) {
+                                self.content-y = min(0px, self.height - self.content-height);
+                                root.speed-scroll = false;
+                            }
+                        }
                         VerticalLayout {
                             width: setup-flick.width;
                             alignment: start;
@@ -996,6 +1076,32 @@ export component AppWindow inherits Window {
                                     if !root.port-ok: Text { text: "a number"; color: Theme.amber; vertical-alignment: center; }
                                 }
                             }
+                            Rectangle { height: 6px; }
+                            // How fast the selected model runs here, measured with llama-bench (as the
+                            // TUI's speed measurement). Not while a model runs: both would share the GPU.
+                            Label { text: "5  Speed on this PC"; }
+                            VerticalLayout {
+                                padding-left: 18px;
+                                spacing: 6px;
+                                Muted {
+                                    text: root.server-running || root.server-busy
+                                        ? "Stop the running model first: both would share the memory and the GPU."
+                                        : "Measures how fast the selected model writes and reads a prompt here (llama-bench, 5 runs). It never downloads.";
+                                }
+                                HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 10px;
+                                    if !root.speed-running: TButton {
+                                        label: "Measure speed";
+                                        enabled: !root.server-busy && !root.server-running && root.local-models.length > 0
+                                            && root.local-models[root.setup-selected].quant != "";
+                                        clicked => { root.measure-speed(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant); }
+                                    }
+                                    if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
+                                    if root.speed-status != "": Muted { text: root.speed-status; vertical-alignment: center; }
+                                }
+                                if root.speed-result != "": Text { text: root.speed-result; color: Theme.green; font-size: Theme.text; wrap: word-wrap; }
+                            }
                         }
                     }
                     HorizontalLayout {
@@ -1003,7 +1109,8 @@ export component AppWindow inherits Window {
                         TButton { label: "Back"; clicked => { root.back(); } }
                         Rectangle { horizontal-stretch: 1; }
                         if !root.context-ok: Muted { text: root.limit-largest == 0 ? "Nothing fits now." : "Choose a context within the limit."; color: Theme.amber; vertical-alignment: center; }
-                        if root.server-running: TButton { label: "Open chat"; clicked => { root.page = 4; } }
+                        if root.server-running: TButton { label: "Monitor"; clicked => { root.page = 8; } }
+                        if root.chat-open: TButton { label: "Open chat"; clicked => { root.page = 4; } }
                         TButton {
                             label: "Start server";
                             primary: true;
@@ -1149,6 +1256,117 @@ export component AppWindow inherits Window {
                     HorizontalLayout { alignment: start; TButton { label: "Back"; clicked => { root.back(); } } }
                 }
 
+                // Server monitor: what the running server is doing, as the TUI's monitor shows it.
+                if root.page == 8: VerticalLayout {
+                    padding: 20px;
+                    spacing: 12px;
+                    HorizontalLayout {
+                        spacing: 10px;
+                        VerticalLayout { alignment: center; Dot { on: root.monitor-live; tone: Theme.green; } }
+                        Text {
+                            text: root.monitor-header == "" ? "Connecting to the server…" : root.monitor-header;
+                            color: root.monitor-live ? Theme.fg : Theme.subtle;
+                            font-size: Theme.text;
+                            overflow: elide;
+                            horizontal-stretch: 1;
+                            vertical-alignment: center;
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        StatCard { label: "Answering now"; value: "\{root.monitor-answering}"; tone: root.monitor-answering > 0 ? Theme.green : Theme.subtle; }
+                        StatCard { label: "Waiting"; value: "\{root.monitor-waiting}"; tone: root.monitor-waiting > 0 ? Theme.amber : Theme.subtle; }
+                        StatCard { label: "Writing"; value: root.monitor-generation; unit: "tok/s"; tone: Theme.cyan; }
+                        StatCard { label: "Reading prompts"; value: root.monitor-prompt; unit: "tok/s"; tone: Theme.lavender; }
+                    }
+                    monitor-flick := Flickable {
+                        vertical-stretch: 1;
+                        horizontal-stretch: 1;
+                        max-width: 100000px;
+                        VerticalLayout {
+                            width: monitor-flick.width;
+                            alignment: start;
+                            spacing: 14px;
+                            // One minute of writing speed, a bar a second, scaled to the peak.
+                            Rectangle {
+                                border-radius: 6px;
+                                border-width: 1px;
+                                border-color: Theme.line;
+                                background: Theme.mantle;
+                                VerticalLayout {
+                                    padding: 12px;
+                                    spacing: 8px;
+                                    HorizontalLayout {
+                                        Text { text: "Writing speed, last minute"; color: Theme.fg; font-size: Theme.text; }
+                                        Rectangle { horizontal-stretch: 1; }
+                                        Text { text: root.monitor-peak; color: Theme.muted; font-size: Theme.small; }
+                                    }
+                                    // Bars placed by hand (x, y): sized from the chart, never sizing it.
+                                    chart := Rectangle {
+                                        height: 110px;
+                                        property <length> step: self.width / 60;
+                                        // The zero line, so an idle server still shows a chart.
+                                        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                                        if root.monitor-chart.length == 0: Text {
+                                            text: "Waiting for the first readings…";
+                                            color: Theme.muted;
+                                            font-size: Theme.small;
+                                        }
+                                        for v[i] in root.monitor-chart: Rectangle {
+                                            x: chart.width - (root.monitor-chart.length - i) * chart.step;
+                                            width: max(1px, chart.step - 2px);
+                                            y: chart.height - max(1px, chart.height * v);
+                                            height: max(1px, chart.height * v);
+                                            border-radius: 2px;
+                                            background: v > 0 ? Theme.cyan.transparentize(15%) : Theme.line;
+                                        }
+                                    }
+                                }
+                            }
+                            if root.monitor-pool-text != "": VerticalLayout {
+                                spacing: 6px;
+                                HorizontalLayout {
+                                    Label { text: "Context in use"; }
+                                    Rectangle { horizontal-stretch: 1; }
+                                    Text { text: root.monitor-pool-text; color: root.monitor-pool-fraction > 0.9 ? Theme.red : root.monitor-pool-fraction > 0.7 ? Theme.amber : Theme.subtle; font-size: Theme.small; }
+                                }
+                                MemoryBar { fraction: root.monitor-pool-fraction; tone: root.monitor-pool-fraction > 0.9 ? Theme.red : root.monitor-pool-fraction > 0.7 ? Theme.amber : Theme.cyan; }
+                                for slot in root.monitor-slots: HorizontalLayout {
+                                    spacing: 10px;
+                                    padding-left: 12px;
+                                    Text { text: slot.label; width: 130px; color: Theme.subtle; font-size: Theme.small; vertical-alignment: center; }
+                                    VerticalLayout { alignment: center; horizontal-stretch: 1; MemoryBar { fraction: slot.fraction; tone: slot.busy ? Theme.green : Theme.cyan.transparentize(35%); } }
+                                    Text { text: slot.text; width: 150px; color: Theme.subtle; font-size: Theme.small; horizontal-alignment: right; vertical-alignment: center; }
+                                    Text { text: slot.busy ? "answering" : "idle"; width: 80px; color: slot.busy ? Theme.green : Theme.muted; font-size: Theme.small; vertical-alignment: center; }
+                                }
+                            }
+                            VerticalLayout {
+                                spacing: 6px;
+                                HorizontalLayout {
+                                    Label { text: "System RAM in use"; }
+                                    Rectangle { horizontal-stretch: 1; }
+                                    Text { text: root.monitor-ram-text; color: root.monitor-ram-low ? Theme.red : Theme.subtle; font-size: Theme.small; }
+                                }
+                                MemoryBar { fraction: root.monitor-ram-used; tone: root.monitor-ram-low ? Theme.red : Theme.cyan.transparentize(25%); }
+                                Muted { text: root.monitor-process; }
+                                if root.monitor-ram-low: Muted {
+                                    text: "System RAM is running low. Close other programs, or restart the server with less context or with the prompt cache off.";
+                                    color: Theme.amber;
+                                }
+                            }
+                            if root.monitor-note != "": Muted { text: root.monitor-note; }
+                            Muted { text: "Numbers come from llama-server itself, refreshed every second. The connection details and the API key are on the chat page."; }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        TButton { label: "Back"; clicked => { root.back(); } }
+                        Rectangle { horizontal-stretch: 1; }
+                        if root.server-running: TButton { label: "Open chat"; clicked => { root.page = 4; } }
+                        TButton { label: "Stop server"; enabled: root.server-running && !root.server-busy; clicked => { root.stop-model(); } }
+                    }
+                }
+
                 // Chat
                 if root.page == 4: VerticalLayout {
                     padding: 20px;
@@ -1158,6 +1376,7 @@ export component AppWindow inherits Window {
                         VerticalLayout { alignment: center; Dot { on: root.server-running; tone: Theme.green; } }
                         Text { text: root.server-status; color: root.server-running ? Theme.green : Theme.subtle; font-size: Theme.text; wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; }
                         TButton { label: "Back"; clicked => { root.back(); } }
+                        if root.server-running: TButton { label: "Monitor"; clicked => { root.page = 8; } }
                         // While a model downloads or starts, the same place cancels it.
                         if root.server-starting: TButton { label: "Cancel"; clicked => { root.cancel-start(); } }
                         if !root.server-starting: TButton { label: "Stop model"; enabled: root.server-running && !root.server-busy; clicked => { root.stop-model(); } }
@@ -1179,8 +1398,12 @@ export component AppWindow inherits Window {
                         spacing: 2px;
                         padding-left: 23px;
                         if root.server-sharing != "": Muted { text: root.server-sharing; color: Theme.subtle; }
-                        KV { key: "On this PC"; value: root.server-url + "/v1"; tone: Theme.cyan; }
-                        if root.server-lan-url != "": KV { key: "On the network"; value: root.server-lan-url + "/v1"; tone: Theme.cyan; }
+                        KV { key: "API, this PC"; value: root.server-url + "/v1"; tone: Theme.cyan; }
+                        if root.server-lan-url != "": KV { key: "API, network"; value: root.server-lan-url + "/v1"; tone: Theme.cyan; }
+                        // Opened in a browser, the API address answers 404: say so, and how to get a page.
+                        if root.chat-page-url == "": Muted {
+                            text: "For apps that speak the OpenAI API (opencode, scripts), not a web page: a browser shows 404 there. For a chat in the browser, start the server with Enable the chat page (Set up a local server).";
+                        }
                         HorizontalLayout {
                             spacing: 12px;
                             Text { text: "API key"; width: 150px; color: Theme.subtle; vertical-alignment: center; }
@@ -1191,6 +1414,42 @@ export component AppWindow inherits Window {
                         // opencode trusts the self-signed certificate only when told where it is.
                         if root.opencode-command != "": KV { key: "opencode"; value: root.opencode-command; tone: Theme.subtle; }
                         if root.wsl-command != "": KV { key: "opencode in WSL"; value: root.wsl-command; tone: Theme.subtle; }
+                        // When Jaull could not add it to opencode (another PC, WSL, a config it
+                        // would not touch), the same JSON is here to paste by hand.
+                        if root.opencode-config != "": HorizontalLayout {
+                            spacing: 12px;
+                            Text { text: "opencode config"; width: 150px; color: Theme.subtle; vertical-alignment: center; }
+                            TButton {
+                                label: "Copy";
+                                clicked => {
+                                    opencode-json.select-all();
+                                    opencode-json.copy();
+                                    opencode-json.clear-selection();
+                                    root.copied-note = "Copied. Paste it into ~/.config/opencode/opencode.json on the PC that runs opencode (it holds the API key).";
+                                }
+                            }
+                            TButton { label: root.show-opencode-config ? "Hide" : "Show"; clicked => { root.show-opencode-config = !root.show-opencode-config; } }
+                            Muted { text: root.copied-note; vertical-alignment: center; horizontal-stretch: 1; }
+                        }
+                        // Always there (it is what Copy reads), drawn only when shown.
+                        Rectangle {
+                            visible: root.show-opencode-config && root.opencode-config != "";
+                            vertical-stretch: 0;
+                            height: self.visible ? min(220px, opencode-json.preferred-height + 12px) : 0px;
+                            border-radius: 4px;
+                            background: Theme.mantle;
+                            clip: true;
+                            opencode-json := TextInput {
+                                x: 6px;
+                                y: 6px;
+                                width: parent.width - 12px;
+                                text: root.opencode-config;
+                                read-only: true;
+                                single-line: false;
+                                color: Theme.subtle;
+                                font-size: Theme.small;
+                            }
+                        }
                         if root.firewall-rule != "": VerticalLayout {
                             spacing: 2px;
                             Muted { text: "Jaull does not change the firewall. An administrator can allow this network with:"; color: Theme.amber; }
@@ -1218,9 +1477,11 @@ export component AppWindow inherits Window {
                                     if m.mine: HorizontalLayout {
                                         spacing: 8px;
                                         Text { text: "›"; color: Theme.cyan; font-size: Theme.text; }
-                                        Text { text: m.text; color: Theme.subtle; font-size: Theme.text; wrap: word-wrap; horizontal-stretch: 1; }
+                                        // Selectable, so a question or an answer can be copied (Ctrl+C).
+                                        TextInput { text: m.text; read-only: true; single-line: false; wrap: word-wrap; color: Theme.subtle; font-size: Theme.text; horizontal-stretch: 1; }
                                     }
-                                    if !m.mine: Text { text: m.text; color: Theme.fg; font-size: Theme.text; wrap: word-wrap; }
+                                    if !m.mine: TextInput { text: m.text; read-only: true; single-line: false; wrap: word-wrap; color: Theme.fg; font-size: Theme.text; }
+                                    if !m.mine && m.stats != "": Text { text: m.stats; color: Theme.muted; font-size: Theme.small; }
                                 }
                             }
                         }
@@ -1269,6 +1530,7 @@ export component AppWindow inherits Window {
                         text: root.searching ? "searching hugging face"
                             : root.server-busy ? "preparing the model"
                             : root.tool-running ? "running jaull"
+                        : root.speed-running ? "measuring speed"
                             : root.storage-busy ? "reading the disk"
                             : root.server-running ? "model on " + root.server-url
                             : (root.page == 2 || root.page == 3) ? root.use-cases[root.use-case].to-lowercase() + " · " + root.priorities[root.priority].to-lowercase()

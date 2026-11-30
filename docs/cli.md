@@ -157,6 +157,26 @@ Exit codes: `2` invalid model reference, `3` quantization not found, `4` artifac
 Current limitation: only single-file GGUF artifacts are supported here. Multipart GGUF is
 rejected explicitly, and Transformers execution is only available from the TUI.
 
+## `benchmark` — measure a downloaded model's speed
+
+```bash
+jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M
+jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M --json
+```
+
+The TUI's speed measurement for one model: `llama_bench_v2` with prompt processing (pp512) and
+generation (tg128), five repetitions, on the placement `jaull run` would use (backend, device and
+`--n-gpu-layers` from the launch policy). The record is stored with the other benchmarks, so the
+Fastest policy can use it. It never downloads: a model that is not on disk is an error (exit 4).
+
+With `--json` it prints JSON lines: `progress` (`message`) while it prepares and measures, then
+`result` (`prompt_tokens_per_second`, `generation_tokens_per_second`, their `_stddev`, the token
+counts, `repetitions`, `backend`, `device`, `n_gpu_layers`, `benchmark_id`, `saved_path`) or
+`error` (`message`, `code`). The desktop app's **Speed on this PC** reads this.
+
+Exit codes: `2` invalid model reference, `3` quantization not found, `4` not downloaded or artifact
+error, `6` planning or runtime error, `7` llama-bench failed.
+
 ## `experiments` — stored experiment records
 
 ```bash
@@ -282,6 +302,7 @@ uv run jaull serve start <repo> -q Q4_K_M                         # this PC only
 uv run jaull serve start <repo> -q Q4_K_M --users 8 --context 131072 --lan
 uv run jaull serve cert                                            # self-signed HTTPS certificate
 uv run jaull serve status
+uv run jaull serve monitor            # JSON lines, one a second (the desktop app's monitor)
 uv run jaull serve stop
 ```
 

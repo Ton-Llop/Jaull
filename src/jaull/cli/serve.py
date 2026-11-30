@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,6 +21,7 @@ from jaull.artifacts.errors import ArtifactError
 from jaull.cli.json_lines import emit
 from jaull.domain.hardware import ComputeBackend
 from jaull.exceptions import InvalidModelReferenceError, JaullError, QuantizationNotFoundError
+from jaull.execution.server_monitor import ServerMonitor
 from jaull.execution.server_process import ServerProcessError
 from jaull.presentation.console import make_console
 from jaull.presentation.serving import (
@@ -146,6 +148,11 @@ def run_serve_start(
             url=started.state.url,
             lan_url=started.lan_url,
             api_key_path=str(started.api_key_path),
+            # The opencode.json written for this server, to copy to another PC; like the key
+            # it is read from its file, not printed.
+            opencode_config_path=(
+                str(started.client_config) if started.client_config is not None else None
+            ),
             web_ui=started.web_ui,
             # With HTTPS, a client trusts this certificate (it covers 127.0.0.1 too).
             tls_cert=str(tls_cert) if started.state.tls and tls_cert is not None else None,
@@ -241,6 +248,97 @@ def run_serve_cert(*, renew: bool, advisor: AdvisorService | None = None) -> int
     for line in certificate_lines(certificate):
         console.print(line, highlight=False, markup=False)
     return 0
+
+
+def _seconds_since(started_at: str) -> int | None:
+    """How long the server has been up, from its saved start time; None if it cannot be read."""
+    from datetime import UTC, datetime
+
+    try:
+        return max(0, int((datetime.now(UTC) - datetime.fromisoformat(started_at)).total_seconds()))
+    except (TypeError, ValueError):
+        return None
+
+
+def run_serve_monitor(
+    advisor: AdvisorService | None = None,
+    *,
+    interval: float = 1.0,
+    count: int | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> int:
+    """JSON lines, one per ``interval``: what the running server is doing, as the TUI's monitor.
+
+    The same reader and the same rates as the TUI's Server monitor (``ServerMonitor`` and
+    ``throughput``); it ends with ``stopped`` when no server runs. ``count`` limits the lines.
+    """
+    resolved = advisor or AdvisorService.default()
+    monitor = resolved.server_monitor()
+    status = resolved.server_status()
+    if monitor is None or status.state is None:
+        emit("stopped", message="No Jaull server is running.")
+        return 1
+    state = status.state
+    emit("server", alias=state.alias, url=state.url, started_at=state.started_at,
+         total_context=state.total_context, users=state.parallel,
+         context_per_user=state.context_per_user, up_seconds=_seconds_since(state.started_at))
+    try:
+        _monitor_lines(resolved, monitor, interval=interval, count=count, sleep=sleep)
+    except OSError:
+        # Whoever read the lines went away (a front end left its monitor page): end quietly.
+        return 0
+    return 0
+
+
+def _monitor_lines(
+    resolved: AdvisorService,
+    monitor: ServerMonitor,
+    *,
+    interval: float,
+    count: int | None,
+    sleep: Callable[[float], None],
+) -> None:
+    from jaull.execution.server_monitor import MonitorError, throughput
+
+    last = None
+    lines = 0
+    while count is None or lines < count:
+        try:
+            snapshot = monitor.read()
+        except MonitorError as exc:
+            if not resolved.server_status().running:
+                emit("stopped", message="The server stopped.")
+                return
+            emit("unavailable", message=str(exc))
+        else:
+            rates = throughput(last, snapshot) if last is not None else None
+            last = snapshot
+            free, total = snapshot.ram_available_bytes, snapshot.ram_total_bytes
+            emit(
+                "snapshot",
+                answering=snapshot.requests_processing,
+                waiting=snapshot.requests_deferred,
+                # None on the first line: a rate needs two readings.
+                generation_tokens_per_second=rates.generation if rates else None,
+                prompt_tokens_per_second=rates.prompt if rates else None,
+                asleep=snapshot.asleep,
+                slots=None if snapshot.slots is None else [
+                    {"id": slot.id, "n_ctx": slot.n_ctx, "used_tokens": slot.used_tokens,
+                     "busy": slot.busy}
+                    for slot in snapshot.slots
+                ],
+                note=snapshot.slots_note,
+                process_ram_bytes=snapshot.process_ram_bytes,
+                process_vram_bytes=snapshot.process_vram_bytes,
+                ram_available_bytes=snapshot.ram_available_bytes,
+                ram_total_bytes=snapshot.ram_total_bytes,
+                # The TUI monitor's warning threshold, so a front end need not know it.
+                ram_low=(free is not None and total is not None and total > 0
+                         and free / total < serving_policies.SERVE_RAM_LOW_FRACTION),
+            )
+        lines += 1
+        if count is None or lines < count:
+            sleep(interval)
 
 
 def run_serve_status(advisor: AdvisorService | None = None, *, as_json: bool = False) -> int:

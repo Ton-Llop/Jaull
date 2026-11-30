@@ -20,6 +20,7 @@ from jaull.cli.app import app
 from jaull.cli.serve import (
     ServeOptions,
     run_serve_limit,
+    run_serve_monitor,
     run_serve_start,
     run_serve_status,
     run_serve_stop,
@@ -899,3 +900,43 @@ def test_a_windows_server_also_gives_opencode_in_wsl_the_path_linux_sees() -> No
     assert wsl_run_command(shared.model_copy(update={"tls": False}), windows=True) is None
     assert wsl_run_command(shared.model_copy(update={"argv": [
         "llama-server", "--ssl-cert-file", "/data/tls/server-cert.pem"]}), windows=True) is None
+
+
+def test_monitor_json_gives_the_tui_monitor_figures_line_by_line(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app's Monitor page reads these lines, one per second.
+    from jaull.execution.server_monitor import ServerSnapshot
+
+    def snapshot(at: float, predicted: float, available: int) -> ServerSnapshot:
+        return ServerSnapshot(
+            at=at, requests_processing=1, requests_deferred=0,
+            prompt_tokens_total=0.0, prompt_seconds_total=0.0,
+            predicted_tokens_total=predicted, predicted_seconds_total=0.0,
+            slots=None, process_ram_bytes=GiB, ram_available_bytes=available,
+            ram_total_bytes=16 * GiB,
+        )
+
+    readings = iter([snapshot(0.0, 0.0, 8 * GiB), snapshot(2.0, 100.0, GiB)])
+
+    class Monitored(FakeAdvisor):
+        def server_monitor(self) -> Any:
+            return SimpleNamespace(read=lambda: next(readings))
+
+    run_serve_monitor(Monitored(), interval=0.0, count=2, sleep=lambda _: None)  # type: ignore[arg-type]
+
+    header, first, second = (json.loads(line) for line in capsys.readouterr().out.splitlines())
+    assert header["event"] == "server" and header["alias"] == STATE.alias
+    assert first["event"] == "snapshot" and first["generation_tokens_per_second"] is None
+    assert second["generation_tokens_per_second"] == 50.0  # 100 tokens in 2 s, counters only
+    assert (first["ram_low"], second["ram_low"]) == (False, True)  # 1 of 16 GiB free is low
+    assert first["answering"] == 1 and first["slots"] is None
+
+
+def test_monitor_says_when_no_server_runs(capsys: pytest.CaptureFixture[str]) -> None:
+    class Nothing(FakeAdvisor):
+        def server_monitor(self) -> Any:
+            return None
+
+    assert run_serve_monitor(Nothing(), count=1, sleep=lambda _: None) == 1  # type: ignore[arg-type]
+    assert json.loads(capsys.readouterr().out)["event"] == "stopped"

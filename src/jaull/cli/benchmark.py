@@ -1,0 +1,112 @@
+"""``benchmark``: measure how fast a downloaded model runs on this PC, for the desktop app.
+
+It is the TUI's speed measurement (``benchmark_plan_speed``: llama_bench_v2, pp512 and tg128,
+five repetitions) for one model given by repository and quantization. The plan comes from the
+same path as ``jaull run``, prepared for a benchmark, and the record is stored like any other,
+so the Fastest policy can use it. It never downloads: a model that is not on disk is an error.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from jaull.advisor.service import AdvisorService
+from jaull.application.execution import ExecutionPlanningError
+from jaull.application.model_reference import normalize_repo_id
+from jaull.artifacts.errors import ArtifactError
+from jaull.cli.json_lines import emit
+from jaull.cli.run import RunOptions, _plan_for_run
+from jaull.domain.artifacts import ModelArtifact
+from jaull.domain.benchmarks import BenchmarkMeasurementKind
+from jaull.domain.execution_plans import ExecutionPlan
+from jaull.exceptions import InvalidModelReferenceError, JaullError, QuantizationNotFoundError
+from jaull.presentation.console import make_console
+
+#: Builds the plan to measure; a seam so tests need not scan, inspect and estimate.
+PlanBuilder = Callable[[AdvisorService, str, ModelArtifact], ExecutionPlan]
+
+
+def _default_plan(advisor: AdvisorService, repo_id: str, artifact: ModelArtifact) -> ExecutionPlan:
+    return _plan_for_run(advisor, repo_id, artifact,
+                         RunOptions(quantization=artifact.quantization, prompt=""))
+
+
+def run_benchmark_speed(
+    reference: str,
+    *,
+    quantization: str | None,
+    advisor: AdvisorService | None = None,
+    as_json: bool = False,
+    plan_builder: PlanBuilder = _default_plan,
+) -> int:
+    console = make_console()
+
+    def progress(message: str) -> None:
+        if as_json:
+            emit("progress", message=message)
+        else:
+            console.print(message, highlight=False, markup=False)
+
+    def fail(code: int, message: str) -> int:
+        if as_json:
+            emit("error", message=message, code=code)
+        else:
+            console.print(f"Error: {message}", style="red", highlight=False, markup=False)
+        return code
+
+    resolved = advisor or AdvisorService.default()
+    try:
+        repo_id = normalize_repo_id(reference)
+        artifact = resolved.resolve_artifact(repo_id, quantization=quantization)
+        if not artifact.is_downloaded:
+            return fail(4, "This model is not downloaded. Start it once (or download it) "
+                           "and measure it then; measuring never downloads.")
+        progress("Planning how to run it on this PC")
+        plan = plan_builder(resolved, repo_id, artifact)
+        prepared = resolved.prepare_execution_plan(plan, on_progress=progress, for_benchmark=True)
+        result = resolved.benchmark_plan_speed(prepared.plan, allow_download=False,
+                                               on_progress=progress)
+    except InvalidModelReferenceError as exc:
+        return fail(2, str(exc))
+    except QuantizationNotFoundError as exc:
+        return fail(3, str(exc))
+    except ArtifactError as exc:
+        return fail(4, str(exc))
+    except (ExecutionPlanningError, JaullError, OSError, ValueError) as exc:
+        return fail(6, str(exc))
+
+    observation = result.record.observation
+    if not observation.success:
+        return fail(7, observation.message or "llama-bench failed.")
+    flags = {flag.name: flag.value for flag in prepared.plan.runtime.flags}
+    payload: dict[str, Any] = {
+        "benchmark_id": result.record.identity.benchmark_id,
+        "saved_path": str(result.persisted_path) if result.persisted_path else None,
+        "backend": (prepared.plan.backend_selection.selected_backend.value
+                    if prepared.plan.backend_selection else None),
+        "device": flags.get("--device"),
+        "n_gpu_layers": flags.get("--n-gpu-layers"),
+        "repetitions": observation.repetitions,
+        "duration_seconds": observation.duration_seconds,
+    }
+    for kind, name in ((BenchmarkMeasurementKind.PREFILL, "prompt"),
+                       (BenchmarkMeasurementKind.GENERATION, "generation")):
+        found = next((m for m in observation.measurements if m.kind is kind), None)
+        payload[f"{name}_tokens"] = found.tokens if found else None
+        payload[f"{name}_tokens_per_second"] = found.mean_tokens_per_second if found else None
+        payload[f"{name}_stddev"] = found.stddev_tokens_per_second if found else None
+
+    if as_json:
+        emit("result", **payload)
+        return 0
+    for name in ("prompt", "generation"):
+        speed = payload[f"{name}_tokens_per_second"]
+        if speed is not None:
+            spread = payload[f"{name}_stddev"]
+            tokens = payload[f"{name}_tokens"]
+            line = f"{name.capitalize()}: {speed:.1f} tok/s (± {spread:.1f}, {tokens} tokens)"
+            console.print(line,
+                          highlight=False)
+    console.print(f"Saved as {payload['benchmark_id']}.", highlight=False)
+    return 0

@@ -10,7 +10,9 @@
 //   search    Your needs and Results (jaull recommend)
 //   server    starting, cancelling and stopping the model (jaull serve), installing llama.cpp
 //   chat      the conversation with llama-server
+//   speed     measuring a downloaded model's speed (jaull benchmark)
 //   storage   downloaded files (jaull storage)
+//   monitor   the Server monitor page (jaull serve monitor)
 //   tools     Advanced tools (jaull inspect, estimate, doctor)
 #![windows_subsystem = "windows"]
 
@@ -19,8 +21,10 @@ mod format;
 mod hardware;
 mod icon;
 mod jaull;
+mod monitor;
 mod search;
 mod server;
+mod speed;
 mod storage;
 mod tools;
 
@@ -40,6 +44,8 @@ fn main() -> Result<(), slint::PlatformError> {
     let search = Arc::new(jaull::Job::default());
     let tool = Arc::new(jaull::Job::default());
     let install = Arc::new(jaull::Job::default());
+    let speed_job = Arc::new(jaull::Job::default());
+    let monitor_job = Arc::new(jaull::Job::default());
     let server = Arc::new(server::Server::default());
     let turn = Arc::new(chat::Turn::default());
 
@@ -87,6 +93,8 @@ fn main() -> Result<(), slint::PlatformError> {
             cache: w.get_serve_cache(),
             opencode: w.get_serve_opencode(),
             port: w.get_serve_port().to_string(),
+            // As in the TUI: a server started from the form opens the monitor.
+            open_monitor: true,
         };
         server::use_model(&w, &s, &repo, &quant, request);
     });
@@ -108,6 +116,16 @@ fn main() -> Result<(), slint::PlatformError> {
     let (s, t) = (Arc::clone(&server), Arc::clone(&turn));
     on!(on_stop_reply, |w| chat::stop_reply(&w, &s, &t));
     on!(on_chat_edited, |w| chat::cap_input(&w));
+
+    let j = Arc::clone(&speed_job);
+    on!(on_measure_speed, |w, repo, quant| speed::measure(&w, &j, &repo, &quant));
+    let j = Arc::clone(&speed_job);
+    on!(on_cancel_speed, |_w| {
+        j.cancel();
+    });
+
+    let j = Arc::clone(&monitor_job);
+    on!(on_monitor_visible, |w, shown| if shown { monitor::start(&w, &j) } else { monitor::stop(&j) });
 
     on!(on_refresh_storage, |w| storage::refresh(&w));
     on!(on_remove_model, |w, repo, filename| storage::remove(&w, vec![repo.to_string(), filename.to_string()]));
@@ -148,6 +166,8 @@ fn main() -> Result<(), slint::PlatformError> {
     search.cancel();
     tool.cancel();
     install.cancel();
+    speed_job.cancel();
+    monitor_job.cancel();
     server::shut_down(&server);
     result
 }

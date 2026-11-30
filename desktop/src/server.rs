@@ -35,6 +35,8 @@ struct ServerInfo {
     /// How to run opencode so it trusts the certificate, on this PC and inside WSL.
     opencode_command: String,
     wsl_command: String,
+    /// The opencode.json Jaull wrote for this server (it holds the API key), to copy.
+    opencode_config: String,
 }
 
 /// The model server, as far as this window knows it.
@@ -69,6 +71,7 @@ fn set_server_ready(window: &AppWindow, server: &Server, endpoint: Endpoint, inf
     window.set_chat_page_url(info.chat_page.into());
     window.set_opencode_command(info.opencode_command.into());
     window.set_wsl_command(info.wsl_command.into());
+    window.set_opencode_config(info.opencode_config.into());
     *server.endpoint.lock().unwrap() = Some(endpoint);
     window.set_server_running(true);
     window.set_server_status(format!("{} is running.", info.alias).into());
@@ -150,6 +153,8 @@ pub struct ServeRequest {
     pub cache: bool,
     pub opencode: bool,
     pub port: String,
+    /// Once it runs, show the Server monitor instead of the chat (a server for other people).
+    pub open_monitor: bool,
 }
 
 impl ServeRequest {
@@ -165,6 +170,7 @@ impl ServeRequest {
             cache: true,
             opencode: false,
             port: String::new(),
+            open_monitor: false,
         }
     }
 }
@@ -210,6 +216,10 @@ fn started(event: &Value) -> Outcome {
         chat_page,
         opencode_command: field("opencode_command"),
         wsl_command: field("wsl_command"),
+        opencode_config: event["opencode_config_path"]
+            .as_str()
+            .and_then(|path| std::fs::read_to_string(path).ok())
+            .unwrap_or_default(),
     };
     Outcome::Started(endpoint, Box::new(info), context)
 }
@@ -273,6 +283,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
     let stdout = child.stdout.take().expect("stdout is piped");
     let weak = window.as_weak();
     let server = Arc::clone(server);
+    let open_monitor = request.open_monitor;
     std::thread::spawn(move || {
         let mut outcome = None;
         for line in BufReader::new(stdout).lines().map_while(Result::ok) {
@@ -320,6 +331,10 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
                     window.set_messages(ModelRc::from(Rc::new(VecModel::<Msg>::default())));
                     window.set_chat_note("".into());
                     set_server_ready(&window, &server, endpoint, *info);
+                    // Still watching the start: a server from the form goes on to its monitor.
+                    if open_monitor && window.get_page() == 4 {
+                        window.set_page(8);
+                    }
                 }
                 Some(Outcome::Failed(message, backend)) => {
                     if let Some(backend) = backend {

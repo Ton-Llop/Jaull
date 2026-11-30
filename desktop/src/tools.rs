@@ -30,7 +30,8 @@ pub fn run_tool(window: &AppWindow, job: &Arc<Job>, tool: i32, repo: &str, quant
             cmd.arg("doctor");
         }
     }
-    cmd.env("NO_COLOR", "1").env("COLUMNS", "100").env("TERM", "dumb");
+    // Wide enough for the long paths Doctor and Inspect print; the output scrolls sideways.
+    cmd.env("NO_COLOR", "1").env("COLUMNS", "200").env("TERM", "dumb");
     window.set_tool_running(true);
     window.set_tool_output("".into());
     let weak = window.as_weak();

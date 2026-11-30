@@ -151,3 +151,53 @@ def test_storage_list_has_what_the_file_lists_read(capsys: pytest.CaptureFixture
         "models[].verified", "models[].measured", "evaluation_logs.size_bytes",
         "evaluation_logs.folders",
     ]) == []
+
+
+# speed.rs
+def test_benchmark_has_what_the_speed_section_reads(capsys: pytest.CaptureFixture[str]) -> None:
+    from jaull.cli.benchmark import run_benchmark_speed
+    from tests.test_cli_benchmark import _Advisor as BenchmarkAdvisor
+
+    run_benchmark_speed(  # type: ignore[arg-type]
+        "a/b-GGUF", quantization="Q4_K_M", advisor=BenchmarkAdvisor(), as_json=True,
+        plan_builder=lambda *_: "plan",  # type: ignore[arg-type,return-value]
+    )
+    lines = _json_lines(capsys)
+    assert _missing(lines[0], ["event", "message"]) == []
+    assert _missing(lines[-1], [
+        "event", "benchmark_id", "backend", "n_gpu_layers", "repetitions",
+        "prompt_tokens_per_second", "prompt_stddev", "generation_tokens_per_second",
+        "generation_stddev",
+    ]) == []
+
+
+# monitor.rs
+def test_serve_monitor_has_what_the_monitor_page_reads(capsys: pytest.CaptureFixture[str]) -> None:
+    from types import SimpleNamespace
+
+    from jaull.cli.serve import run_serve_monitor
+    from jaull.execution.server_monitor import ServerSnapshot, SlotUsage
+
+    reading = ServerSnapshot(
+        at=0.0, requests_processing=0, requests_deferred=0, prompt_tokens_total=0.0,
+        prompt_seconds_total=0.0, predicted_tokens_total=0.0, predicted_seconds_total=0.0,
+        slots=(SlotUsage(id=0, n_ctx=8192, used_tokens=56, busy=False),),
+        process_ram_bytes=1, ram_available_bytes=1, ram_total_bytes=2,
+    )
+
+    class Monitored(FakeAdvisor):
+        def server_monitor(self) -> Any:
+            return SimpleNamespace(read=lambda: reading)
+
+    run_serve_monitor(Monitored(), count=1, sleep=lambda _: None)  # type: ignore[arg-type]
+    header, snapshot = _json_lines(capsys)
+    assert _missing(header, [
+        "event", "alias", "url", "started_at", "total_context", "users", "context_per_user",
+        "up_seconds",
+    ]) == []
+    assert _missing(snapshot, [
+        "event", "answering", "waiting", "generation_tokens_per_second",
+        "prompt_tokens_per_second", "asleep", "slots[].id", "slots[].n_ctx",
+        "slots[].used_tokens", "slots[].busy", "note", "process_ram_bytes",
+        "process_vram_bytes", "ram_available_bytes", "ram_total_bytes", "ram_low",
+    ]) == []

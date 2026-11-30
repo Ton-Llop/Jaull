@@ -61,16 +61,19 @@ fn messages_model(window: &AppWindow) -> Rc<VecModel<Msg>> {
 
 /// What the server said, piece by piece. `keep_going` false ends it early (Stop): dropping
 /// the response closes the connection, and llama-server stops generating.
-fn read_chat_stream(reader: impl BufRead, mut keep_going: impl FnMut() -> bool, mut on_text: impl FnMut(&str)) -> Result<(), String> {
+/// Returns llama-server's own `timings` for the answer (its last chunk carries them), or Null
+/// when the server sent none or the answer was stopped.
+fn read_chat_stream(reader: impl BufRead, mut keep_going: impl FnMut() -> bool, mut on_text: impl FnMut(&str)) -> Result<Value, String> {
+    let mut timings = Value::Null;
     for line in reader.lines() {
         if !keep_going() {
-            return Ok(());
+            return Ok(Value::Null);
         }
         let line = line.map_err(|e| format!("The model response was interrupted: {e}"))?;
         let Some(data) = line.strip_prefix("data:") else { continue };
         let data = data.trim();
         if data == "[DONE]" {
-            return Ok(());
+            return Ok(timings);
         }
         let chunk: Value = serde_json::from_str(data).map_err(|_| "The server sent an invalid streaming response.".to_string())?;
         if !chunk["error"].is_null() {
@@ -79,8 +82,31 @@ fn read_chat_stream(reader: impl BufRead, mut keep_going: impl FnMut() -> bool, 
         if let Some(text) = chunk["choices"][0]["delta"]["content"].as_str() {
             on_text(text);
         }
+        if chunk["timings"].is_object() {
+            timings = chunk["timings"].clone();
+        }
     }
     Err("The model response ended before it was complete.".into())
+}
+
+/// The line under an answer, from llama-server's own timings, as its web page shows them.
+fn stats_line(timings: &Value) -> String {
+    let (Some(speed), Some(tokens)) = (timings["predicted_per_second"].as_f64(), timings["predicted_n"].as_u64()) else {
+        return String::new();
+    };
+    let mut line = format!("{speed:.1} tok/s · {tokens} tokens");
+    if let (Some(prompt_speed), Some(prompt_tokens)) = (timings["prompt_per_second"].as_f64(), timings["prompt_n"].as_u64()) {
+        if prompt_tokens > 0 {
+            line.push_str(&format!(" · prompt {} tokens at {prompt_speed:.0} tok/s", thousands(prompt_tokens)));
+        }
+    }
+    if let Some(cached) = timings["cache_n"].as_u64().filter(|n| *n > 0) {
+        line.push_str(&format!(" · {} from the cache", thousands(cached)));
+    }
+    if let Some(ms) = timings["predicted_ms"].as_f64() {
+        line.push_str(&format!(" · {:.1} s", ms / 1000.0));
+    }
+    line
 }
 
 /// A rough token count: about 3 characters per token, a little under what llama.cpp's
@@ -116,7 +142,15 @@ fn fit_history(history: &[(String, String)], context: u64) -> (&[(String, String
 fn set_last(window: &AppWindow, text: SharedString) {
     let rows = window.get_messages();
     let last = rows.row_count().saturating_sub(1);
-    rows.set_row_data(last, Msg { mine: false, text });
+    rows.set_row_data(last, Msg { mine: false, text, ..Default::default() });
+}
+
+fn set_last_stats(window: &AppWindow, stats: SharedString) {
+    let rows = window.get_messages();
+    let last = rows.row_count().saturating_sub(1);
+    if let Some(row) = rows.row_data(last) {
+        rows.set_row_data(last, Msg { stats, ..row });
+    }
 }
 
 /// The longest message the box keeps: about 10,000 tokens, more than the smallest context
@@ -140,8 +174,8 @@ pub fn send(window: &AppWindow, server: &Arc<Server>, turn: &Arc<Turn>, message:
     }
     let Some(endpoint) = server.endpoint.lock().unwrap().clone() else { return };
     let model = messages_model(window);
-    model.push(Msg { mine: true, text: SharedString::from(message) });
-    model.push(Msg { mine: false, text: SharedString::from("…") });
+    model.push(Msg { mine: true, text: SharedString::from(message), ..Default::default() });
+    model.push(Msg { mine: false, text: SharedString::from("…"), ..Default::default() });
     window.set_replying(true);
 
     let mut history = server.history.lock().unwrap().clone();
@@ -172,9 +206,10 @@ pub fn send(window: &AppWindow, server: &Arc<Server>, turn: &Arc<Turn>, message:
                 .set("Authorization", &format!("Bearer {}", endpoint.key))
                 .send_json(body)
         });
+        let mut stats = String::new();
         let error = match request {
             Err(message) => Some(message),
-            Ok(Ok(response)) => read_chat_stream(BufReader::new(response.into_reader()), current, |piece| {
+            Ok(Ok(response)) => match read_chat_stream(BufReader::new(response.into_reader()), current, |piece| {
                 answer.push_str(piece);
                 let shown = answer.clone();
                 let weak = weak.clone();
@@ -183,8 +218,13 @@ pub fn send(window: &AppWindow, server: &Arc<Server>, turn: &Arc<Turn>, message:
                         set_last(&window, shown.into());
                     }
                 });
-            })
-            .err(),
+            }) {
+                Ok(timings) => {
+                    stats = stats_line(&timings);
+                    None
+                }
+                Err(message) => Some(message),
+            },
             Ok(Err(ureq::Error::Status(code, _))) => Some(format!("The server answered with error {code}.")),
             Ok(Err(e)) => Some(format!("Could not reach the model: {e}")),
         };
@@ -201,6 +241,8 @@ pub fn send(window: &AppWindow, server: &Arc<Server>, turn: &Arc<Turn>, message:
             let Some(window) = weak.upgrade() else { return };
             if let Some(error) = error {
                 set_last(&window, error.into());
+            } else if !stats.is_empty() {
+                set_last_stats(&window, stats.into());
             }
             window.set_replying(false);
         });
@@ -230,9 +272,20 @@ pub fn stop_reply(window: &AppWindow, server: &Server, turn: &Turn) {
 
 #[cfg(test)]
 mod tests {
-    use super::{fit_history, read_chat_stream};
+    use super::{fit_history, read_chat_stream, stats_line};
 
     const CHUNK: &str = "data: {\"choices\":[{\"delta\":{\"content\":\"hello\"}}]}\r\n\r\n";
+
+    #[test]
+    fn the_last_chunk_gives_the_answer_its_speed() {
+        let last = "data: {\"choices\":[{\"delta\":{}}],\"timings\":{\"prompt_n\":33,\"prompt_per_second\":110.4,\"predicted_n\":24,\"predicted_ms\":491.9,\"predicted_per_second\":46.76,\"cache_n\":0}}\n\n";
+        let event_stream = format!("{CHUNK}{last}data: [DONE]\n\n");
+        let timings = read_chat_stream(event_stream.as_bytes(), || true, |_| {}).unwrap();
+        assert_eq!(stats_line(&timings), "46.8 tok/s · 24 tokens · prompt 33 tokens at 110 tok/s · 0.5 s");
+        // A server that sends no timings: no line.
+        let plain = format!("{CHUNK}data: [DONE]\n\n");
+        assert_eq!(stats_line(&read_chat_stream(plain.as_bytes(), || true, |_| {}).unwrap()), "");
+    }
 
     #[test]
     fn complete_stream_emits_text() {
