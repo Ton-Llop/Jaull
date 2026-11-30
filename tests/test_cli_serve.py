@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from dataclasses import replace
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
@@ -133,6 +135,115 @@ class FakeAdvisor:
     def server_status(self) -> ServerStatus:
         return ServerStatus(state=STATE, running=True, healthy=True)
 
+    def server_api_key_path(self) -> Path:
+        return Path("/data/serve/api-key")
+
+
+def test_start_json_streams_progress_and_never_prints_the_key(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app follows the download and reads the key from its file, not from stdout.
+    class Downloading(FakeAdvisor):
+        def prepare_serve_artifact(self, repo_id: str, **kwargs: Any) -> ModelArtifact:
+            kwargs["on_progress"]("Downloading model.gguf")
+            return ARTIFACT
+
+    options = ServeOptions(quantization="IQ4_XS", json=True)
+    assert run_serve_start("a/b", options, Downloading()) == 0  # type: ignore[arg-type]
+
+    out = capsys.readouterr().out
+    lines = [json.loads(line) for line in out.splitlines()]
+    assert [line["event"] for line in lines] == ["progress", "plan", "progress", "started"]
+    assert lines[0]["message"] == "Downloading model.gguf"
+    assert lines[-1]["url"] == "http://127.0.0.1:8090"
+    assert lines[-1]["api_key_path"] == str(Path("/data/serve/api-key"))
+    assert lines[-1]["tls_cert"] is None  # no HTTPS on this PC alone
+    assert "sudo ufw allow" in lines[-1]["firewall_rule"]
+    # Report the sizing returned by the planner, rather than the requested inputs.
+    assert lines[-1]["users"] == 8
+    assert lines[-1]["context_per_user"] == 131072
+    assert lines[-1]["total_context"] == 196608
+    assert "KEY123" not in out
+
+
+def test_start_json_on_the_network_says_which_certificate_to_trust(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app's chat talks HTTPS to a shared server and trusts only this file.
+    class Shared(FakeAdvisor):
+        def start_server(self, plan: ServerPlan, **kwargs: Any) -> ServerStart:
+            started = super().start_server(plan, **kwargs)
+            return replace(started, state=STATE.model_copy(update={"tls": True}))
+
+    options = ServeOptions(quantization=None, lan=True, users=4, json=True)
+    assert run_serve_start("a/b", options, Shared()) == 0  # type: ignore[arg-type]
+
+    last = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert last["tls_cert"] == str(CERTIFICATE.cert_path)
+    assert last["url"].startswith("https://") and last["users"] == 8
+
+
+def test_start_json_reports_errors_with_the_exit_code(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    class Failing(FakeAdvisor):
+        def start_server(self, plan: ServerPlan, **kwargs: Any) -> ServerStart:
+            raise ServerProcessError("Port 8090 is already in use.")
+
+    options = ServeOptions(quantization=None, json=True)
+    assert run_serve_start("a/b", options, Failing()) == 5  # type: ignore[arg-type]
+
+    last = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert last["event"] == "error" and last["code"] == 5 and "8090" in last["message"]
+
+
+def test_start_json_says_when_llama_cpp_is_missing_and_for_which_backend(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app offers `jaull runtime install --backend <backend>` from these fields,
+    # instead of reading the backend out of the message.
+    from jaull.application.execution import RuntimeMissingError
+
+    class NoRuntime(FakeAdvisor):
+        def plan_server(self, **kwargs: Any) -> ServerPlan:
+            raise RuntimeMissingError("llama-server was not found.", backend="vulkan")
+
+    options = ServeOptions(quantization=None, json=True)
+    assert run_serve_start("a/b", options, NoRuntime()) == 6  # type: ignore[arg-type]
+
+    last = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert (last["reason"], last["backend"], last["code"]) == ("runtime_missing", "vulkan", 6)
+
+
+def test_status_json_says_where_the_server_and_its_key_are(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert run_serve_status(FakeAdvisor(), as_json=True) == 0  # type: ignore[arg-type]
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["running"] and payload["healthy"]
+    assert payload["url"] == "http://127.0.0.1:8090"
+    assert payload["api_key_path"] == str(Path("/data/serve/api-key"))
+    # The chat trims its history to this; STATE was saved without it.
+    assert payload["context_per_user"] is None
+
+
+def test_status_json_reports_the_certificate_used_at_launch(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path,
+) -> None:
+    cert = tmp_path / "custom cert.pem"
+
+    class Secure(FakeAdvisor):
+        def server_status(self) -> ServerStatus:
+            state = STATE.model_copy(update={
+                "tls": True,
+                "argv": ["llama-server", "--ssl-cert-file", str(cert)],
+            })
+            return ServerStatus(state=state, running=True, healthy=True)
+
+    assert run_serve_status(Secure(), as_json=True) == 0  # type: ignore[arg-type]
+    assert json.loads(capsys.readouterr().out)["tls_cert"] == str(cert)
+
 
 def test_start_plans_starts_and_reports(capsys: pytest.CaptureFixture[str]) -> None:
     advisor = FakeAdvisor()
@@ -207,7 +318,7 @@ def test_commands_are_wired(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr("jaull.cli.app.run_serve_start", fake_start)
     monkeypatch.setattr("jaull.cli.app.run_serve_stop", lambda: 0)
-    monkeypatch.setattr("jaull.cli.app.run_serve_status", lambda: 1)
+    monkeypatch.setattr("jaull.cli.app.run_serve_status", lambda **_: 1)
     runner = CliRunner()
 
     result = runner.invoke(app, [

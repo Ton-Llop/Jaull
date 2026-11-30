@@ -6,6 +6,7 @@ from pathlib import Path
 
 import typer
 
+from jaull.application.requirements import normalize_languages
 from jaull.application.serving.policies import (
     SERVE_DEFAULT_CONTEXT_PER_USER,
     SERVE_DEFAULT_USERS,
@@ -26,6 +27,7 @@ from jaull.cli.estimate import EstimateOptions, run_estimate
 from jaull.cli.experiments import ReevaluateOptions, run_reevaluate
 from jaull.cli.inspect import run_inspect
 from jaull.cli.quality import run_quality, run_quality_compare, run_quality_setup
+from jaull.cli.recommend import run_recommend
 from jaull.cli.run import RunOptions, run_model
 from jaull.cli.runtime import run_runtime_install
 from jaull.cli.scan import run_scan
@@ -36,8 +38,18 @@ from jaull.cli.serve import (
     run_serve_status,
     run_serve_stop,
 )
+from jaull.cli.storage import run_storage_list, run_storage_remove
 from jaull.domain.hardware import ComputeBackend
 from jaull.domain.inference import TargetDevice, WeightPrecision
+from jaull.domain.requirements import (
+    CommercialUse,
+    ConcurrencyLevel,
+    DocumentScale,
+    RecommendationPriority,
+    UseCase,
+    UserAnswers,
+    WorkloadMode,
+)
 from jaull.estimator.policies import (
     DEVICE_RESERVE_DEFAULT_BYTES,
     RAM_RESERVE_DEFAULT_BYTES,
@@ -84,6 +96,34 @@ serve_app = typer.Typer(
     help="Run a model as a local OpenAI-compatible server (llama-server).",
 )
 app.add_typer(serve_app, name="serve")
+storage_app = typer.Typer(
+    add_completion=False,
+    help="Downloaded model files and evaluation logs (the TUI's Free disk space).",
+)
+app.add_typer(storage_app, name="storage")
+
+
+@storage_app.command("list", help="List downloaded model files and evaluation logs.")
+def storage_list_command(
+    as_json: bool = typer.Option(False, "--json", help="Emit one JSON object for a front end."),
+) -> None:
+    raise typer.Exit(code=run_storage_list(as_json=as_json))
+
+
+@storage_app.command(
+    "remove", help="Remove a downloaded model file, or the evaluation logs. Saved results stay.",
+)
+def storage_remove_command(
+    repo_id: str | None = typer.Argument(None, help="Repository of the file to remove."),
+    filename: str | None = typer.Argument(None, help="File name, as `storage list` shows it."),
+    evaluation_logs: bool = typer.Option(
+        False, "--evaluation-logs", help="Remove the evaluation run folders instead.",
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Emit one JSON object for a front end."),
+) -> None:
+    raise typer.Exit(code=run_storage_remove(
+        repo_id, filename, evaluation_logs=evaluation_logs, as_json=as_json,
+    ))
 
 
 def _is_interactive_terminal() -> bool:
@@ -134,8 +174,63 @@ def _launch_ui() -> None:
 
 
 @app.command("scan", help="Detect and display local hardware resources.")
-def scan_command() -> None:
-    raise typer.Exit(code=run_scan())
+def scan_command(
+    as_json: bool = typer.Option(
+        False, "--json", help="Emit stable JSON to stdout instead of a Rich report."
+    ),
+) -> None:
+    raise typer.Exit(code=run_scan(as_json=as_json))
+
+
+@app.command("recommend", help="Recommend models for this computer, as the guided TUI does.")
+def recommend_command(
+    use_case: UseCase = typer.Option(UseCase.GENERAL_CHAT, "--use-case", help="What it is for."),
+    priority: RecommendationPriority = typer.Option(
+        RecommendationPriority.BALANCED, "--priority", help="What matters most."
+    ),
+    mode: WorkloadMode = typer.Option(
+        WorkloadMode.INTERACTIVE, "--mode", help="Interactive use or batch processing."
+    ),
+    language: list[str] = typer.Option(
+        [], "--language",
+        help="A language the TUI lists (repeatable): Spanish, Catalan, English, Portuguese.",
+    ),
+    other_language: list[str] = typer.Option(
+        [], "--other-language",
+        help="Any other language, as a code or a name (repeatable), e.g. fr, italian.",
+    ),
+    concurrency: ConcurrencyLevel = typer.Option(
+        ConcurrencyLevel.SINGLE, "--concurrency", help="How many people use it at once."
+    ),
+    document_scale: DocumentScale | None = typer.Option(
+        None, "--document-scale", help="Text size, for document questions."
+    ),
+    commercial_use: CommercialUse = typer.Option(
+        CommercialUse.YES, "--commercial-use", help="Whether the license must allow it."
+    ),
+    as_json: bool = typer.Option(
+        False, "--json", help="Emit JSON lines (progress events, then the report) to stdout."
+    ),
+) -> None:
+    # The same answers the TUI wizard builds: listed languages by name, the rest as codes
+    # checked with the wizard's own normalisation; the text size only for documents.
+    codes, rejected = normalize_languages(list(other_language))
+    if rejected:
+        typer.echo(f"Not recognised languages: {', '.join(rejected)}", err=True)
+        raise typer.Exit(code=2)
+    if use_case is UseCase.DOCUMENT_QA and document_scale is None:
+        document_scale = DocumentScale.MEDIUM
+    answers = UserAnswers(
+        use_case=use_case,
+        workload_mode=mode,
+        priority=priority,
+        languages=list(language),
+        other_languages=codes,
+        concurrency=concurrency,
+        document_scale=document_scale if use_case is UseCase.DOCUMENT_QA else None,
+        commercial_use=commercial_use,
+    )
+    raise typer.Exit(code=run_recommend(answers, as_json=as_json))
 
 
 @app.command("inspect", help="Inspect a Hugging Face model by repo_id or URL.")
@@ -526,6 +621,10 @@ def serve_start_command(
         help="Do not add the server to the opencode on this PC (it is added by default, "
         "keeping your other providers, with a backup).",
     ),
+    as_json: bool = typer.Option(
+        False, "--json",
+        help="Emit JSON lines (progress, the plan, then started or error) for a front end.",
+    ),
 ) -> None:
     raise typer.Exit(code=run_serve_start(model_ref, ServeOptions(
         quantization=quantization, users=users, context_per_user=context, lan=lan, port=port,
@@ -533,6 +632,7 @@ def serve_start_command(
         tls_cert=tls_cert, tls_key=tls_key, web_ui=web_ui, shared_context=shared_context,
         prompt_cache=not no_prompt_cache, sleep_idle_seconds=sleep_idle,
         opencode_config=not no_opencode_config, load_mode=load_mode, https=https,
+        json=as_json,
     )))
 
 
@@ -555,8 +655,10 @@ def serve_stop_command() -> None:
 
 
 @serve_app.command("status", help="Show whether the Jaull server is running and ready.")
-def serve_status_command() -> None:
-    raise typer.Exit(code=run_serve_status())
+def serve_status_command(
+    as_json: bool = typer.Option(False, "--json", help="Emit one JSON object for a front end."),
+) -> None:
+    raise typer.Exit(code=run_serve_status(as_json=as_json))
 
 
 @quality_app.command("setup", help="Check local evaluator; optionally prepare its pinned dataset.")

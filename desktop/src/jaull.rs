@@ -1,0 +1,144 @@
+//! Starting the Python engine: one `python -m jaull <command>` process per action.
+
+use std::path::Path;
+use std::process::{Command, Output, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Mutex;
+
+use serde_json::Value;
+
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+/// How to start Jaull: JAULL_PYTHON (an interpreter with Jaull installed), then the Python
+/// the installer puts next to this executable, then this checkout's virtualenv, then a
+/// `jaull` on PATH. Python is started directly, with `-m jaull`, so that cancelling a
+/// search can end the whole process tree.
+pub fn command() -> Command {
+    let bundled = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("python").join("python.exe")))
+        .filter(|python| python.exists())
+        .map(|python| python.to_string_lossy().into_owned());
+    let python = std::env::var("JAULL_PYTHON").ok().or(bundled).or_else(|| {
+        let dev = concat!(env!("CARGO_MANIFEST_DIR"), "/../.venv/Scripts/python.exe");
+        Path::new(dev).exists().then(|| dev.to_string())
+    });
+    let mut cmd = match python {
+        Some(python) => {
+            let mut cmd = Command::new(python);
+            cmd.args(["-m", "jaull"]);
+            cmd
+        }
+        None => Command::new("jaull"),
+    };
+    hide_console(&mut cmd);
+    cmd
+}
+
+/// Ends a process and its children (the virtualenv's python.exe starts another one).
+pub fn kill_tree(pid: u32) {
+    let mut cmd = Command::new("taskkill");
+    cmd.args(["/F", "/T", "/PID", &pid.to_string()]).stdout(Stdio::null()).stderr(Stdio::null());
+    hide_console(&mut cmd);
+    let _ = cmd.status();
+}
+
+/// A Jaull process the window can cancel: a search, a model start, a tool, a llama.cpp install.
+#[derive(Default)]
+pub struct Job {
+    pid: Mutex<Option<u32>>,
+    cancelled: AtomicBool,
+}
+
+impl Job {
+    pub fn started(&self, pid: u32) {
+        *self.pid.lock().unwrap() = Some(pid);
+        self.cancelled.store(false, Ordering::SeqCst);
+    }
+
+    /// The process ended; true when it ended because of `cancel`.
+    pub fn ended(&self) -> bool {
+        *self.pid.lock().unwrap() = None;
+        self.cancelled.load(Ordering::SeqCst)
+    }
+
+    pub fn running(&self) -> bool {
+        self.pid.lock().unwrap().is_some()
+    }
+
+    /// Ends the process tree; false when nothing was running.
+    pub fn cancel(&self) -> bool {
+        let Some(pid) = *self.pid.lock().unwrap() else { return false };
+        self.cancelled.store(true, Ordering::SeqCst);
+        kill_tree(pid);
+        true
+    }
+
+    /// Like `Command::output`, but `cancel` can end it: then it returns `None`.
+    pub fn output(&self, mut cmd: Command) -> std::io::Result<Option<Output>> {
+        let child = cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
+        self.started(child.id());
+        let out = child.wait_with_output();
+        if self.ended() {
+            return Ok(None);
+        }
+        out.map(Some)
+    }
+}
+
+/// Runs a command that prints one JSON document and waits for it.
+pub fn run_json(args: &[&str]) -> Result<Value, String> {
+    let out = command()
+        .args(args)
+        .output()
+        .map_err(|e| format!("Could not start Jaull: {e}"))?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr);
+        return Err(format!("Jaull failed: {}", err.trim()));
+    }
+    serde_json::from_slice(&out.stdout).map_err(|e| format!("Unexpected output from Jaull: {e}"))
+}
+
+/// `jaull serve stop`, waiting for it; true when it worked.
+pub fn serve_stop() -> bool {
+    command()
+        .args(["serve", "stop"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false)
+}
+
+/// Removes terminal colour codes, in case a tool prints them anyway.
+pub fn strip_ansi(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\u{1b}' {
+            if chars.peek() == Some(&'[') {
+                chars.next();
+                for c in chars.by_ref() {
+                    if c.is_ascii_alphabetic() {
+                        break;
+                    }
+                }
+            }
+            continue;
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Without this every Jaull process would flash a console window.
+fn hide_console(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    #[cfg(not(windows))]
+    let _ = cmd;
+}
