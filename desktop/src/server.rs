@@ -41,8 +41,9 @@ struct ServerInfo {
 #[derive(Default)]
 pub struct Server {
     pub endpoint: Mutex<Option<Endpoint>>,
-    /// Stop it when the window closes: only if this window started it.
-    started_here: AtomicBool,
+    /// The llama-server this window started (its pid), so closing the window stops that
+    /// process and no other: one started later from the CLI or the TUI is left alone.
+    own_pid: Mutex<Option<u64>>,
     /// Tokens of context each person has; 0 when Jaull did not say.
     pub context_per_user: AtomicU64,
     /// The conversation sent with every message (role, content).
@@ -51,6 +52,8 @@ pub struct Server {
     start: Job,
     /// Set once Jaull has planned the server: from then on llama-server may be up.
     launching: AtomicBool,
+    /// When the window began waiting for a server that was still loading at start-up.
+    waiting_since: Mutex<Option<std::time::Instant>>,
 }
 
 fn read_key(path: &str) -> Option<String> {
@@ -76,25 +79,61 @@ pub fn check_server(window: &AppWindow, server: &Arc<Server>) {
     let weak = window.as_weak();
     let server = Arc::clone(server);
     std::thread::spawn(move || {
-        let Ok(out) = jaull::command().args(["serve", "status", "--json"]).output() else { return };
-        let Ok(status) = serde_json::from_slice::<Value>(&out.stdout) else { return };
-        if status["running"].as_bool() != Some(true) || status["healthy"].as_bool() != Some(true) {
-            return;
-        }
-        let (Some(url), Some(key)) = (status["url"].as_str().map(str::to_string), status["api_key_path"].as_str().and_then(read_key)) else { return };
-        let alias = text(&status["alias"]);
-        let endpoint = Endpoint { url, key, alias: alias.clone(), cert: status["tls_cert"].as_str().map(str::to_string) };
-        let info = ServerInfo { alias, sharing: "Started outside this window.".into(), ..Default::default() };
-        let context = status["context_per_user"].as_u64().unwrap_or(0);
-        let _ = slint::invoke_from_event_loop(move || {
-            if let Some(window) = weak.upgrade() {
-                if !window.get_server_busy() && !window.get_server_running() {
-                    server.context_per_user.store(context, Ordering::SeqCst);
-                    set_server_ready(&window, &server, endpoint, info);
-                }
+        // A server that is running but not answering yet is loading its model: wait for it
+        // (up to 10 minutes) instead of telling the person that nothing runs.
+        let mut waited = false;
+        let status = loop {
+            let status = server_status();
+            let running = status["running"].as_bool() == Some(true);
+            let healthy = status["healthy"].as_bool() == Some(true);
+            if !running || healthy || (waited && server_waited_too_long(&server)) {
+                break status;
             }
+            if !waited {
+                waited = true;
+                server.waiting_since.lock().unwrap().replace(std::time::Instant::now());
+                let alias = text(&status["alias"]);
+                let weak = weak.clone();
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(window) = weak.upgrade() {
+                        if !window.get_server_busy() && !window.get_server_running() {
+                            window.set_server_status(format!("{alias} is loading (started outside this window)…").into());
+                        }
+                    }
+                });
+            }
+            std::thread::sleep(std::time::Duration::from_secs(2));
+        };
+        let ready = status["running"].as_bool() == Some(true) && status["healthy"].as_bool() == Some(true);
+        let found = ready
+            .then(|| {
+                let url = status["url"].as_str()?.to_string();
+                let key = status["api_key_path"].as_str().and_then(read_key)?;
+                Some((url, key))
+            })
+            .flatten();
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(window) = weak.upgrade() else { return };
+            if window.get_server_busy() || window.get_server_running() {
+                return;
+            }
+            let Some((url, key)) = found else {
+                if waited {
+                    window.set_server_status("The model that was loading did not become ready.".into());
+                }
+                return;
+            };
+            let alias = text(&status["alias"]);
+            let endpoint = Endpoint { url, key, alias: alias.clone(), cert: status["tls_cert"].as_str().map(str::to_string) };
+            let info = ServerInfo { alias, sharing: "Started outside this window.".into(), ..Default::default() };
+            server.context_per_user.store(status["context_per_user"].as_u64().unwrap_or(0), Ordering::SeqCst);
+            set_server_ready(&window, &server, endpoint, info);
         });
     });
+}
+
+fn server_waited_too_long(server: &Server) -> bool {
+    server.waiting_since.lock().unwrap().is_some_and(|since| since.elapsed() > std::time::Duration::from_secs(600))
 }
 
 /// How to start the server: for this window's chat, or for several people.
@@ -250,7 +289,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
                 }
                 Some("plan") => server.launching.store(true, Ordering::SeqCst),
                 Some("started") => {
-                    server.started_here.store(true, Ordering::SeqCst);
+                    *server.own_pid.lock().unwrap() = event["pid"].as_u64();
                     outcome = Some(started(&event));
                 }
                 Some("error") => outcome = Some(failed(&event)),
@@ -261,10 +300,10 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
         let cancelled = server.start.ended();
         if cancelled {
             // Ended halfway: a llama-server it had already launched must not stay behind.
-            if server.launching.load(Ordering::SeqCst) || server.started_here.load(Ordering::SeqCst) {
+            if server.launching.load(Ordering::SeqCst) || server.own_pid.lock().unwrap().is_some() {
                 jaull::serve_stop();
             }
-            server.started_here.store(false, Ordering::SeqCst);
+            *server.own_pid.lock().unwrap() = None;
         }
         let _ = slint::invoke_from_event_loop(move || {
             let Some(window) = weak.upgrade() else { return };
@@ -313,7 +352,7 @@ pub fn stop_model(window: &AppWindow, server: &Arc<Server>) {
             window.set_server_busy(false);
             if ok {
                 *server.endpoint.lock().unwrap() = None;
-                server.started_here.store(false, Ordering::SeqCst);
+                *server.own_pid.lock().unwrap() = None;
                 window.set_server_running(false);
                 window.set_server_status("The model is stopped and its memory is free.".into());
             } else {
@@ -390,10 +429,26 @@ pub fn check_limit(window: &AppWindow, checks: &Arc<LimitChecks>, repo: &str, qu
 /// window started, so neither keeps gigabytes of memory busy. Other servers are left alone.
 pub fn shut_down(server: &Server) {
     let starting = server.start.cancel();
-    let launched = starting && server.launching.load(Ordering::SeqCst);
-    if launched || server.started_here.load(Ordering::SeqCst) {
+    if starting && server.launching.load(Ordering::SeqCst) {
+        // This window's own start, cut halfway: its llama-server may be coming up.
+        jaull::serve_stop();
+        return;
+    }
+    let Some(own) = *server.own_pid.lock().unwrap() else { return };
+    // Stop it only if the server running now is still the one this window started.
+    if server_status()["pid"].as_u64() == Some(own) {
         jaull::serve_stop();
     }
+}
+
+/// `jaull serve status --json`, or Null when it cannot be read.
+fn server_status() -> Value {
+    jaull::command()
+        .args(["serve", "status", "--json"])
+        .output()
+        .ok()
+        .and_then(|out| serde_json::from_slice(&out.stdout).ok())
+        .unwrap_or(Value::Null)
 }
 
 /// `jaull runtime install --backend <b>`: the pinned llama.cpp build, downloaded and checked.

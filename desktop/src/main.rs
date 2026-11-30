@@ -123,6 +123,16 @@ fn main() -> Result<(), slint::PlatformError> {
     server::check_server(&window, &server);
     // `run`, split so the icon can be set once the window exists.
     window.show()?;
+    // The header's free RAM, every 3 s: one system call, nothing redraws unless it changes.
+    let weak = window.as_weak();
+    let refresh_free_ram = move || {
+        if let (Some(window), Some(free)) = (weak.upgrade(), hardware::available_ram_gib()) {
+            window.set_ram_free_gib(free);
+        }
+    };
+    refresh_free_ram();
+    let ram_timer = slint::Timer::default();
+    ram_timer.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(3), refresh_free_ram);
     // Once the event loop runs: Slint sets its own 256-pixel icon while it prepares the window.
     let weak = window.as_weak();
     slint::Timer::single_shot(std::time::Duration::from_millis(200), move || {

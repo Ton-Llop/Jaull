@@ -61,6 +61,14 @@ export component AppWindow inherits Window {
     icon: @image-url("icon.png");
     preferred-width: 980px;
     preferred-height: 680px;
+    // Fixed, so it does not follow the content (see the maximum below).
+    min-width: 760px;
+    min-height: 520px;
+    // The maximum is fixed too. Slint otherwise works both out from the page shown, and each time
+    // they change it hands Windows new limits and resizes the window to fit them: Start server
+    // (which opens the chat) shrank a maximised window.
+    max-width: 100000px;
+    max-height: 100000px;
     background: Theme.ink;
     default-font-family: "Departure Mono";
     default-font-size: 13px;
@@ -72,7 +80,16 @@ export component AppWindow inherits Window {
     in property <[Row]> rows;
     in property <string> status: "Detecting hardware…";
     in property <bool> busy: true;
-    in property <string> machine: "";
+    // The header: cores, RAM total and free now (refreshed every few seconds), the accelerator.
+    in property <string> machine-cores: "";
+    in property <string> machine-accelerator: "";
+    in property <float> ram-free-gib: 0;
+    function machine-line() -> string {
+        return root.machine-cores == "" ? "" : root.machine-cores
+            + " · \{round(root.ram-total-gib * 10) / 10} GiB RAM"
+            + (root.ram-free-gib > 0 ? " (\{round(root.ram-free-gib * 10) / 10} free)" : "")
+            + (root.machine-accelerator == "" ? "" : " · " + root.machine-accelerator);
+    }
     in property <float> ram-total-gib: 16;
     callback rescan();
 
@@ -434,7 +451,7 @@ export component AppWindow inherits Window {
                     Text { text: "|"; color: Theme.muted; font-size: Theme.text; }
                     Text { text: root.titles[root.page]; color: Theme.fg; font-size: Theme.text; }
                     Rectangle { horizontal-stretch: 1; }
-                    Text { text: root.machine; color: Theme.muted; font-size: Theme.small; overflow: elide; }
+                    Text { text: root.machine-line(); color: Theme.muted; font-size: Theme.small; overflow: elide; }
                 }
                 if root.page >= 5: HorizontalLayout {
                     alignment: start;
@@ -528,14 +545,19 @@ export component AppWindow inherits Window {
                     }
                     // The shark breaching, as on the TUI's home screen: it jumps once, then the
                     // water stays quiet for 5.2 s. Frames are the TUI's own art (src/jaull/tui/widgets/shark_art.py).
+                    // It gives up height first when the window is short (a running model adds the Chat
+                    // entry): cut from the top, the water stays in view.
                     HorizontalLayout {
                         alignment: center;
+                        min-height: 0px;
+                        preferred-height: 176px;
                         breach := Rectangle {
                             width: 144px;
-                            height: 176px;
+                            clip: true;
                             property <int> frame: 8;
                             property <[duration]> durations: [360ms, 300ms, 280ms, 300ms, 300ms, 300ms, 340ms, 450ms, 5200ms];
                             if breach.frame < 8: Image {
+                                y: parent.height - 176px;
                                 width: 144px;
                                 height: 176px;
                                 image-rendering: pixelated;
@@ -1250,7 +1272,7 @@ export component AppWindow inherits Window {
                             : root.storage-busy ? "reading the disk"
                             : root.server-running ? "model on " + root.server-url
                             : (root.page == 2 || root.page == 3) ? root.use-cases[root.use-case].to-lowercase() + " · " + root.priorities[root.priority].to-lowercase()
-                            : root.machine == "" ? "no model running" : root.machine;
+                            : root.machine-cores == "" ? "no model running" : root.machine-line();
                         color: root.server-running && !root.server-busy ? Theme.green : Theme.muted;
                         font-size: 11px;
                         vertical-alignment: center;

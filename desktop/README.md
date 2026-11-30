@@ -39,9 +39,15 @@ does not change how Jaull estimates or recommends. It only calls the CLI and sho
   HTTPS when the server is shared: then it trusts only Jaull's own self-signed certificate (which
   also covers 127.0.0.1), never the system's certificate store.
 - **A model the window started is stopped when the window closes**, so it does not keep gigabytes
-  of memory busy. A server started elsewhere (TUI, CLI) is used but left running. A download or a
-  start still running is cancelled, from its **Cancel** button or by closing the window; if
-  llama-server was already launching, `jaull serve stop` runs so it does not stay behind.
+  of memory busy. The window remembers that llama-server's pid (from `started`), and closing it
+  stops the server only if `serve status` still reports that pid: a server started later from the
+  CLI or the TUI is left alone. A server started elsewhere is used but left running; one that is
+  still loading when the window opens is waited for (up to 10 minutes) instead of being taken for
+  no server. A download or a start still running is cancelled, from its **Cancel** button or by
+  closing the window; if llama-server was already launching, `jaull serve stop` runs so it does not
+  stay behind.
+- **The header shows the RAM free now** next to the total, read from Windows every 3 seconds (one
+  system call; nothing redraws unless the number changes).
 
 ## Screens
 
@@ -148,6 +154,10 @@ processes), `format.rs`, `icon.rs` (the window icon at the screen's scale), `har
 (start, cancel, stop, llama.cpp install), `chat.rs`, `storage.rs` and `tools.rs` (Advanced tools).
 The window is `ui/app.slint`, with the colours in `ui/theme.slint` and the small pieces (buttons,
 options, fields, memory bars) in `ui/components.slint`. `cargo test` runs the Rust tests.
+
+CI runs `cargo test --locked` and `cargo clippy --locked` on Windows. The JSON the window reads
+is checked on the Python side, key by key, by `tests/test_desktop_contract.py`: a change to the
+engine that renames or drops one of those keys fails there, and the app has to change with it.
 
 ## Build and run
 

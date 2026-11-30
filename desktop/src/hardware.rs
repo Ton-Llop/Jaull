@@ -21,8 +21,9 @@ pub fn start_scan(window: &AppWindow) {
         let _ = slint::invoke_from_event_loop(move || {
             let Some(window) = weak.upgrade() else { return };
             match result {
-                Ok((rows, machine, ram_bytes)) => {
-                    window.set_machine(machine.into());
+                Ok((rows, (cores, accelerator), ram_bytes)) => {
+                    window.set_machine_cores(cores.into());
+                    window.set_machine_accelerator(accelerator.into());
                     if ram_bytes > 0.0 {
                         window.set_ram_total_gib((ram_bytes / GIB) as f32);
                     }
@@ -104,15 +105,14 @@ fn hardware_rows(hw: &Value) -> Vec<(String, String)> {
     rows
 }
 
-/// One line for the header: cores, RAM and the first accelerator with a usable backend.
-fn machine_summary(hw: &Value) -> String {
+/// For the header, which puts the RAM (total and free now) between them: the cores, and the
+/// first accelerator with a usable backend.
+fn machine_summary(hw: &Value) -> (String, String) {
+    let cores = match (hw["cpu"]["physical_cores"].as_u64(), hw["cpu"]["logical_cores"].as_u64()) {
+        (Some(p), Some(l)) => format!("{p}C/{l}T"),
+        _ => String::new(),
+    };
     let mut parts = Vec::new();
-    if let (Some(p), Some(l)) = (hw["cpu"]["physical_cores"].as_u64(), hw["cpu"]["logical_cores"].as_u64()) {
-        parts.push(format!("{p}C/{l}T"));
-    }
-    if let Some(ram) = gib(&hw["memory"]["total_bytes"]) {
-        parts.push(format!("{ram} RAM"));
-    }
     if let Some(acc) = hw["accelerators"].as_array().and_then(|a| a.first()) {
         let backend = acc["backends"]
             .as_array()
@@ -125,5 +125,22 @@ fn machine_summary(hw: &Value) -> String {
             None => text(&acc["name"]),
         });
     }
-    parts.join(" · ")
+    (cores, parts.join(" · "))
+}
+
+/// RAM free right now, in GiB, as Windows counts it (what Jaull calls available memory).
+#[cfg(windows)]
+pub fn available_ram_gib() -> Option<f32> {
+    use windows_sys::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    // SAFETY: GlobalMemoryStatusEx only fills the struct it is given, sized by dwLength.
+    unsafe {
+        let mut status: MEMORYSTATUSEX = std::mem::zeroed();
+        status.dwLength = std::mem::size_of::<MEMORYSTATUSEX>() as u32;
+        (GlobalMemoryStatusEx(&mut status) != 0).then(|| (status.ullAvailPhys as f64 / GIB) as f32)
+    }
+}
+
+#[cfg(not(windows))]
+pub fn available_ram_gib() -> Option<f32> {
+    None
 }
