@@ -7,7 +7,8 @@
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-[Website](https://jaull.tech) · [Quick start](#quick-start) ·
+[Website](https://jaull.tech) · [Windows desktop app](#windows-desktop-app) ·
+[Terminal quick start](#terminal-interface) ·
 [Serve a model](#serve-a-model-for-your-team) ·
 [What each button does](#what-each-button-does) · [Project status](STATUS.md)
 
@@ -20,6 +21,10 @@ with the exact file to get and the reason it picked each one.
 
 You don't need to know what GGUF, Q4_K_M or a KV cache is. If you do, every number is still
 there, and each one says whether it was measured or estimated.
+
+On Windows, the desktop app can search for models, open a local chat or set up an
+OpenAI-compatible server. The terminal interface and CLI also run on Linux and WSL2 and
+include benchmarks and quality evaluation.
 
 ![Jaull results screen from a real search on an RTX 2060](docs/assets/tui-results-rtx2060.svg)
 
@@ -70,9 +75,48 @@ explicit, tested rules.
 | CPU only | Tested on a laptop |
 | AMD (HIP, Vulkan) and Apple Silicon | Untested. A report from one of them helps a lot, see [Contributing](#contributing) |
 
-Operating systems: Linux, Windows and WSL2.
+CLI and terminal interface: Linux, Windows and WSL2. Native desktop app: Windows.
 
 ## Quick start
+
+### Windows desktop app
+
+Jaull Desktop is a Rust/Slint window over the same Python engine. It detects hardware, guides
+the search, shows estimated RAM and VRAM separately when applicable, and lets you start a
+model for chat or serve it over an OpenAI-compatible API. It also includes Scan, Inspect,
+Estimate, Doctor and storage cleanup. It idles at about 10 MiB and runs Jaull only while it
+works. See the [desktop guide](desktop/README.md).
+
+Install it from PowerShell, for your user and without administrator rights:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 | iex"
+```
+
+[`install.ps1`](install.ps1) downloads the latest `Jaull-Setup.exe` from
+[GitHub Releases](https://github.com/Ton-Llop/Jaull/releases/latest), checks it against the
+release's `SHA256SUMS.txt` and runs it silently. You can also download the installer from
+Releases and double-click it. It bundles Python and Jaull, so the PC needs nothing else, and
+adds a Start menu entry (and, if you want, a desktop shortcut). It goes to
+`%LOCALAPPDATA%\Programs\Jaull` and uninstalls from Windows Settings. It is unsigned, so
+SmartScreen may warn when you run it by hand ("More info" > "Run anyway"). llama.cpp is not
+bundled; the app offers **Install llama.cpp** when it is needed.
+
+Releases are built by the [release workflow](.github/workflows/release.yml) from a `v*` tag; the
+first one with the installer is `v0.2.0`. To build it yourself, or to run the app from this
+repository, you need [uv](https://docs.astral.sh/uv/), [Rust](https://rustup.rs/) (MSVC) with
+the Visual Studio C++ Build Tools, and for the installer Inno Setup 6
+(`winget install JRSoftware.InnoSetup`):
+
+```powershell
+uv sync --locked
+cd desktop
+cargo run --locked --release                                         # run it from the repository
+cd ..
+powershell -ExecutionPolicy Bypass -File desktop\installer\build.ps1  # or build the installer
+```
+
+### Terminal interface
 
 You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
@@ -95,46 +139,6 @@ uv run jaull runtime install --backend vulkan   # or cuda, or cpu
 ```
 
 If something doesn't work, `uv run jaull doctor` tells you what is missing for each action.
-
-### Windows desktop app (no terminal)
-
-A small native window over the same engine, for people who will not open a terminal: the TUI's
-screens (Guided analysis, Set up a local server, Advanced tools, Free disk space) plus a chat with
-the model it starts. It idles at about 10 MiB and runs Jaull only while it works. Details in
-[`desktop/README.md`](desktop/README.md).
-
-Install it from PowerShell, for your user and without administrator rights:
-
-```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 | iex"
-```
-
-[`install.ps1`](install.ps1) downloads the latest `Jaull-Setup.exe` from
-[Releases](https://github.com/Ton-Llop/Jaull/releases/latest), checks it against the release's
-`SHA256SUMS.txt` and runs it silently. You can also download the installer from Releases and
-double-click it. It carries its own Python with Jaull inside, so the PC needs nothing else, and
-it adds a Start menu entry (and, if you want, a desktop shortcut).
-
-It goes to `%LOCALAPPDATA%\Programs\Jaull` and uninstalls from Settings > Apps. The installer is
-not signed, so Windows SmartScreen warns when you run it by hand ("More info" > "Run anyway").
-llama.cpp is not included: when a model needs it, the app offers **Install llama.cpp**.
-
-A release is built by GitHub Actions ([`release.yml`](.github/workflows/release.yml)) when a tag
-like `v0.2.0` is pushed. To build the installer yourself you need [Rust](https://rustup.rs/)
-(MSVC toolchain), [uv](https://docs.astral.sh/uv/) and Inno Setup 6
-(`winget install JRSoftware.InnoSetup`):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File desktop\installer\build.ps1
-```
-
-To try it from the repository without installing (it uses the repository's `.venv`):
-
-```powershell
-uv sync --locked
-cd desktop
-cargo run --release
-```
 
 ### Serve a model for your team
 
@@ -168,10 +172,14 @@ With HTTPS the certificate is self-signed, so each client has to be told to trus
 (`jaull serve cert` makes it, and [docs/cli.md](docs/cli.md#serve--a-model-as-a-local-openai-compatible-server)
 explains the WSL case).
 
-On native Windows with a dedicated Intel GPU, the server also sleeps after 45 seconds without
-requests and loads the model file with direct I/O. On the B60 an idle card had its video
-memory copied into RAM, and a plain load filled the RAM of the PC. Both were measured on
-native Windows only, so Linux and WSL do not get them by default.
+On native Windows, Serve defaults to direct I/O (`-lm dio`) when the model fits entirely
+on the GPU, and to loading without memory mapping (`-lm none`) on CPU. The dedicated Intel
+GPU path also sets a 45-second idle sleep threshold. These defaults address RAM pressure
+observed during loading or idle use; they are not a guarantee against running out of RAM.
+
+`serve start` requires the whole model to fit on the selected GPU or in CPU RAM.
+Some recommendations can run with partial GPU offload, but that does not make them
+eligible for Serve.
 
 How many people can use it at once? One run on the B60 with the Qwen3.6 35B A3B
 (`UD-IQ4_XS`), 8 slots sharing a 192K context pool:
@@ -304,8 +312,10 @@ such as llvmpipe instead of treating them as usable accelerators. On Linux, a di
 Vulkan device can additionally obtain physical and, when the driver exposes it, available
 VRAM from DRM sysfs. Discrete Intel/AMD devices can also use unambiguously matched Vulkan
 heaps and, when exposed, the driver's allocation budget; that budget is not free VRAM.
-This path is implemented but awaits physical validation on the B60. Runtime execution
-still requires a compatible local binary, verified separately through `--list-devices`.
+Native Windows Vulkan execution and Serve were tested on the Arc Pro B60. Those tests
+compare specific runtime allocations against estimates; they do not validate general
+Vulkan heap or budget reporting. Execution still requires a compatible local binary,
+verified separately through `--list-devices`.
 
 **Model inspection.** Normalises any Hugging Face URL form to a `repo_id`, classifies the
 repository (`transformers` / `gguf` / `diffusers` / `onnx` / `adapter` / `unknown`) and
@@ -561,8 +571,10 @@ HellaSwag smoke/100 can use **CPU without CUDA** (`jaull quality run --backend c
 CUDA or a uniquely confirmed Vulkan device. Evaluation placement is separate from normal
 inference. New runs retain exact binary/build/device and HTTP provenance as schema-3
 diagnostics; they do not inherit historical CUDA comparability or change ranking. CPU
-can be much slower. CPU/Vulkan physical evaluation, including Intel B60, remains pending;
-IFEval keeps its audited CUDA contract. See [setup and reproducible examples](docs/quality-evaluation-pilot.md).
+can be much slower. The built-in CPU/Vulkan HellaSwag path still lacks physical validation.
+Jaull's ranking-eligible IFEval path keeps its audited CUDA contract; the
+[external IFEval run on the B60](docs/ifeval-b60-prova.md) is separate evidence.
+See [setup and reproducible examples](docs/quality-evaluation-pilot.md).
 
 ### Typical loop
 
@@ -739,10 +751,15 @@ Implemented and covered by tests:
 - [x] IFEval quality evaluation of exact GGUFs, with automatic evaluator setup
 - [x] Frozen `llama_bench_v2` speed protocol with plan-exact applicability
 - [x] Measured Quality, Fastest and Balanced policies over the base ranking
+- [x] Local OpenAI-compatible server setup with context sizing and optional LAN sharing
+- [x] Windows desktop app with Rust tests in CI and Python tests for the CLI JSON contract
+- [x] Tagged-release workflow for building and publishing the Windows installer
 
 Controlled concurrent-load experiments have been run on the [RTX 2060](validation/2060-1vs2vs4-users/)
 and [Intel Arc Pro B60](docs/TFG/concurrencia-b60.md). They are experimental evidence,
-not an automated deployment verdict.
+not an automated deployment verdict. See also the
+[RTX 2060 offload campaign](docs/TFG/resultados-offload-2060.md) for the difference between
+generation succeeding, fitting in dedicated VRAM and maintaining enough system RAM.
 
 Not implemented:
 
@@ -777,6 +794,7 @@ The references below describe the current implementation.
 | Document | Contents | Language |
 |---|---|---|
 | [docs/cli.md](docs/cli.md) | Command and option reference | English |
+| [desktop/README.md](desktop/README.md) | Windows desktop screens, build and CLI integration | English |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Current layers, dependency rules, `AdvisorService` | English |
 | [docs/estimation.md](docs/estimation.md) | Memory model, GGUF enrichment, compatibility | English |
 | [docs/recommendation.md](docs/recommendation.md) | Guided mode, discovery, scoring, licenses | English |
@@ -802,12 +820,12 @@ tool grew out of. Everything written for contributors is in English.
 
 The short version — the full list is in [docs/limitations.md](docs/limitations.md):
 
-- Recommendation and estimation never download weights or run inference. Only `run`,
-  validation and benchmarking do, and only when you ask for them.
+- Recommendation and estimation never download weights or run inference. Actions such as
+  Run, Validate, Benchmark and Start server handle weights when explicitly requested.
 - Memory-based compatibility reads NVML for NVIDIA, Linux DRM when available, or Vulkan
   device-local heaps and driver budgets for unambiguously identified discrete Intel/AMD
-  devices. Capacity alone does not demonstrate available memory. The Vulkan heap/budget
-  path still awaits physical B60 validation; unknown memory is never invented.
+  devices. Capacity or a driver allocation budget is not a live measurement of free VRAM.
+  The B60 tests do not validate general Vulkan budget reporting across drivers or devices.
 - Vulkan execution is validated on one machine, an Arc Pro B60 on native Windows (it is much
   slower under WSL2). HIP/ROCm execution is implemented but not validated on real hardware.
 - The CLI `run` path is limited to single-file GGUF artifacts.
@@ -817,7 +835,9 @@ The short version — the full list is in [docs/limitations.md](docs/limitations
 - Runtime overhead, device reserve and safety margin are documented heuristics tagged
   `ASSUMED`. Per-block offloading *is* modelled, but as a runtime-agnostic placement, not as
   a measured runtime layer cost — `gpu_transformer_blocks` is not the same unit as
-  llama.cpp's `--n-gpu-layers`.
+  llama.cpp's `--n-gpu-layers`. On Windows, a successful start with forced GPU offload
+  can still spill into system RAM. Reported host buffers also do not capture peak system
+  RAM pressure from memory-mapped weights.
 - The benchmark command measures single-process throughput. The concurrency sweeps on the
   B60 were run by hand: there is no load model or capacity curve in the product yet.
 - No estimate substitutes for a real benchmark. That is the entire point of the second half
