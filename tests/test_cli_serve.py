@@ -168,6 +168,7 @@ def test_start_json_streams_progress_and_never_prints_the_key(
     assert [line["event"] for line in lines] == ["progress", "plan", "progress", "started"]
     assert lines[0]["message"] == "Downloading model.gguf"
     assert lines[-1]["url"] == "http://127.0.0.1:8090"
+    assert lines[-1]["pid"] == 4242  # the window stops this process, and only this one
     assert lines[-1]["api_key_path"] == str(Path("/data/serve/api-key"))
     assert lines[-1]["tls_cert"] is None  # no HTTPS on this PC alone
     assert "sudo ufw allow" in lines[-1]["firewall_rule"]
@@ -261,7 +262,7 @@ def test_status_json_says_where_the_server_and_its_key_are(
     assert run_serve_status(FakeAdvisor(), as_json=True) == 0  # type: ignore[arg-type]
 
     payload = json.loads(capsys.readouterr().out)
-    assert payload["running"] and payload["healthy"]
+    assert payload["running"] and payload["healthy"] and payload["pid"] == 4242
     assert payload["url"] == "http://127.0.0.1:8090"
     assert payload["api_key_path"] == str(Path("/data/serve/api-key"))
     # The chat trims its history to this; STATE was saved without it.

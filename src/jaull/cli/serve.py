@@ -140,6 +140,8 @@ def run_serve_start(
         # The key itself is never printed here: a front end reads it from api_key_path.
         emit(
             "started",
+            # Which llama-server is this window's: closing it stops that process and no other.
+            pid=started.state.pid,
             alias=started.state.alias,
             url=started.state.url,
             lan_url=started.lan_url,
@@ -264,6 +266,7 @@ def run_serve_status(advisor: AdvisorService | None = None, *, as_json: bool = F
             "schema_version": 1,
             "running": status.running,
             "healthy": status.healthy,
+            "pid": state.pid if state else None,
             "alias": state.alias if state else None,
             "url": state.url if state else None,
             "api_key_path": str(resolved.server_api_key_path()),

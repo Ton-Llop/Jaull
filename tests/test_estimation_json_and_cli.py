@@ -132,10 +132,12 @@ def test_json_output_has_stable_schema(monkeypatch) -> None:
         500_000_000 * 2
     )
     assert decomposition["estimated_non_block_weight_bytes"] == 0
+    # The status depends on this machine's free memory, so any of them is valid here.
     assert payload["assessment"]["status"] in {
         "comfortable",
         "compatible",
         "tight",
+        "memory_pressure",
         "offloading_required",
         "insufficient",
         "unknown",

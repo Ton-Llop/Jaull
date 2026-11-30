@@ -78,6 +78,34 @@ jobs:
       - name: Verify packaged artifacts
         run: uv run python scripts/check_dist.py
 
+  # The desktop app (desktop/) is a Windows program in Rust. Its own tests run here; the JSON it
+  # reads from the engine is checked on the Python side by tests/test_desktop_contract.py.
+  desktop:
+    name: Desktop app (Windows, Rust)
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop
+
+      # --locked fails if Cargo.lock does not match Cargo.toml, as uv sync --locked does.
+      - name: Test
+        working-directory: desktop
+        run: cargo test --locked
+
+      - name: Lint
+        working-directory: desktop
+        run: cargo clippy --locked
+
   # Installing the wheel into a clean environment proves the entry point and the
   # bundled Textual resources work outside the repository checkout.
   smoke-install:
