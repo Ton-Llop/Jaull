@@ -1,13 +1,26 @@
 name: Release
 
-# Pushing a tag like v0.1.0 builds the Windows desktop installer and publishes it as a GitHub
-# release, with a SHA-256 list that install.ps1 checks before running anything.
+# A tag like v0.2.0 builds the Windows desktop installer and attaches it to that tag's GitHub
+# release (creating the release if there is none yet), with a SHA-256 list that install.ps1
+# checks before running anything.
+#
+# Two ways to start it: push the tag (git push origin v0.2.0), or publish a release from the
+# GitHub page with a new tag. If a tag made on the page does not start it, run this workflow by
+# hand (Actions > Release > Run workflow) with the tag's name.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build the installer for, e.g. v0.2.0"
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   windows-installer:
@@ -15,7 +28,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
+      # The tag's commit, also when started by hand from another branch.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -36,7 +52,7 @@ jobs:
       - name: Build the installer
         shell: pwsh
         run: |
-          $version = '${{ github.ref_name }}'.TrimStart('v')
+          $version = $env:TAG.TrimStart('v')
           powershell -ExecutionPolicy Bypass -File desktop\installer\build.ps1 -Version $version
           if ($LASTEXITCODE -ne 0) { exit 1 }
           $dir = 'desktop\target\installer'
@@ -47,9 +63,12 @@ jobs:
           } | Set-Content "$dir\SHA256SUMS.txt" -Encoding ascii
           Get-Content "$dir\SHA256SUMS.txt"
 
+      # Uses the tag's release if it exists (made on the GitHub page) and creates it otherwise,
+      # with notes GitHub writes from the commits and pull requests since the last tag.
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           generate_release_notes: true
           files: |
             desktop/target/installer/Jaull-Setup*.exe
