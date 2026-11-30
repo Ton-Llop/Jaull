@@ -1,0 +1,29 @@
+{
+  "case": "C0",
+  "ngl": "-1",
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-bench.exe -m C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\Qwen\\Qwen2.5-3B-Instruct-GGUF\\qwen2.5-3b-instruct-q4_k_m.gguf -ngl -1 -p 512 -n 128 -r 3 -o json",
+  "exit_code": 0,
+  "free_vram_before_mib": 5682,
+  "results": [
+    {
+      "test": "pp512",
+      "avg_ts": 3175.174318,
+      "stddev_ts": 98.079502,
+      "samples_ts": [
+        3223.29,
+        3062.33,
+        3239.91
+      ]
+    },
+    {
+      "test": "tg128",
+      "avg_ts": 113.100332,
+      "stddev_ts": 0.219216,
+      "samples_ts": [
+        113.181,
+        113.268,
+        112.852
+      ]
+    }
+  ]
+}

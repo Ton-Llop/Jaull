@@ -40,7 +40,20 @@ contexts (O1 to O4, Qwen2.5-7B Q4_K_M at 4,096 to 32,768) and a heavy offload (O
    `AdvisorService.plan_server` without starting anything. Planning needs the GGUF on disk, so it downloads and verifies the
    file if missing. `predicciones.csv` sums it up, with the free VRAM right before each case.
 
-3. Measurements: one case at a time, after the preregistration is committed. The method is in the preregistration.
+3. Measurements, one case at a time, after the preregistration is committed (method in the preregistration):
+
+   ```powershell
+   $m = "validation/offload-2060-<date>/mediciones"
+   uv run --locked python scripts/offload-2060/measure.py run O1 26 --out $m          # starts and asks for 32 tokens
+   uv run --locked python scripts/offload-2060/measure.py run O1 29 --fill --out $m   # level 3: ~90 % of the context
+   uv run --locked python scripts/offload-2060/measure.py bench O1 26 --out $m        # llama-bench pp512/tg128, 3 reps
+   ```
+
+   `run` writes `server.log` (with `-lv 4`, so it carries llama.cpp's memory breakdown), `vram.csv`, `ram.csv` and
+   `summary.json` in `<case>-ngl<N>[-fill]/`. It stops the server if available RAM drops below 1,024 MiB. `--extra` passes
+   further llama-server arguments verbatim (used to repeat C0 with the argv `jaull serve start` ran). C0 through
+   `jaull serve start` itself, and the O1 to O5 refusals, were run by hand with `--no-opencode-config`; their output is in
+   `C0-serve-start/` and `serve-refusals/`.
 
 ## Notes
 
@@ -48,3 +61,6 @@ contexts (O1 to O4, Qwen2.5-7B Q4_K_M at 4,096 to 32,768) and a heavy offload (O
   refuses the model. The `-ngl` under test is the one from `jaull estimate --device auto`.
 - The `-ngl` Jaull emits is not its count of transformer blocks on the GPU (23 blocks give `-ngl 26` for the 7B at 4,096).
   Measurements record llama.cpp's own `offloaded N/M layers` line.
+- On Windows the NVIDIA driver can spill device allocations into shared system memory, so a server can start with more on
+  "the GPU" than the card has. Compare llama.cpp's `projected to use X MiB ... vs Y MiB of free device memory` line.
+- The process private memory in `summary.json` is not RAM: under WDDM it also counts GPU allocations.

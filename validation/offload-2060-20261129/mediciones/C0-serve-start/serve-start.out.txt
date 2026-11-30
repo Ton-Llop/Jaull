@@ -1,0 +1,20 @@
+﻿Serving Qwen2.5-3B-Instruct-GGUF (qwen2.5-3b-instruct-q4_k_m.gguf) with llama-server (cuda).
+  1 user, 4096 tokens of context.
+  Largest context per person on this machine: 32768 tokens (the model was trained for 32768).
+  Prompt cache in RAM: up to 5.9 GiB (9.1 GiB of RAM free now).
+  The model file is read with -lm dio: it is not also copied into system RAM.
+  Predicted GPU memory: 2.4 GiB (serving limit 4.4 GiB).
+
+Ready at http://127.0.0.1:18081  (OpenAI API: http://127.0.0.1:18081/v1)
+API key: in C:\Users\<user>\AppData\Local\jaull\serve\api-key
+opencode config (it contains the API key): C:\Users\<user>\AppData\Local\jaull\serve\opencode.json
+  The server listens only on this PC, so it only works on this PC. Start with --lan to use it from another one.
+Start script: C:\Users\<user>\AppData\Local\jaull\serve\start-server.bat
+Stop it with: jaull serve stop
+Command that was run:
+  C:\Users\<user>\AppData\Local\jaull\runtimes\llama.cpp\b11889-windows-x86_64-cuda\llama-server.exe --model C:\Users\<user>\AppData\Local\jaull\models\Qwen\Qwen2.5-3B-Instruct-GGUF\qwen2.5-3b-instruct-q4_k_m.gguf --ctx-size 4096 --parallel 1 --n-gpu-layers -1 --device CUDA0 --host 127.0.0.1 --port 18081 --api-key-file C:\Users\<user>\AppData\Local\jaull\serve\api-key --alias Qwen2.5-3B-Instruct-GGUF --metrics --slots --no-webui --cache-ram 6044 -lm dio
+
+Note: llama.cpp b12849 is available. Jaull installs b11889, which is 34 days older and is the build validated with 
+Jaull. To try the newer one, run `jaull runtime install --backend <backend> --latest` (not validated).
+exit=0
+

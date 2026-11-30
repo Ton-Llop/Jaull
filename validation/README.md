@@ -77,7 +77,9 @@ discarded because it lacked the flags that print the memory breakdown. These log
 Windows with llama.cpp b11889 CUDA. The predictions in `predicciones/` were written before measuring, with Jaull at commit
 `e6f2199`; the method and hypotheses are in [`preregistre-offload-2060.md`](../docs/TFG/preregistre-offload-2060.md).
 Paths under the user profile are written as `C:\Users\<user>`. One GPU on one day: it does not calibrate anything.
-**Status: predictions only, no measurement yet.**
+Measured on 2026-11-30, after the preregistration commit `0f5b8eb`; results in
+[`resultados-offload-2060.md`](../docs/TFG/resultados-offload-2060.md). One run per point, three repetitions for
+llama-bench. The `server.log` files carry llama.cpp's memory breakdown.
 
 ## Retention policy
 

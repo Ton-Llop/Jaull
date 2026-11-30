@@ -1,0 +1,7 @@
+﻿{
+    "health":  "ok",
+    "tokens_predicted":  32,
+    "predicted_per_second":  3.041865091124466,
+    "free_vram_after_mib":  3249,
+    "private_mib":  2789
+}
