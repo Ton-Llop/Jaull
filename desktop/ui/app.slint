@@ -291,6 +291,8 @@ export component AppWindow inherits Window {
     // stops or llama.cpp installs: leaving it during a download must not lose the way back.
     property <bool> chat-open: root.server-running || root.server-busy || root.runtime-installing;
     callback quit();
+    // F11: the whole screen and no title bar (to show or record the app), F11 again to leave.
+    callback toggle-fullscreen();
     forward-focus: keys;
 
     function parent-of(p: int) -> int {
@@ -400,7 +402,7 @@ export component AppWindow inherits Window {
     }
 
     function keys-hint() -> string {
-        if (root.page == 0) { return "j/k move · enter open · q quit"; }
+        if (root.page == 0) { return "j/k move · enter open · F11 full screen · q quit"; }
         if (root.page == 2) { return "j/k answer · tab next question · space tick · enter find"; }
         if (root.page == 4) { return "i write · esc leave the box · h back"; }
         if (root.page == 8) { return "h back · refreshed every second"; }
@@ -439,6 +441,8 @@ export component AppWindow inherits Window {
         height: 100%;
         key-pressed(event) => {
             if (event.modifiers.control || event.modifiers.alt || event.modifiers.meta) { return reject; }
+            // Also while writing in a text box.
+            if (event.text == Key.F11) { root.toggle-fullscreen(); return accept; }
             if (event.text == Key.Escape) {
                 if (!self.has-focus) {
                     self.focus();

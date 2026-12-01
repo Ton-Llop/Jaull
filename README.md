@@ -12,6 +12,11 @@
 [Serve a model](#serve-a-model-for-your-team) ·
 [What each button does](#what-each-button-does) · [Project status](STATUS.md)
 
+![The Windows desktop app: scan the PC, search, pick a model, download it and chat](docs/assets/desktop-demo.gif)
+
+*The Windows desktop app on a PC with an AMD integrated GPU, from the home screen to a running
+chat. Waits are sped up; the line under the answer is the real speed (7.9 tokens per second).*
+
 Running a language model on your own computer means picking a model, a quantization and a
 runtime that fit in your memory. Most people find out the hard way, by downloading a model
 that doesn't fit or that crawls because half of it ended up in RAM. Jaull does that homework

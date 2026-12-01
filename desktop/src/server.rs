@@ -56,6 +56,9 @@ pub struct Server {
     launching: AtomicBool,
     /// When the window began waiting for a server that was still loading at start-up.
     waiting_since: Mutex<Option<std::time::Instant>>,
+    /// The last start asked for (repo, quantization, how): once llama.cpp is installed,
+    /// the same start goes on by itself.
+    last_start: Mutex<Option<(String, String, ServeRequest)>>,
 }
 
 fn read_key(path: &str) -> Option<String> {
@@ -140,6 +143,7 @@ fn server_waited_too_long(server: &Server) -> bool {
 }
 
 /// How to start the server: for this window's chat, or for several people.
+#[derive(Clone)]
 pub struct ServeRequest {
     pub users: i32,
     /// Tokens per person; empty leaves Jaull's default.
@@ -236,6 +240,7 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
     if window.get_server_busy() || window.get_server_running() || window.get_replying() {
         return;
     }
+    *server.last_start.lock().unwrap() = Some((repo.to_string(), quant.to_string(), request.clone()));
     let mut cmd = jaull::command();
     cmd.args(["serve", "start", repo, "--json"]);
     if !quant.is_empty() {
@@ -468,7 +473,7 @@ fn server_status() -> Value {
 
 /// `jaull runtime install --backend <b>`: the pinned llama.cpp build, downloaded and checked.
 /// `job` lets Cancel end it.
-pub fn install_runtime(window: &AppWindow, job: &Arc<Job>, backend: &str) {
+pub fn install_runtime(window: &AppWindow, job: &Arc<Job>, server: &Arc<Server>, backend: &str) {
     if job.running() {
         return;
     }
@@ -478,6 +483,7 @@ pub fn install_runtime(window: &AppWindow, job: &Arc<Job>, backend: &str) {
     cmd.args(["runtime", "install", "--backend", backend]).env("NO_COLOR", "1");
     let weak = window.as_weak();
     let job = Arc::clone(job);
+    let server = Arc::clone(server);
     std::thread::spawn(move || {
         let result = job.output(cmd);
         let _ = slint::invoke_from_event_loop(move || {
@@ -487,7 +493,15 @@ pub fn install_runtime(window: &AppWindow, job: &Arc<Job>, backend: &str) {
                 Ok(None) => window.set_server_status("llama.cpp install cancelled. Nothing was installed.".into()),
                 Ok(Some(out)) if out.status.success() => {
                     window.set_runtime_backend("".into());
-                    window.set_server_status("llama.cpp is installed. Start the model again.".into());
+                    // The model it was needed for starts now; it was already downloaded.
+                    let again = server.last_start.lock().unwrap().clone();
+                    match again {
+                        Some((repo, quant, request)) => {
+                            window.set_server_status("llama.cpp is installed. Starting the model…".into());
+                            use_model(&window, &server, &repo, &quant, request);
+                        }
+                        None => window.set_server_status("llama.cpp is installed. Start the model again.".into()),
+                    }
                 }
                 Ok(Some(out)) => {
                     let err = String::from_utf8_lossy(&out.stderr);

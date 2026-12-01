@@ -135,6 +135,7 @@ box has the focus, so typing never moves anything.
 | `Space` | In Your needs' languages, tick or untick the language the keys are on |
 | `i` | In the chat, put the cursor in the message box; in Your needs' Other, in the languages box |
 | `q` | Close the app, as closing the window does |
+| `F11` | Full screen without the title bar (to show or record the app); `F11` again to leave |
 | `d`, then `d` or `y` | In Free disk space, ask about the selected row, then remove it; `n` keeps it |
 
 The shark is the same four frames as the website's GIF (`ui/shark/`, 148×141, 140 ms each). Slint
@@ -164,7 +165,8 @@ JRSoftware.InnoSetup`).
 Tested on this laptop: a silent install into a test folder (87 s), the bundled Python running
 `jaull scan`, the installed app starting that Python and idling at 10.3 MiB, and a clean uninstall
 (no folder or Programs entry left). llama.cpp is not bundled: on a PC without it, starting a model
-offers **Install llama.cpp**, which runs `jaull runtime install` for the backend Jaull names. The
+offers **Install llama.cpp**, which runs `jaull runtime install` for the backend Jaull names, then
+starts the same model with the same options again. The
 installer is not code-signed, so Windows SmartScreen will warn the first time.
 
 ## Code
@@ -240,5 +242,6 @@ Cancelling **Install llama.cpp** was not tried, because llama.cpp is already ins
 - The installer is not signed, and it was tested on one PC only.
 - No Markdown in the chat, no saved conversations. The token count for the history is a rough
   estimate, not the model's tokenizer.
-- The **Install llama.cpp** button was not tried on a PC without llama.cpp.
+- **Install llama.cpp** was tried on one PC without llama.cpp (it worked); starting the model by
+  itself afterwards was not tried there yet.
 - The interface is in English, like the CLI and the TUI.

@@ -64,6 +64,10 @@ fn main() -> Result<(), slint::PlatformError> {
 
     on!(on_rescan, |w| hardware::start_scan(&w));
     // q: the same as closing the window, so the clean-up after `run` happens.
+    on!(on_toggle_fullscreen, |w| {
+        let window = w.window();
+        window.set_fullscreen(!window.is_fullscreen());
+    });
     on!(on_quit, |w| {
         let _ = w.hide();
         let _ = slint::quit_event_loop();
@@ -105,7 +109,8 @@ fn main() -> Result<(), slint::PlatformError> {
     let s = Arc::clone(&server);
     on!(on_stop_model, |w| server::stop_model(&w, &s));
     let j = Arc::clone(&install);
-    on!(on_install_runtime, |w, backend| server::install_runtime(&w, &j, &backend));
+    let s = Arc::clone(&server);
+    on!(on_install_runtime, |w, backend| server::install_runtime(&w, &j, &s, &backend));
     let j = Arc::clone(&install);
     on!(on_cancel_install, |_w| {
         j.cancel();
