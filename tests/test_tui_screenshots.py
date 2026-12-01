@@ -51,9 +51,9 @@ def test_the_two_hardware_states_are_not_the_same_picture(tmp_path: Path) -> Non
     assert "Building hardware profile" not in done
 
 
-# Captures of a real search on real hardware. The offline script cannot
+# Captures of real use on real hardware (a search, the desktop app). The offline script cannot
 # regenerate them, so they are kept by hand and listed here on purpose.
-REAL_CAPTURES = {"tui-results-rtx2060.svg"}
+REAL_CAPTURES = {"tui-results-rtx2060.svg", "desktop-demo.gif"}
 
 
 def test_the_readme_only_points_at_screenshots_the_script_writes() -> None:

@@ -5,12 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        The README roadmap lists what is already planned — workload/SLO modelling, load and
+        The roadmap (docs/roadmap.md) lists what is already planned — workload/SLO modelling, load and
         capacity experiments, deployment qualification and a reproducible deployment
         manifest. If your idea is one of those, an issue describing your concrete use case
         is still useful; it helps shape the design.
 
-  - type: textarea
+  - type: textarea  
     id: problem
     attributes:
       label: The problem

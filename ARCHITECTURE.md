@@ -352,6 +352,16 @@ compares the JSON and Markdown output against `tests/snapshots/report.json` and
 - **Frozen Pydantic v2 models** in `domain/`. No class mutates its state after construction.
 - **No mutable global singletons**: the service container and the advisor are built at the
   entry point and injected downwards.
+- **No terminal needed**: `application/`, `workflow/`, `discovery/` and `recommendation/` are
+  pure Python, so the whole guided pipeline runs, and is tested, without a terminal.
+- **Prediction, observation and comparison stay apart**: `MemoryEstimate`,
+  `ExecutionObservation` and `PredictionComparison` are three objects. A measurement never edits
+  a prediction.
+- **Fakes in tests**: every external dependency hides behind a `Protocol`, so tests inject fakes.
+- **Policies in one place**: every weight, threshold, budget and license rule lives in a
+  `policies.py` module.
+- The import test (`tests/test_architecture_dependencies.py`) scans imports with `ast`; its
+  exception list is exact and currently empty.
 
 ## Pending work (outside this cycle)
 

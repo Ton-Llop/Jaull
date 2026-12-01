@@ -1,6 +1,7 @@
 //! Monitor: what the running llama-server is doing, refreshed every second, as the TUI's
 //! Server monitor shows it. `jaull serve monitor` reads the server (the same reader and rates as
-//! the TUI) only while this page is open; nothing here estimates anything.
+//! the TUI) for as long as it runs, so the page opens with the last minute already in it, chats
+//! included; nothing here estimates anything.
 
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader};
@@ -37,7 +38,7 @@ fn uptime(seconds: u64) -> String {
     }
 }
 
-/// Starts reading the server while the Monitor page is shown; `stop` ends it.
+/// Starts reading the server once it runs; `stop` ends it when it stops.
 pub fn start(window: &AppWindow, job: &Arc<Job>) {
     let mine = OPENING.fetch_add(1, Ordering::SeqCst) + 1;
     job.cancel();

@@ -241,6 +241,9 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
         return;
     }
     *server.last_start.lock().unwrap() = Some((repo.to_string(), quant.to_string(), request.clone()));
+    // A new model starts a new conversation: the last one must not show while this one loads.
+    window.set_messages(ModelRc::from(Rc::new(VecModel::<Msg>::default())));
+    window.set_chat_note("".into());
     let mut cmd = jaull::command();
     cmd.args(["serve", "start", repo, "--json"]);
     if !quant.is_empty() {

@@ -12,7 +12,7 @@
 //   chat      the conversation with llama-server
 //   speed     measuring a downloaded model's speed (jaull benchmark)
 //   storage   downloaded files (jaull storage)
-//   monitor   the Server monitor page (jaull serve monitor)
+//   monitor   the Server monitor page (jaull serve monitor, read while a server runs)
 //   tools     Advanced tools (jaull inspect, estimate, doctor)
 #![windows_subsystem = "windows"]
 
@@ -130,7 +130,7 @@ fn main() -> Result<(), slint::PlatformError> {
     });
 
     let j = Arc::clone(&monitor_job);
-    on!(on_monitor_visible, |w, shown| if shown { monitor::start(&w, &j) } else { monitor::stop(&j) });
+    on!(on_monitor_reading, |w, running| if running { monitor::start(&w, &j) } else { monitor::stop(&j) });
 
     on!(on_refresh_storage, |w| storage::refresh(&w));
     on!(on_remove_model, |w, repo, filename| storage::remove(&w, vec![repo.to_string(), filename.to_string()]));

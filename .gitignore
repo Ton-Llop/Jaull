@@ -157,6 +157,8 @@ benchmarks/results/
 reports/
 *.html.out
 *.gif
+# ...except the README and docs images, kept by hand.
+!docs/assets/*.gif
 /brag-output*
 
 

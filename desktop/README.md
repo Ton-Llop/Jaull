@@ -106,7 +106,8 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    chat and setup pages. People answering and waiting, writing and prompt-reading speed, a minute
    of writing speed as bars, the context in use (all and per conversation), system RAM with the
    TUI's low-RAM warning, and llama-server's own RAM (VRAM per process only on NVIDIA). It reads
-   the server only while the page is open.
+   the server once a second for as long as it runs, so the page opens with the last minute in it,
+   chats included. Starting a model clears the previous conversation; chats are not saved.
 
 In the chat, each answer ends with llama-server's own figures for it (tokens per second, tokens,
 the prompt and what came from the cache), from the `timings` of its last streamed chunk. Questions

@@ -217,8 +217,10 @@ export component AppWindow inherits Window {
     // A new result is below the fold: the form scrolls to it once, when it arrives.
     property <bool> speed-scroll: false;
     changed speed-result => { if (root.speed-result != "") { root.speed-scroll = true; } }
-    // Server monitor (page 8): `jaull serve monitor`, read only while the page is open.
-    callback monitor-visible(bool);
+    // Server monitor (page 8): `jaull serve monitor`, read the whole time a server runs.
+    // Reads the server the whole time it runs, so the page opens with the last minute in it.
+    callback monitor-reading(bool);
+    changed server-running => { root.monitor-reading(root.server-running); }
     in property <bool> monitor-live: false;
     in property <string> monitor-header;
     in property <int> monitor-answering;
@@ -272,7 +274,6 @@ export component AppWindow inherits Window {
         // Back from the chat returns to the page that opened it.
         if (root.page == 4 && root.shown-page != 4 && root.shown-page != 8) { root.chat-from = root.shown-page == 0 || root.shown-page == 5 ? root.shown-page : 3; }
         if (root.page == 8 && root.shown-page != 8) { root.monitor-from = root.shown-page == 4 ? 4 : 5; }
-        root.monitor-visible(root.page == 8);
         root.shown-page = root.page;
         root.cursor = 0;
         keys.focus();
