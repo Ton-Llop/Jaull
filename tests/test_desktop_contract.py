@@ -111,7 +111,8 @@ def test_serve_start_has_what_the_chat_page_reads(capsys: pytest.CaptureFixture[
     started = _json_lines(capsys)[-1]
     assert started["event"] == "started"
     assert _missing(started, [
-        "pid", "alias", "url", "lan_url", "api_key_path", "web_ui", "tls_cert", "firewall_rule",
+        "pid", "alias", "url", "lan_url", "api_key_path", "opencode_config_path", "web_ui",
+        "tls_cert", "firewall_rule",
         "users", "context_per_user", "total_context", "opencode_command", "wsl_command",
     ]) == []
 

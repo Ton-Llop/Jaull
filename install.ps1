@@ -1,7 +1,9 @@
 # Installs the Jaull desktop app on Windows, for this user and without administrator rights:
 # the latest installer from GitHub Releases, checked against its published SHA-256, run silently.
 #
-#   powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 | iex"
+#   powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 -OutFile ([IO.Path]::GetTempPath() + 'jaull-install.ps1'); & ([IO.Path]::GetTempPath() + 'jaull-install.ps1')"
+#
+# Saved to a file and run, not piped into iex: on some PCs `irm ... | iex` got an empty string.
 #
 # Reading this file first is a good idea; it only downloads and runs Jaull-Setup.exe.
 $ErrorActionPreference = 'Stop'

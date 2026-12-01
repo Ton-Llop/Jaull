@@ -87,13 +87,14 @@ model for chat or serve it over an OpenAI-compatible API. It also includes Scan,
 Estimate, Doctor and storage cleanup. It idles at about 10 MiB and runs Jaull only while it
 works. See the [desktop guide](desktop/README.md).
 
-Install it from PowerShell, for your user and without administrator rights:
+Install it from PowerShell or the Command Prompt, for your user and without administrator rights:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/Ton-Llop/Jaull/master/install.ps1 -OutFile ([IO.Path]::GetTempPath() + 'jaull-install.ps1'); & ([IO.Path]::GetTempPath() + 'jaull-install.ps1')"
 ```
 
-[`install.ps1`](install.ps1) downloads the latest `Jaull-Setup.exe` from
+It saves [`install.ps1`](install.ps1) to your temporary folder and runs it (piping it into
+`iex` failed on some PCs). The script downloads the latest `Jaull-Setup.exe` from
 [GitHub Releases](https://github.com/Ton-Llop/Jaull/releases/latest), checks it against the
 release's `SHA256SUMS.txt` and runs it silently. You can also download the installer from
 Releases and double-click it. It bundles Python and Jaull, so the PC needs nothing else, and
