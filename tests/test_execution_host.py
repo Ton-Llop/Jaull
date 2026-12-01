@@ -419,3 +419,43 @@ def _pid_is_live_or_zombie(pid: int) -> bool:
         return True
     except psutil.Error:
         return False
+
+
+def test_host_backend_hands_over_stderr_lines_while_it_runs() -> None:
+    # The desktop app's speed screen follows llama-bench this way.
+    backend = HostExecutionBackend(sample_interval_seconds=0.01)
+    seen: list[str] = []
+    script = (
+        "import sys, time\n"
+        "for i in range(3):\n"
+        "    print(f'step {i}', file=sys.stderr, flush=True)\n"
+        "    time.sleep(0.05)\n"
+        "print('table')\n"
+    )
+
+    result = backend.execute(
+        ExecutionRequest(command=(sys.executable, "-c", script)), on_stderr_line=seen.append
+    )
+
+    assert seen == ["step 0", "step 1", "step 2"]
+    # The result holds the same text as without the callback.
+    assert result.stderr == "step 0\nstep 1\nstep 2\n"
+    assert result.stdout == "table\n"
+    assert result.observation.success is True
+
+
+def test_host_backend_streaming_still_times_out_and_survives_a_failing_callback() -> None:
+    backend = HostExecutionBackend(sample_interval_seconds=0.01)
+
+    def broken(_: str) -> None:
+        raise RuntimeError("the window went away")
+
+    script = "import sys, time; print('x', file=sys.stderr, flush=True); time.sleep(5)"
+    with pytest.raises(ExecutionTimeoutError) as ctx:
+        backend.execute(
+            ExecutionRequest(command=(sys.executable, "-c", script), timeout_seconds=0.5),
+            on_stderr_line=broken,
+        )
+    assert ctx.value.result is not None
+    assert ctx.value.result.stderr == "x\n"
+    assert ctx.value.result.observation.failure_reason is ExecutionFailureReason.TIMEOUT

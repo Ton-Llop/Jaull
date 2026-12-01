@@ -47,6 +47,7 @@ class _Advisor:
     def __init__(self, *, downloaded: bool = True, success: bool = True) -> None:
         self.downloaded = downloaded
         self.success = success
+        self.allow_download = False
         self.benchmarked: list[Any] = []
 
     def resolve_artifact(self, repo_id: str, **kwargs: Any) -> Any:
@@ -58,7 +59,7 @@ class _Advisor:
         return SimpleNamespace(plan=PLAN)
 
     def benchmark_plan_speed(self, plan: Any, **kwargs: Any) -> Any:
-        assert kwargs["allow_download"] is False  # measuring never downloads
+        assert kwargs["allow_download"] is self.allow_download  # only when asked
         self.benchmarked.append(plan)
         record = SimpleNamespace(identity=SimpleNamespace(benchmark_id="bench-1"),
                                  observation=_observation(self.success))
@@ -110,3 +111,64 @@ def test_a_failed_llama_bench_is_an_error_with_its_message(
     assert _run(_Advisor(success=False)) == 7
     last = _lines(capsys)[-1]
     assert (last["event"], last["message"]) == ("error", "llama-bench ran out of memory")
+
+
+
+def _record(repo: str, quant: str, *, day: int, success: bool = True) -> Any:
+    from datetime import UTC, datetime
+
+    return SimpleNamespace(
+        identity=SimpleNamespace(benchmark_id=f"bench-{repo}-{day}",
+                                 created_at=datetime(2026, 12, day, tzinfo=UTC)),
+        artifact=SimpleNamespace(repo_id=repo, quantization=quant),
+        observation=_observation(success),
+        requested_backend=ComputeBackend.CUDA, requested_device="CUDA0",
+        gpu_layers=SimpleNamespace(label="all"),
+    )
+
+
+class _Store:
+    def __init__(self, records: list[Any]) -> None:
+        self.records = {record.identity.benchmark_id: record for record in records}
+
+    def list_benchmark_ids(self) -> list[str]:
+        return list(self.records)
+
+    def load_benchmark_record(self, benchmark_id: str) -> Any:
+        return self.records[benchmark_id]
+
+
+def test_history_lists_this_models_stored_speeds_newest_first(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from jaull.cli.benchmark import run_benchmark_history
+
+    store = _Store([
+        _record("a/b-GGUF", "Q4_K_M", day=1),
+        _record("a/b-GGUF", "Q4_K_M", day=3),
+        _record("a/b-GGUF", "Q8_0", day=2),  # another file
+        _record("other/b-GGUF", "Q4_K_M", day=4),  # another repository
+        _record("a/b-GGUF", "Q4_K_M", day=5, success=False),  # failures are not speeds
+    ])
+    assert run_benchmark_history("a/b-GGUF", quantization="q4_k_m", advisor=store,  # type: ignore[arg-type]
+                                 as_json=True) == 0
+
+    history = _lines(capsys)[0]
+    assert history["event"] == "history"
+    assert [run["created_at"][:10] for run in history["runs"]] == ["2026-12-03", "2026-12-01"]
+    assert history["runs"][0]["generation_tokens_per_second"] == 59.2
+    assert history["runs"][0]["gpu_layers"] == "all"
+
+
+def test_download_lets_a_model_that_is_not_on_disk_be_measured(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The desktop app asks first, then passes --download.
+    advisor = _Advisor(downloaded=False)
+    advisor.allow_download = True
+    code = run_benchmark_speed(
+        "a/b-GGUF", quantization="Q4_K_M", advisor=advisor,  # type: ignore[arg-type]
+        as_json=True, plan_builder=lambda *_: "plan",  # type: ignore[arg-type,return-value]
+        allow_download=True,
+    )
+    assert code == 0 and _lines(capsys)[-1]["event"] == "result"

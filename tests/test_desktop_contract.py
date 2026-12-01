@@ -8,6 +8,7 @@ a key changes on purpose, change the app with it.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -202,3 +203,21 @@ def test_serve_monitor_has_what_the_monitor_page_reads(capsys: pytest.CaptureFix
         "slots[].used_tokens", "slots[].busy", "note", "process_ram_bytes",
         "process_vram_bytes", "ram_available_bytes", "ram_total_bytes", "ram_low",
     ]) == []
+
+
+# speed.rs (stored_run): the app reads saved speeds straight from the benchmark files.
+def test_a_saved_benchmark_file_has_what_the_speed_history_reads(tmp_path: Path) -> None:
+    from jaull.benchmarks.storage import BenchmarkStore
+    from tests._case_fixtures import benchmark_record
+
+    path = BenchmarkStore(tmp_path).save(benchmark_record())
+    envelope = json.loads(path.read_text(encoding="utf-8"))
+    assert _missing(envelope, [
+        "benchmark.identity.created_at", "benchmark.artifact.repo_id",
+        "benchmark.artifact.quantization", "benchmark.requested_backend",
+        "benchmark.gpu_layers.full_offload", "benchmark.gpu_layers.count",
+        "benchmark.observation.success", "benchmark.observation.methodology",
+        "benchmark.observation.measurements[].kind",
+        "benchmark.observation.measurements[].mean_tokens_per_second",
+    ]) == []
+

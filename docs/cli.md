@@ -162,17 +162,29 @@ rejected explicitly, and Transformers execution is only available from the TUI.
 ```bash
 jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M
 jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M --json
+jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M --download   # download it first if missing
+jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M --history    # the speeds stored for it
 ```
 
 The TUI's speed measurement for one model: `llama_bench_v2` with prompt processing (pp512) and
 generation (tg128), five repetitions, on the placement `jaull run` would use (backend, device and
 `--n-gpu-layers` from the launch policy). The record is stored with the other benchmarks, so the
-Fastest policy can use it. It never downloads: a model that is not on disk is an error (exit 4).
+Fastest policy can use it. It downloads only with `--download` (with the same progress lines as
+`serve start`); otherwise a model that is not on disk is an error (exit 4).
 
-With `--json` it prints JSON lines: `progress` (`message`) while it prepares and measures, then
+While it measures, llama-bench runs with `--progress`, which only prints which test and run is
+going; nothing measured changes, and applicability does not read it. With `--json` it prints JSON
+lines: `progress` (`message`) while it prepares, the same with `step` and `steps` (a warm-up plus
+five runs for each of the two tests: 12 steps) while llama-bench runs, and with `finished`
+(`prompt` or `generation`) and `tokens_per_second` when a test ends; then
 `result` (`prompt_tokens_per_second`, `generation_tokens_per_second`, their `_stddev`, the token
 counts, `repetitions`, `backend`, `device`, `n_gpu_layers`, `benchmark_id`, `saved_path`) or
 `error` (`message`, `code`). The desktop app's **Speed on this PC** reads this.
+
+`--history` measures nothing: it prints the successful speeds stored for that repository and
+quantization, newest first (`history` with `runs`: `created_at`, `methodology`, `backend`,
+`device`, `gpu_layers` and the speeds). Whether one applies to a ranking is the Fastest policy's
+decision, not the list's.
 
 Exit codes: `2` invalid model reference, `3` quantization not found, `4` not downloaded or artifact
 error, `6` planning or runtime error, `7` llama-bench failed.

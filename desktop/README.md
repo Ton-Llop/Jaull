@@ -77,7 +77,11 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    unified memory), and a detail pane: **Use this model** (this PC,
    for the chat, with the context of the estimate), **Serve it for other people** (people at once,
    context per person, shared context, local network, as in the demo's Serve view), fit, required
-   memory, reasons and warnings.
+   memory, reasons and warnings. **Measure speed** opens Speed on this PC for that model; a file
+   that is not on disk is downloaded first, after asking. Under the buttons, the last speed stored
+   for it. **Context on this PC** (the TUI's Context tab, on request:
+   `jaull estimate --context-sweep`) shows the memory at each context and the largest that fits,
+   with the RAM free when it is asked. The fit itself stays the one computed when you searched.
 5. **Chat**: the server's URLs, the API key (hidden until asked), the firewall rule when shared,
    llama.cpp's chat page when it is on, the command to run opencode so it trusts the certificate
    (and the same command for opencode inside WSL), the
@@ -95,9 +99,8 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    needs the local network with HTTPS; the chat page then shows the opencode command for WSL. A
    file whose quantization Jaull does not recognise is shown but cannot be started from here.
    **Speed on this PC** measures the selected model (`jaull benchmark --json`: llama-bench, pp512
-   and tg128, five runs, on the placement Jaull would use) and shows how fast it writes and reads
-   a prompt; Jaull stores the record. It never downloads, can be cancelled, and is off while a
-   model runs, since both would share the memory and the GPU.
+   and tg128, five runs, on the placement Jaull would use); Jaull stores the record. It is off
+   while a model runs, since both would share the memory and the GPU.
 7. **Advanced tools**: Scan (opens Hardware), Inspect, Estimate and Doctor, which run the CLI and
    show its plain-text report. **Cancel** ends a tool that takes long.
 8. **Free disk space**: the downloaded files and the evaluation logs with their sizes; **Remove**
@@ -108,6 +111,10 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
    TUI's low-RAM warning, and llama-server's own RAM (VRAM per process only on NVIDIA). It reads
    the server once a second for as long as it runs, so the page opens with the last minute in it,
    chats included. Starting a model clears the previous conversation; chats are not saved.
+10. **Speed on this PC**: the measurement as it happens, from llama-bench's own progress: the
+    step (of 12), the run going on, a bar, the time, the TUI's patrolling shark, each test's speed as
+    it ends, and the milestones; then the speeds stored for that model
+    (`jaull benchmark --history`). Back or Esc while it runs cancel it.
 
 In the chat, each answer ends with llama-server's own figures for it (tokens per second, tokens,
 the prompt and what came from the cache), from the `timings` of its last streamed chunk. Questions

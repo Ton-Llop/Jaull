@@ -11,7 +11,7 @@ from jaull.application.serving.policies import (
     SERVE_DEFAULT_CONTEXT_PER_USER,
     SERVE_DEFAULT_USERS,
 )
-from jaull.cli.benchmark import run_benchmark_speed
+from jaull.cli.benchmark import run_benchmark_history, run_benchmark_speed
 from jaull.cli.cases import (
     CaseOptions,
     CreateCaseOptions,
@@ -364,9 +364,21 @@ def benchmark_command(
     as_json: bool = typer.Option(
         False, "--json", help="Emit JSON lines (progress, then result or error) for a front end."
     ),
+    history: bool = typer.Option(
+        False, "--history", help="Measure nothing: list the speeds stored for this model."
+    ),
+    download: bool = typer.Option(
+        False, "--download", help="Download the model first if it is not on this PC."
+    ),
 ) -> None:
+    if history:
+        raise typer.Exit(
+            code=run_benchmark_history(reference, quantization=quantization, as_json=as_json)
+        )
     raise typer.Exit(
-        code=run_benchmark_speed(reference, quantization=quantization, as_json=as_json)
+        code=run_benchmark_speed(
+            reference, quantization=quantization, as_json=as_json, allow_download=download
+        )
     )
 
 

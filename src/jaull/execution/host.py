@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import subprocess
+import threading
 import time
+from collections.abc import Callable
+from typing import IO
 
 import psutil
 
@@ -42,7 +46,17 @@ class HostExecutionBackend:
         self._sample_interval_seconds = sample_interval_seconds
         self._nvml_provider = nvml_provider
 
-    def execute(self, request: ExecutionRequest) -> ExecutionResult:
+    def execute(
+        self,
+        request: ExecutionRequest,
+        *,
+        on_stderr_line: Callable[[str], None] | None = None,
+    ) -> ExecutionResult:
+        """Run ``request``; ``on_stderr_line`` gets each stderr line as it is written.
+
+        Without it the output is collected at the end, as always. With it, stderr is read
+        live (stdout too, so neither pipe fills up); the result holds the same text.
+        """
         check_cancelled()
         start = time.perf_counter()
         metadata = ExecutionMeasurementMetadata(
@@ -93,12 +107,21 @@ class HostExecutionBackend:
         )
         try:
             sampler.sample()
-            stdout, stderr, timed_out = self._communicate_with_sampling(
-                process=process,
-                request=request,
-                start=start,
-                sampler=sampler,
-            )
+            if on_stderr_line is None:
+                stdout, stderr, timed_out = self._communicate_with_sampling(
+                    process=process,
+                    request=request,
+                    start=start,
+                    sampler=sampler,
+                )
+            else:
+                stdout, stderr, timed_out = self._stream_with_sampling(
+                    process=process,
+                    request=request,
+                    start=start,
+                    sampler=sampler,
+                    on_stderr_line=on_stderr_line,
+                )
             sampler.sample()
             exit_code = process.returncode
             if timed_out:
@@ -167,6 +190,56 @@ class HostExecutionBackend:
             except subprocess.TimeoutExpired:
                 sampler.sample()
 
+    def _stream_with_sampling(
+        self,
+        *,
+        process: subprocess.Popen[str],
+        request: ExecutionRequest,
+        start: float,
+        sampler: _ProcessExecutionSampler,
+        on_stderr_line: Callable[[str], None],
+    ) -> tuple[str, str, bool]:
+        """Like ``_communicate_with_sampling``, handing over stderr line by line."""
+        assert process.stdout is not None and process.stderr is not None
+        stdout_lines: list[str] = []
+        stderr_lines: list[str] = []
+        readers = (
+            threading.Thread(target=_read_lines, args=(process.stdout, stdout_lines, None),
+                             daemon=True),
+            threading.Thread(target=_read_lines, args=(process.stderr, stderr_lines,
+                                                       on_stderr_line), daemon=True),
+        )
+        for reader in readers:
+            reader.start()
+        timed_out = False
+        try:
+            while process.poll() is None:
+                check_cancelled()
+                remaining = request.timeout_seconds - (time.perf_counter() - start)
+                if remaining <= 0:
+                    sampler.sample()
+                    timed_out = True
+                    self._terminate(process)
+                    break
+                try:
+                    process.wait(timeout=min(self._sample_interval_seconds, remaining))
+                except subprocess.TimeoutExpired:
+                    sampler.sample()
+        finally:
+            if process.poll() is None:
+                self._terminate(process)
+            for reader in readers:
+                reader.join(timeout=_TERMINATE_GRACE_SECONDS)
+        return "".join(stdout_lines), "".join(stderr_lines), timed_out
+
+    def _terminate(self, process: subprocess.Popen[str]) -> None:
+        process.terminate()
+        try:
+            process.wait(timeout=_TERMINATE_GRACE_SECONDS)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
     def _terminate_and_drain(
         self, process: subprocess.Popen[str]
     ) -> tuple[str, str]:
@@ -178,6 +251,18 @@ class HostExecutionBackend:
             process.kill()
             stdout, stderr = process.communicate()
         return stdout, stderr
+
+
+def _read_lines(
+    pipe: IO[str], into: list[str], on_line: Callable[[str], None] | None
+) -> None:
+    """Collects a pipe line by line; a failing ``on_line`` never stops the collecting."""
+    for line in pipe:
+        into.append(line)
+        if on_line is not None:
+            # Progress is optional; the collected output is what counts.
+            with contextlib.suppress(Exception):
+                on_line(line.rstrip("\r\n"))
 
 
 def _process_environment(request: ExecutionRequest) -> dict[str, str] | None:

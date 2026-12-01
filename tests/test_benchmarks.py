@@ -827,3 +827,21 @@ def _record(
             version_text="llama-bench test",
         ),
     )
+
+
+def test_progress_only_adds_a_printing_flag_to_the_frozen_command(tmp_path: Path) -> None:
+    # --progress only prints which run is going (the desktop app shows it); every
+    # protocol flag stays exactly as it was.
+    model = tmp_path / "model.gguf"
+    model.write_bytes(b"gguf")
+    request = BenchmarkRequest(
+        artifact=_artifact(model),
+        runtime=_runtime(ngl=0),
+        backend=ComputeBackend.CPU,
+        device="none",
+        gpu_layers=BenchmarkGpuLayers.count_layers(0),
+    )
+    plain = build_llama_bench_command("llama-bench", request, threads=6)
+    live = build_llama_bench_command("llama-bench", request, threads=6, progress=True)
+    assert "--progress" not in plain
+    assert live == (*plain, "--progress")

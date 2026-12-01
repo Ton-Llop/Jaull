@@ -3,7 +3,7 @@
 import "fonts/DepartureMono-Regular.otf";
 
 import { Theme } from "theme.slint";
-import { StatCard } from "components.slint";
+import { StatCard, Patrol } from "components.slint";
 import { Label, Muted, TButton, Dot, Option, Question, InlineQuestion, Field, MemoryBar, MemoryRow, ChatInput, Card, Hr, Chip, Toggle, Copyable, KV } from "components.slint";
 
 export struct Row {
@@ -42,6 +42,26 @@ export struct SlotRow {
     fraction: float,
     text: string,
     busy: bool,
+}
+
+// One context of the sweep (jaull estimate --context-sweep): the TUI's Context tab.
+export struct ContextRow {
+    tokens: string,
+    fraction: float,
+    total: string,
+    kv: string,
+    status: string,
+    words: string,
+    largest: bool,
+}
+
+// One stored speed of a model (jaull benchmark --history).
+export struct SpeedRun {
+    when: string,
+    writing: string,
+    reading: string,
+    place: string,
+    method: string,
 }
 
 export struct Msg {
@@ -201,6 +221,7 @@ export component AppWindow inherits Window {
     }
     changed setup-selected => {
         root.request-limit();
+        if (root.page == 5 && root.local-models.length > 0) { root.last-speed-for(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant); }
         // A speed belongs to the model it measured.
         if (!root.speed-running) {
             root.speed-result = "";
@@ -208,11 +229,52 @@ export component AppWindow inherits Window {
         }
     }
     changed serve-people => { root.request-limit(); }
-    // Speed on this PC (Set up a local server): `jaull benchmark` for the selected model.
+    // Speed on this PC (Set up a local server, and Results): `jaull benchmark` for one model.
     in property <bool> speed-running: false;
+    // The Speed page (9): what llama-bench is doing, then the speeds stored for that model.
+    in property <string> speed-model;
+    in property <float> speed-fraction;
+    in property <string> speed-step;
+    in property <string> speed-reading;
+    in property <string> speed-writing;
+    in property <[string]> speed-log;
+    in property <[SpeedRun]> speed-history;
+    in property <string> speed-history-note;
+    property <int> speed-seconds: 0;
+    property <int> speed-from: 3;
+    changed speed-running => { if (root.speed-running) { root.speed-seconds = 0; } }
+    // Under Measure speed (Results and Setup): the newest speed stored for that model.
+    in property <string> last-speed;
+    callback last-speed-for(string, string);
+    // Results → Context on this PC: asked for, since a sweep estimates the model several times.
+    callback sweep-context(string, string);
+    callback forget-context();
+    in property <bool> context-busy: false;
+    in property <[ContextRow]> context-rows;
+    in property <string> context-headline;
+    in property <string> context-note;
+    // Results: whether the selected recommendation's file is downloaded (Speed never downloads).
+    in property <bool> rec-downloaded: false;
+    callback check-rec-downloaded();
+    changed selected => {
+        root.confirm-download = false;
+        root.check-rec-downloaded();
+        root.forget-context();
+        if (root.page == 3 && root.recs.length > 0) { root.last-speed-for(root.recs[root.selected].repo, root.recs[root.selected].quant); }
+        // A speed belongs to the model it measured.
+        if (!root.speed-running) {
+            root.speed-result = "";
+            root.speed-status = "";
+        }
+    }
+    changed recs => { root.check-rec-downloaded(); }
+    changed local-models => { root.check-rec-downloaded(); }
     in-out property <string> speed-status: "";
     in-out property <string> speed-result: "";
-    callback measure-speed(string, string);
+    // repo, quantization, and whether it may download the file first.
+    callback measure-speed(string, string, bool);
+    // Results: Measure speed on a file that is not on disk asks before downloading it.
+    property <bool> confirm-download: false;
     callback cancel-speed();
     // A new result is below the fold: the form scrolls to it once, when it arrives.
     property <bool> speed-scroll: false;
@@ -252,9 +314,9 @@ export component AppWindow inherits Window {
 
     property <[string]> use-cases: ["General chat and assistant", "Programming and code", "Documents and company knowledge", "Summarization and extraction", "Reasoning and problem solving", "Writing and translation"];
     property <[string]> priorities: ["Best quality", "Balanced", "Fast responses", "Lowest memory usage"];
-    property <[string]> titles: ["Home", "Hardware", "Your needs", "Results", "Chat", "Set up a local server", "Advanced tools", "Free disk space", "Server monitor"];
-    property <[string]> slugs: ["home", "hardware", "your-needs", "results", "chat", "setup", "advanced", "storage", "monitor"];
-    property <[string]> modes: ["NORMAL", "COMMAND", "INSERT", "NORMAL", "INSERT", "INSERT", "COMMAND", "NORMAL", "NORMAL"];
+    property <[string]> titles: ["Home", "Hardware", "Your needs", "Results", "Chat", "Set up a local server", "Advanced tools", "Free disk space", "Server monitor", "Speed on this PC"];
+    property <[string]> slugs: ["home", "hardware", "your-needs", "results", "chat", "setup", "advanced", "storage", "monitor", "speed"];
+    property <[string]> modes: ["NORMAL", "COMMAND", "INSERT", "NORMAL", "INSERT", "INSERT", "COMMAND", "NORMAL", "NORMAL", "NORMAL"];
 
     // Downloaded files (Set up a local server, Free disk space)
     in property <[LocalModel]> local-models;
@@ -270,10 +332,13 @@ export component AppWindow inherits Window {
     changed page => {
         root.confirm-remove = -1;
         root.confirm-logs = false;
-        if (root.page == 5 || root.page == 7) { root.refresh-storage(); }
+        if (root.page == 3 || root.page == 5 || root.page == 7) { root.refresh-storage(); }
+        if (root.page == 3 && root.recs.length > 0) { root.last-speed-for(root.recs[root.selected].repo, root.recs[root.selected].quant); }
+        if (root.page == 5 && root.local-models.length > 0) { root.last-speed-for(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant); }
         // Back from the chat returns to the page that opened it.
         if (root.page == 4 && root.shown-page != 4 && root.shown-page != 8) { root.chat-from = root.shown-page == 0 || root.shown-page == 5 ? root.shown-page : 3; }
         if (root.page == 8 && root.shown-page != 8) { root.monitor-from = root.shown-page == 4 ? 4 : 5; }
+        if (root.page == 9 && root.shown-page != 9) { root.speed-from = root.shown-page == 5 ? 5 : 3; }
         root.shown-page = root.page;
         root.cursor = 0;
         keys.focus();
@@ -299,6 +364,7 @@ export component AppWindow inherits Window {
     function parent-of(p: int) -> int {
         if (p == 4) { return root.chat-from; }
         if (p == 8) { return root.monitor-from; }
+        if (p == 9) { return root.speed-from; }
         if (p >= 1 && p <= 3) { return p - 1; }
         return 0;
     }
@@ -309,6 +375,10 @@ export component AppWindow inherits Window {
         if (root.confirm-remove >= 0 || root.confirm-logs) {
             root.confirm-remove = -1;
             root.confirm-logs = false;
+            return;
+        }
+        if (root.page == 9 && root.speed-running) {
+            root.cancel-speed();
             return;
         }
         if (root.page == 3 && root.searching) {
@@ -407,6 +477,7 @@ export component AppWindow inherits Window {
         if (root.page == 2) { return "j/k answer · tab next question · space tick · enter find"; }
         if (root.page == 4) { return "i write · esc leave the box · h back"; }
         if (root.page == 8) { return "h back · refreshed every second"; }
+        if (root.page == 9) { return root.speed-running ? "esc cancels the measurement" : "h back"; }
         if (root.page == 7) { return "j/k move · d remove · esc back"; }
         if (root.page == 3 || root.page == 5 || root.page == 6) { return "j/k move · h back"; }
         return "enter continue · h back";
@@ -803,29 +874,7 @@ export component AppWindow inherits Window {
                     HorizontalLayout { alignment: start; TButton { label: "Cancel"; clicked => { root.cancel(); } } }
                     // The TUI's search screen has a shark patrolling while it waits. So does this one.
                     // The timer only exists while this view is shown, so nothing redraws when idle.
-                    sea := Rectangle {
-                        height: 120px;
-                        clip: true;
-                        property <int> frame: 0;
-                        property <length> pos: -150px;
-                        Image {
-                            x: sea.pos;
-                            y: -12px;
-                            width: 148px;
-                            height: 141px;
-                            source: [@image-url("shark/swim-00.png"), @image-url("shark/swim-01.png"), @image-url("shark/swim-02.png"), @image-url("shark/swim-03.png")][sea.frame];
-                            image-rendering: pixelated;
-                            opacity: 0.8;
-                        }
-                        Timer {
-                            interval: 140ms;
-                            running: true;
-                            triggered => {
-                                sea.frame = mod(sea.frame + 1, 4);
-                                sea.pos = sea.pos > sea.width ? -150px : sea.pos + 14px;
-                            }
-                        }
-                    }
+                    Patrol { height: 120px; }
                     Rectangle { vertical-stretch: 1; }
                 }
 
@@ -892,8 +941,49 @@ export component AppWindow inherits Window {
                             }
                             // A model already running or still downloading: the way back to it.
                             if root.chat-open: TButton { label: "Open chat"; clicked => { root.page = 4; } }
+                            // How fast it really is here: only for a file already on disk.
+                            if !root.speed-running: TButton {
+                                label: "Measure speed";
+                                enabled: !root.server-busy && !root.server-running && !root.confirm-download;
+                                clicked => {
+                                    if (root.rec-downloaded) {
+                                        root.measure-speed(root.recs[root.selected].repo, root.recs[root.selected].quant, false);
+                                    } else {
+                                        root.confirm-download = true;
+                                    }
+                                }
+                            }
+                            if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
                         }
-                        Muted { text: "Starts it on this PC for the Chat tab, with the context of this estimate."; }
+                        // Measuring a file that is not on disk: say so and ask before downloading.
+                        if root.confirm-download: VerticalLayout {
+                            spacing: 6px;
+                            Text {
+                                text: "This model file is not on this PC yet. Download it (it stays on disk; Free disk space removes it) and then measure it?";
+                                color: Theme.amber;
+                                font-size: Theme.text;
+                                wrap: word-wrap;
+                            }
+                            HorizontalLayout {
+                                alignment: start;
+                                spacing: 10px;
+                                TButton {
+                                    label: "Download and measure";
+                                    primary: true;
+                                    clicked => {
+                                        root.confirm-download = false;
+                                        root.measure-speed(root.recs[root.selected].repo, root.recs[root.selected].quant, true);
+                                    }
+                                }
+                                TButton { label: "Cancel"; clicked => { root.confirm-download = false; } }
+                            }
+                        }
+                        if !root.confirm-download: Muted {
+                            text: root.server-running || root.server-busy ? "Use this model starts it on this PC for the Chat tab. Stop the running model to measure speed: both would share the memory and the GPU."
+                                : root.rec-downloaded ? "Use this model starts it on this PC for the Chat tab. Measure speed runs llama-bench here (5 runs) without starting it."
+                                : "Use this model starts it on this PC for the Chat tab. Measure speed runs llama-bench here (5 runs); the file is downloaded first.";
+                        }
+                        if root.last-speed != "": Text { text: root.last-speed; color: Theme.green; font-size: Theme.small; wrap: word-wrap; }
                         Rectangle { height: 8px; }
                         Hr { }
                         Rectangle { height: 6px; }
@@ -952,6 +1042,33 @@ export component AppWindow inherits Window {
                         MemoryRow { pool: "RAM"; used: root.recs[root.selected].ram-used; cap: root.recs[root.selected].ram-cap; tone: root.bar-tone(root.recs[root.selected].fit-key); }
                         if root.recs[root.selected].placement != "": Muted { text: root.recs[root.selected].placement; }
                         Muted { text: root.recs[root.selected].detail; }
+                        Rectangle { height: 8px; }
+                        // The TUI's Context tab: the memory at each context, and the largest that fits.
+                        HorizontalLayout {
+                            spacing: 10px;
+                            Label { text: "Context on this PC"; vertical-alignment: center; }
+                            Rectangle { horizontal-stretch: 1; }
+                            if root.context-rows.length == 0 && !root.context-busy: TButton {
+                                label: "Show";
+                                clicked => { root.sweep-context(root.recs[root.selected].repo, root.recs[root.selected].quant); }
+                            }
+                        }
+                        if root.context-rows.length == 0 && !root.context-busy && root.context-note == "": Muted {
+                            text: "How much context (conversation length) this model can have here, and the memory each size takes.";
+                        }
+                        if root.context-headline != "": Text {
+                            text: root.context-headline;
+                            color: root.context-headline == "Largest context that fits: none of these" ? Theme.red : Theme.green;
+                            font-size: Theme.text;
+                        }
+                        for row in root.context-rows: HorizontalLayout {
+                            spacing: 10px;
+                            Text { text: row.tokens + (row.largest ? "  ◂" : ""); width: 90px; color: row.largest ? Theme.fg : Theme.subtle; font-size: Theme.small; vertical-alignment: center; }
+                            VerticalLayout { alignment: center; horizontal-stretch: 1; MemoryBar { fraction: row.fraction; tone: root.fit-color(row.status); } }
+                            Text { text: row.total; width: 70px; color: Theme.fg; font-size: Theme.small; horizontal-alignment: right; vertical-alignment: center; }
+                            Text { text: row.words; width: 210px; color: root.fit-color(row.status); font-size: Theme.small; vertical-alignment: center; }
+                        }
+                        if root.context-note != "": Muted { text: root.context-note; }
                         Rectangle { height: 8px; }
                         Label { text: "Why"; }
                         Muted { text: root.recs[root.selected].reasons; color: Theme.subtle; }
@@ -1100,12 +1217,11 @@ export component AppWindow inherits Window {
                                         label: "Measure speed";
                                         enabled: !root.server-busy && !root.server-running && root.local-models.length > 0
                                             && root.local-models[root.setup-selected].quant != "";
-                                        clicked => { root.measure-speed(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant); }
+                                        clicked => { root.measure-speed(root.local-models[root.setup-selected].repo, root.local-models[root.setup-selected].quant, false); }
                                     }
                                     if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
-                                    if root.speed-status != "": Muted { text: root.speed-status; vertical-alignment: center; }
                                 }
-                                if root.speed-result != "": Text { text: root.speed-result; color: Theme.green; font-size: Theme.text; wrap: word-wrap; }
+                                if root.last-speed != "": Text { text: root.last-speed; color: Theme.green; font-size: Theme.small; wrap: word-wrap; }
                             }
                         }
                     }
@@ -1259,6 +1375,82 @@ export component AppWindow inherits Window {
                     }
                     Rectangle { vertical-stretch: 1; }
                     HorizontalLayout { alignment: start; TButton { label: "Back"; clicked => { root.back(); } } }
+                }
+
+                // Speed on this PC: a loading screen that follows llama-bench run by run, then the
+                // speeds Jaull stored for this model.
+                if root.page == 9: VerticalLayout {
+                    padding: 20px;
+                    spacing: 12px;
+                    HorizontalLayout {
+                        spacing: 10px;
+                        Text { text: root.speed-model; color: Theme.fg; font-size: Theme.text; overflow: elide; horizontal-stretch: 1; vertical-alignment: center; }
+                        Text {
+                            text: (root.speed-running ? "running for " : "took ") + floor(root.speed-seconds / 60) + ":" + (mod(root.speed-seconds, 60) < 10 ? "0" : "") + mod(root.speed-seconds, 60);
+                            color: Theme.muted;
+                            font-size: Theme.small;
+                            vertical-alignment: center;
+                        }
+                        Timer { interval: 1s; running: root.speed-running && root.page == 9; triggered => { root.speed-seconds += 1; } }
+                    }
+                    VerticalLayout {
+                        spacing: 6px;
+                        HorizontalLayout {
+                            Text { text: root.speed-status; color: root.speed-running ? Theme.cyan : Theme.subtle; font-size: Theme.text; overflow: elide; horizontal-stretch: 1; }
+                            Text { text: root.speed-step; color: Theme.muted; font-size: Theme.small; }
+                        }
+                        MemoryBar { fraction: root.speed-fraction; tone: root.speed-running ? Theme.cyan : Theme.green; }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        StatCard { label: "Reading the prompt (512 tokens)"; value: root.speed-reading == "" ? "…" : root.speed-reading; unit: "tok/s"; tone: Theme.lavender; }
+                        StatCard { label: "Writing (128 tokens)"; value: root.speed-writing == "" ? "…" : root.speed-writing; unit: "tok/s"; tone: Theme.cyan; }
+                    }
+                    if root.speed-running: Patrol { height: 90px; }
+                    if !root.speed-running && root.speed-result != "": Text { text: root.speed-result; color: Theme.green; font-size: Theme.text; wrap: word-wrap; }
+                    speed-flick := Flickable {
+                        vertical-stretch: 1;
+                        horizontal-stretch: 1;
+                        max-width: 100000px;
+                        VerticalLayout {
+                            width: speed-flick.width;
+                            alignment: start;
+                            spacing: 14px;
+                            // What Jaull and llama-bench said, in order: the proof that something happens.
+                            Rectangle {
+                                border-radius: 6px;
+                                border-width: 1px;
+                                border-color: Theme.line;
+                                background: Theme.mantle;
+                                VerticalLayout {
+                                    padding: 10px;
+                                    spacing: 2px;
+                                    Label { text: "What it is doing"; }
+                                    for line in root.speed-log: Text { text: line; color: Theme.subtle; font-size: Theme.small; overflow: elide; }
+                                }
+                            }
+                            VerticalLayout {
+                                spacing: 4px;
+                                Label { text: "Speeds stored for this model"; }
+                                if root.speed-history.length == 0: Muted { text: root.speed-history-note; }
+                                for run in root.speed-history: HorizontalLayout {
+                                    spacing: 12px;
+                                    Text { text: run.when; width: 150px; color: Theme.subtle; font-size: Theme.small; }
+                                    Text { text: run.writing; width: 150px; color: Theme.cyan; font-size: Theme.small; }
+                                    Text { text: run.reading; width: 190px; color: Theme.lavender; font-size: Theme.small; }
+                                    Text { text: run.place; color: Theme.subtle; font-size: Theme.small; overflow: elide; horizontal-stretch: 1; }
+                                    Text { text: run.method; color: Theme.muted; font-size: Theme.small; }
+                                }
+                                Muted { text: "Each run is llama-bench on this PC (llama_bench_v2: 5 runs of each test). Jaull keeps them all; the Fast responses priority can use them to reorder plans."; }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        TButton { label: "Back"; clicked => { root.back(); } }
+                        Rectangle { horizontal-stretch: 1; }
+                        if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
+                    }
                 }
 
                 // Server monitor: what the running server is doing, as the TUI's monitor shows it.

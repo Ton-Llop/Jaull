@@ -10,13 +10,15 @@
 //   search    Your needs and Results (jaull recommend)
 //   server    starting, cancelling and stopping the model (jaull serve), installing llama.cpp
 //   chat      the conversation with llama-server
-//   speed     measuring a downloaded model's speed (jaull benchmark)
+//   speed     measuring a downloaded model's speed, and its stored speeds (jaull benchmark)
+//   context   Results: the largest context that fits (jaull estimate --context-sweep)
 //   storage   downloaded files (jaull storage)
 //   monitor   the Server monitor page (jaull serve monitor, read while a server runs)
 //   tools     Advanced tools (jaull inspect, estimate, doctor)
 #![windows_subsystem = "windows"]
 
 mod chat;
+mod context;
 mod format;
 mod hardware;
 mod icon;
@@ -123,7 +125,11 @@ fn main() -> Result<(), slint::PlatformError> {
     on!(on_chat_edited, |w| chat::cap_input(&w));
 
     let j = Arc::clone(&speed_job);
-    on!(on_measure_speed, |w, repo, quant| speed::measure(&w, &j, &repo, &quant));
+    on!(on_measure_speed, |w, repo, quant, download| speed::measure(&w, &j, &repo, &quant, download));
+    on!(on_check_rec_downloaded, |w| speed::check_rec_downloaded(&w));
+    on!(on_last_speed_for, |w, repo, quant| speed::last_speed(&w, &repo, &quant));
+    on!(on_sweep_context, |w, repo, quant| context::sweep(&w, &repo, &quant));
+    on!(on_forget_context, |w| context::forget(&w));
     let j = Arc::clone(&speed_job);
     on!(on_cancel_speed, |_w| {
         j.cancel();

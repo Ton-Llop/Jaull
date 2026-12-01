@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from shlex import join as shell_join
@@ -68,15 +69,27 @@ class LlamaBenchRunner:
             raise BenchmarkUnavailableError("llama-bench executable could not be resolved.")
         object.__setattr__(self, "_llama_bench", resolved.binary_path)
 
-    def run(self, request: BenchmarkRequest) -> BenchmarkObservation:
+    def run(
+        self,
+        request: BenchmarkRequest,
+        *,
+        on_line: Callable[[str], None] | None = None,
+    ) -> BenchmarkObservation:
+        """Runs llama-bench; ``on_line`` gets its stderr live, with ``--progress`` added.
+
+        ``--progress`` only prints which test and repetition is running; it changes
+        nothing that is measured, and applicability does not read it.
+        """
         threads = physical_core_threads()
-        command = build_llama_bench_command(self._llama_bench, request, threads=threads)
+        command = build_llama_bench_command(
+            self._llama_bench, request, threads=threads, progress=on_line is not None
+        )
+        execution = ExecutionRequest(command=command, timeout_seconds=request.timeout_seconds)
         try:
-            result = self.backend.execute(
-                ExecutionRequest(
-                    command=command,
-                    timeout_seconds=request.timeout_seconds,
-                )
+            result = (
+                self.backend.execute(execution)
+                if on_line is None
+                else self.backend.execute(execution, on_stderr_line=on_line)
             )
         except ExecutableNotFoundError as exc:
             raise BenchmarkUnavailableError(str(exc)) from exc
@@ -203,6 +216,7 @@ def build_llama_bench_command(
     request: BenchmarkRequest,
     *,
     threads: int,
+    progress: bool = False,
 ) -> tuple[str, ...]:
     model_path = _validate_artifact(request.artifact)
     device = _device_arg(request)
@@ -229,6 +243,7 @@ def build_llama_bench_command(
         # changes nothing about how the benchmark is measured.
         "-oe",
         "jsonl",
+        *(("--progress",) if progress else ()),
     )
 
 

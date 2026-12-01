@@ -77,21 +77,26 @@ def _recase(word: str) -> str:
     return word
 
 
-def hardware_summary(profile: HardwareProfile | None) -> str:
+def hardware_summary(
+    profile: HardwareProfile | None, *, available_bytes: int | None = None
+) -> str:
     """The machine in one line, for the persistent context bar.
 
     Deliberately three facts at most. The full profile belongs on the hardware
     screen and in Doctor; repeating it on every screen is what pushed the
-    actual content below the fold.
+    actual content below the fold. ``available_bytes`` is free RAM read now, in
+    place of the scan's; plans keep the figure they were estimated with.
     """
     if profile is None:
         return ""
     parts: list[str] = []
     if profile.cpu.model:
         parts.append(_short_cpu(profile.cpu.model))
+    available = (
+        available_bytes if available_bytes is not None else profile.memory.available_bytes
+    )
     parts.append(
-        f"RAM {format_gib(profile.memory.total_bytes)} total "
-        f"({format_gib(profile.memory.available_bytes)} available)"
+        f"RAM {format_gib(profile.memory.total_bytes)} total ({format_gib(available)} available)"
     )
     if profile.gpus:
         gpu = profile.gpus[0]

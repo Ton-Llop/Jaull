@@ -215,3 +215,14 @@ def test_the_context_bar_names_a_vulkan_card_that_nvml_does_not_see() -> None:
 
     assert "B60" in summary and "24 GiB" in summary  # the fixture's 24 GiB heap
     assert "(R)" not in summary and "(TM)" not in summary
+
+
+def test_hardware_summary_can_show_the_ram_free_now() -> None:
+    # The TUI header reads free RAM again every few seconds; the scan's figure is the fallback.
+    from jaull.presentation.plan_labels import hardware_summary
+    from tests._intel_fixtures import LINUX_OS, scan
+
+    profile = scan(LINUX_OS)
+    assert "(8.00 GiB available)" in hardware_summary(profile, available_bytes=8 * 1024**3)
+    scanned = hardware_summary(profile)
+    assert "available)" in scanned and "8.00 GiB available" not in scanned

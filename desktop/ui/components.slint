@@ -403,3 +403,54 @@ export component KV inherits HorizontalLayout {
     Text { text: root.key; width: 150px; color: Theme.subtle; font-size: Theme.text; vertical-alignment: center; }
     Copyable { value: root.value; tone: root.tone; horizontal-stretch: 1; }
 }
+
+// The TUI's waiting animation (jaull.tui.widgets.patrol): the shark crosses left to right, the
+// water is empty for a beat, then only its fin comes back the other way, and it goes quiet
+// again. Nothing in it means progress. Its timer only runs while it is shown.
+export component Patrol inherits Rectangle {
+    clip: true;
+    property <int> frame: 0;
+    // 0 the shark crosses, 1 quiet, 2 the fin comes back, 3 quiet
+    property <int> phase: 0;
+    property <int> quiet: 0;
+    property <length> pos: -150px;
+    if root.phase == 0: Image {
+        x: root.pos;
+        y: (root.height - 141px) / 2;
+        width: 148px;
+        height: 141px;
+        source: [@image-url("shark/swim-00.png"), @image-url("shark/swim-01.png"), @image-url("shark/swim-02.png"), @image-url("shark/swim-03.png")][mod(root.frame, 4)];
+        image-rendering: pixelated;
+        opacity: 0.8;
+    }
+    if root.phase == 2: Image {
+        x: root.pos;
+        y: root.height / 2 - 8px;
+        width: 131px;
+        height: 26px;
+        source: [@image-url("shark/fin-00.png"), @image-url("shark/fin-01.png"), @image-url("shark/fin-02.png"), @image-url("shark/fin-03.png"),
+                 @image-url("shark/fin-04.png"), @image-url("shark/fin-05.png"), @image-url("shark/fin-06.png"), @image-url("shark/fin-07.png")][root.frame];
+        image-rendering: pixelated;
+        opacity: 0.8;
+    }
+    Timer {
+        interval: 140ms;
+        running: true;
+        triggered => {
+            root.frame = mod(root.frame + 1, 8);
+            if (root.phase == 0) {
+                root.pos += 14px;
+                if (root.pos > root.width) { root.phase = 1; root.quiet = 0; }
+            } else if (root.phase == 1) {
+                root.quiet += 1;
+                if (root.quiet > 10) { root.phase = 2; root.pos = root.width; }
+            } else if (root.phase == 2) {
+                root.pos -= 10px;
+                if (root.pos < -140px) { root.phase = 3; root.quiet = 0; }
+            } else {
+                root.quiet += 1;
+                if (root.quiet > 14) { root.phase = 0; root.pos = -150px; }
+            }
+        }
+    }
+}

@@ -3,7 +3,12 @@
 It is the TUI's speed measurement (``benchmark_plan_speed``: llama_bench_v2, pp512 and tg128,
 five repetitions) for one model given by repository and quantization. The plan comes from the
 same path as ``jaull run``, prepared for a benchmark, and the record is stored like any other,
-so the Fastest policy can use it. It never downloads: a model that is not on disk is an error.
+so the Fastest policy can use it. It downloads only with ``--download``; otherwise a model that
+is not on disk is an error.
+
+While it measures, llama-bench's own progress (which test and run) comes through as
+``progress`` lines with ``step`` and ``steps``, and each finished test with its speed.
+``--history`` measures nothing: it lists the speeds stored for this model.
 """
 
 from __future__ import annotations
@@ -18,10 +23,16 @@ from jaull.artifacts.errors import ArtifactError
 from jaull.cli.json_lines import emit
 from jaull.cli.run import RunOptions, _plan_for_run
 from jaull.domain.artifacts import ModelArtifact
-from jaull.domain.benchmarks import BenchmarkMeasurementKind
+from jaull.domain.benchmarks import (
+    FASTEST_REPETITIONS,
+    BenchmarkMeasurementKind,
+    BenchmarkObservation,
+    BenchmarkRecord,
+)
 from jaull.domain.execution_plans import ExecutionPlan
 from jaull.exceptions import InvalidModelReferenceError, JaullError, QuantizationNotFoundError
 from jaull.presentation.console import make_console
+from jaull.runtime.llama_bench_progress import LlamaBenchProgress
 
 #: Builds the plan to measure; a seam so tests need not scan, inspect and estimate.
 PlanBuilder = Callable[[AdvisorService, str, ModelArtifact], ExecutionPlan]
@@ -39,6 +50,7 @@ def run_benchmark_speed(
     advisor: AdvisorService | None = None,
     as_json: bool = False,
     plan_builder: PlanBuilder = _default_plan,
+    allow_download: bool = False,
 ) -> int:
     console = make_console()
 
@@ -47,6 +59,18 @@ def run_benchmark_speed(
             emit("progress", message=message)
         else:
             console.print(message, highlight=False, markup=False)
+
+    reader = LlamaBenchProgress(FASTEST_REPETITIONS)
+
+    def bench_line(line: str) -> None:
+        update = reader.read(line)
+        if update is None:
+            return
+        if as_json:
+            emit("progress", message=update.message, step=update.step, steps=update.steps,
+                 finished=update.finished, tokens_per_second=update.tokens_per_second)
+        else:
+            console.print(update.message, highlight=False, markup=False)
 
     def fail(code: int, message: str) -> int:
         if as_json:
@@ -59,14 +83,15 @@ def run_benchmark_speed(
     try:
         repo_id = normalize_repo_id(reference)
         artifact = resolved.resolve_artifact(repo_id, quantization=quantization)
-        if not artifact.is_downloaded:
-            return fail(4, "This model is not downloaded. Start it once (or download it) "
-                           "and measure it then; measuring never downloads.")
+        if not artifact.is_downloaded and not allow_download:
+            return fail(4, "This model is not downloaded. Download it first (--download "
+                           "downloads it, then measures).")
         progress("Planning how to run it on this PC")
         plan = plan_builder(resolved, repo_id, artifact)
         prepared = resolved.prepare_execution_plan(plan, on_progress=progress, for_benchmark=True)
-        result = resolved.benchmark_plan_speed(prepared.plan, allow_download=False,
-                                               on_progress=progress)
+        # The plan's preparation downloads a missing file (with progress) when allowed.
+        result = resolved.benchmark_plan_speed(prepared.plan, allow_download=allow_download,
+                                               on_progress=progress, on_bench_line=bench_line)
     except InvalidModelReferenceError as exc:
         return fail(2, str(exc))
     except QuantizationNotFoundError as exc:
@@ -89,13 +114,8 @@ def run_benchmark_speed(
         "n_gpu_layers": flags.get("--n-gpu-layers"),
         "repetitions": observation.repetitions,
         "duration_seconds": observation.duration_seconds,
+        **_speeds(observation),
     }
-    for kind, name in ((BenchmarkMeasurementKind.PREFILL, "prompt"),
-                       (BenchmarkMeasurementKind.GENERATION, "generation")):
-        found = next((m for m in observation.measurements if m.kind is kind), None)
-        payload[f"{name}_tokens"] = found.tokens if found else None
-        payload[f"{name}_tokens_per_second"] = found.mean_tokens_per_second if found else None
-        payload[f"{name}_stddev"] = found.stddev_tokens_per_second if found else None
 
     if as_json:
         emit("result", **payload)
@@ -109,4 +129,81 @@ def run_benchmark_speed(
             console.print(line,
                           highlight=False)
     console.print(f"Saved as {payload['benchmark_id']}.", highlight=False)
+    return 0
+
+
+def _speeds(observation: BenchmarkObservation) -> dict[str, Any]:
+    """Tokens, mean and spread of the prompt (prefill) and generation tests."""
+    speeds: dict[str, Any] = {}
+    for kind, name in ((BenchmarkMeasurementKind.PREFILL, "prompt"),
+                       (BenchmarkMeasurementKind.GENERATION, "generation")):
+        found = next((m for m in observation.measurements if m.kind is kind), None)
+        speeds[f"{name}_tokens"] = found.tokens if found else None
+        speeds[f"{name}_tokens_per_second"] = found.mean_tokens_per_second if found else None
+        speeds[f"{name}_stddev"] = found.stddev_tokens_per_second if found else None
+    return speeds
+
+
+def _history_entry(record: BenchmarkRecord) -> dict[str, Any]:
+    return {
+        "benchmark_id": record.identity.benchmark_id,
+        "created_at": record.identity.created_at.isoformat(timespec="seconds"),
+        "methodology": record.observation.methodology,
+        "backend": record.requested_backend.value,
+        "device": record.requested_device,
+        "gpu_layers": record.gpu_layers.label,
+        "repetitions": record.observation.repetitions,
+        **_speeds(record.observation),
+    }
+
+
+def run_benchmark_history(
+    reference: str,
+    *,
+    quantization: str | None,
+    advisor: AdvisorService | None = None,
+    as_json: bool = False,
+) -> int:
+    """The speeds stored for one model (repository and quantization), newest first.
+
+    Only successful llama-bench runs of that repository and quantization, whatever the
+    protocol: each says its methodology. Whether one applies to a ranking is the
+    Fastest policy's decision, not this list's.
+    """
+    console = make_console()
+    resolved = advisor or AdvisorService.default()
+    try:
+        repo_id = normalize_repo_id(reference)
+    except InvalidModelReferenceError as exc:
+        if as_json:
+            emit("error", message=str(exc), code=2)
+        else:
+            console.print(f"Error: {exc}", style="red", highlight=False, markup=False)
+        return 2
+    wanted = (quantization or "").casefold()
+    found: list[BenchmarkRecord] = []
+    for benchmark_id in resolved.list_benchmark_ids():
+        try:
+            record = resolved.load_benchmark_record(benchmark_id)
+        except (JaullError, OSError, ValueError):
+            continue  # an unreadable record is skipped, not fatal for the list
+        same_file = (record.artifact.repo_id.casefold() == repo_id.casefold()
+                     and (record.artifact.quantization or "").casefold() == wanted)
+        if same_file and record.observation.success and record.observation.measurements:
+            found.append(record)
+    found.sort(key=lambda item: item.identity.created_at, reverse=True)
+    entries = [_history_entry(record) for record in found]
+    if as_json:
+        emit("history", repo_id=repo_id, quantization=quantization, runs=entries)
+        return 0
+    if not entries:
+        console.print("No speed stored for this model yet.", highlight=False)
+    for entry in entries:
+        writing = entry["generation_tokens_per_second"] or 0.0
+        reading = entry["prompt_tokens_per_second"] or 0.0
+        console.print(
+            f"{entry['created_at']}  writing {writing:.1f} tok/s, prompt {reading:.1f} tok/s, "
+            f"{entry['backend']}, {entry['gpu_layers']} ({entry['methodology']})",
+            highlight=False, markup=False,
+        )
     return 0

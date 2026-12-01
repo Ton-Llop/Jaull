@@ -4,6 +4,7 @@ from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Static
 
+from jaull.hardware.memory import detect_memory
 from jaull.presentation.plan_labels import hardware_summary
 from jaull.tui import palette
 from jaull.workflow.models import WorkflowStep
@@ -21,6 +22,9 @@ _DONE = palette.INK_2
 _CURRENT = palette.ACCENT
 _PENDING = palette.INK_3
 _JOIN = palette.LINE_2
+
+#: How often the free RAM in the header is read again, as the desktop app does.
+_RAM_REFRESH_SECONDS = 3.0
 
 
 class WorkflowHeader(Vertical):
@@ -49,8 +53,20 @@ class WorkflowHeader(Vertical):
     def on_mount(self) -> None:
         # The profile only exists once the hardware scan has run, so it is read
         # here rather than passed through every screen constructor.
+        self._show_machine(live=False)
+        if getattr(self.app, "hardware_profile", None) is not None:
+            # Free RAM moves while you use the app; the rest of the line does not.
+            self.set_interval(_RAM_REFRESH_SECONDS, self._show_machine)
+
+    def _show_machine(self, *, live: bool = True) -> None:
         profile = getattr(self.app, "hardware_profile", None)
-        summary = hardware_summary(profile)
+        available = None
+        if live and profile is not None:
+            try:
+                available = detect_memory().available_bytes
+            except OSError:
+                available = None  # keep the scan's figure rather than show nothing
+        summary = hardware_summary(profile, available_bytes=available)
         machine = self.query_one("#workflow-machine", Static)
         machine.update(summary)
         machine.display = bool(summary)

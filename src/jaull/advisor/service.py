@@ -1300,7 +1300,9 @@ class AdvisorService:
         hardware: HardwareProfile,
         persist: bool = True,
         backend_selection: RuntimeBackendSelection | None = None,
+        on_bench_line: Callable[[str], None] | None = None,
     ) -> BenchmarkRunResult:
+        """``on_bench_line`` gets llama-bench's stderr live (its progress and per-test rows)."""
         if request.runtime.runtime is RuntimeName.TRANSFORMERS:
             return self._run_transformers_benchmark(
                 request,
@@ -1325,7 +1327,7 @@ class AdvisorService:
                 selection=selection, device=request.device,
                 timeout_seconds=min(self.llama_bench_timeout_seconds, 30.0),
             )
-        observation = runner.run(request)
+        observation = runner.run(request, on_line=on_bench_line)
         capability = inspect_llama_bench(
             backend=runner.backend,
             llama_bench_path=runner._llama_bench,
@@ -1571,6 +1573,7 @@ class AdvisorService:
         allow_download: bool = False,
         is_cancelled: Callable[[], bool] | None = None,
         on_progress: Callable[[str], None] | None = None,
+        on_bench_line: Callable[[str], None] | None = None,
     ) -> BenchmarkRunResult:
         """Fastest v1 for exactly this plan: its GGUF, runtime, offload and device.
 
@@ -1639,7 +1642,8 @@ class AdvisorService:
                         else BenchmarkGpuLayers.count_layers(int(raw_ngl))),
             prefill_sizes=FASTEST_PREFILL_SIZES, generation_sizes=FASTEST_GENERATION_SIZES,
             repetitions=FASTEST_REPETITIONS, timeout_seconds=900.0,
-        ), hardware=plan.hardware, backend_selection=plan.backend_selection)
+        ), hardware=plan.hardware, backend_selection=plan.backend_selection,
+            on_bench_line=on_bench_line)
 
     # ------------------------------------------------------------------
     # Disk space. Deleting a model never touches stored results: evidence is
