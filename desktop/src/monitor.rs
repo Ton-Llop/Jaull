@@ -177,9 +177,16 @@ impl Update {
             (Some(free), Some(all)) if all > 0.0 => (((all - free) / all) as f32, format!("{} free of {}", gib(Some(free)), gib(Some(all)))),
             _ => (0.0, "?".into()),
         };
-        let vram = match event["process_vram_bytes"].as_f64() {
-            Some(bytes) => format!("VRAM (this server) {}", gib(Some(bytes))),
-            None => "VRAM per process is only readable on NVIDIA GPUs".into(),
+        let vram = match (event["process_vram_bytes"].as_f64(), event["gpu_memory_source"].as_str()) {
+            // Windows' counters: the card the model uses, and the system RAM the GPU maps
+            // (what an integrated GPU uses instead of VRAM).
+            (Some(bytes), Some("wddm")) => format!(
+                "GPU memory (this server) {} on the card · {} shared (Windows counters)",
+                gib(Some(bytes)),
+                gib(event["process_gpu_shared_bytes"].as_f64())
+            ),
+            (Some(bytes), _) => format!("VRAM (this server) {}", gib(Some(bytes))),
+            (None, _) => "GPU memory per process is not readable here (NVIDIA, or Windows for any card)".into(),
         };
         let process = format!("llama-server RAM {} · {vram}", gib(event["process_ram_bytes"].as_f64()));
         let mut note = event["note"].as_str().unwrap_or("").to_string();

@@ -181,7 +181,14 @@ class ServerProcessManager:
         web_ui: bool = False,
         health_timeout_seconds: float = policies.LLAMA_SERVER_HEALTH_TIMEOUT_SECONDS,
         poll_seconds: float = policies.LLAMA_SERVER_HEALTH_POLL_SECONDS,
+        on_launched: Callable[[int], None] | None = None,
     ) -> ServerState:
+        """Launch llama-server detached and wait until it answers.
+
+        ``on_launched`` gets its pid as soon as it runs and its state is saved, before the
+        wait: whoever started it can then stop exactly this process, and no other, if the
+        start is cancelled halfway.
+        """
         current = self.status()
         if current.running and current.state is not None:
             raise ServerProcessError(
@@ -228,6 +235,8 @@ class ServerProcessManager:
                 f"llama-server was stopped because Jaull could not save "
                 f"{self.state_path}: {exc}"
             ) from exc
+        if on_launched is not None:
+            on_launched(state.pid)
         try:
             self._wait_healthy(process, state, health_timeout_seconds, poll_seconds)
         except ServerProcessError:

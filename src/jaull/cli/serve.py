@@ -124,6 +124,8 @@ def run_serve_start(
             plan, lan=options.lan, port=options.port,
             tls_cert=tls_cert, tls_key=tls_key, web_ui=options.web_ui,
             prompt_cache=options.prompt_cache, opencode=options.opencode_config,
+            # A front end that cancels halfway stops this pid, never another server.
+            on_launched=(lambda pid: emit("launched", pid=pid)) if options.json else None,
         )
     except InvalidModelReferenceError as exc:
         return fail(2, str(exc))
@@ -330,6 +332,8 @@ def _monitor_lines(
                 note=snapshot.slots_note,
                 process_ram_bytes=snapshot.process_ram_bytes,
                 process_vram_bytes=snapshot.process_vram_bytes,
+                process_gpu_shared_bytes=snapshot.process_gpu_shared_bytes,
+                gpu_memory_source=snapshot.gpu_memory_source,
                 ram_available_bytes=snapshot.ram_available_bytes,
                 ram_total_bytes=snapshot.ram_total_bytes,
                 # The TUI monitor's warning threshold, so a front end need not know it.

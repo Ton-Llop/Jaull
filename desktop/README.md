@@ -108,8 +108,10 @@ status line. Everything is flat shapes and text with no animation, so an idle wi
 9. **Server monitor**: opens once a server started from the form runs, and from **Monitor** on the
    chat and setup pages. People answering and waiting, writing and prompt-reading speed, a minute
    of writing speed as bars, the context in use (all and per conversation), system RAM with the
-   TUI's low-RAM warning, and llama-server's own RAM (VRAM per process only on NVIDIA). It reads
-   the server once a second for as long as it runs, so the page opens with the last minute in it,
+   TUI's low-RAM warning, llama-server's own RAM, and its GPU memory: NVML on NVIDIA, otherwise
+   Windows' WDDM counters for any card, on the adapter it uses most, with the memory on the card
+   and the shared system RAM apart (an integrated GPU uses the shared one;
+   `docs/TFG/vram-wddm-b60.md`). It reads the server once a second for as long as it runs, so the page opens with the last minute in it,
    chats included. Starting a model clears the previous conversation; chats are not saved.
 10. **Speed on this PC**: the measurement as it happens, from llama-bench's own progress: the
     step (of 12), the run going on, a bar, the time, the TUI's patrolling shark, each test's speed as

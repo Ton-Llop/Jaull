@@ -17,6 +17,7 @@ from textual.widgets import Button, Static
 
 from jaull.execution.server_monitor import (
     MonitorError,
+    ProcessGpuMemory,
     ServerMonitor,
     ServerSnapshot,
     SlotsCarryTextError,
@@ -291,6 +292,9 @@ class FakeMemory:
     def system(self) -> tuple[int | None, int | None]:
         return self.available, 64 * 1024**3
 
+    def gpu(self, pid: int) -> ProcessGpuMemory | None:
+        return ProcessGpuMemory(dedicated_bytes=17 * 1024**3, shared_bytes=None, source="nvml")
+
 
 def test_the_snapshot_carries_process_and_system_memory(tmp_path: Path) -> None:
     key = tmp_path / "api-key"
@@ -332,7 +336,7 @@ def test_the_panel_warns_when_system_ram_runs_low() -> None:
             assert "llama-server RAM   3.0 GiB" in memory
             assert "4.0 GiB free of 64.0 GiB" in memory
             assert "System RAM is running low" in memory
-            assert "only readable on NVIDIA" in memory
+            assert "GPU memory per process: not readable here" in memory
 
     asyncio.run(scenario())
 
@@ -435,3 +439,21 @@ def test_without_idle_sleep_slots_are_read_on_every_refresh(tmp_path: Path) -> N
     monitor.read()
 
     assert asked.count("slots") == 2
+
+
+def test_on_windows_any_card_is_read_through_its_counters(tmp_path: Path) -> None:
+    # No NVML: the WDDM figures, with the shared memory and their source.
+    class Windows(FakeMemory):
+        def gpu(self, pid: int) -> ProcessGpuMemory | None:
+            return ProcessGpuMemory(dedicated_bytes=16 * 1024**3, shared_bytes=3 * 1024**2,
+                                    source="wddm")
+
+    key = tmp_path / "api-key"
+    key.write_text("k")
+    monitor = ServerMonitor(
+        "http://x", key, slots=False, pid=4242, memory=Windows(40 * 1024**3),
+        http_get=lambda url, headers: _response(200, text=METRICS),
+    )
+    snapshot = monitor.read()
+    assert (snapshot.gpu_memory_source, snapshot.process_gpu_shared_bytes) == ("wddm", 3 * 1024**2)
+

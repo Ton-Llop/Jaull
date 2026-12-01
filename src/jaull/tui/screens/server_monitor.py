@@ -231,11 +231,17 @@ class ServerMonitorScreen(Screen[None]):
                     f"  [{palette.WARN}]! System RAM is running low. Close other programs, or "
                     "restart the server with less context or with the prompt cache off.[/]"
                 )
-        lines.append(
-            f"  VRAM (this server) {_gib(snapshot.process_vram_bytes)}"
-            if snapshot.process_vram_bytes is not None else
-            f"  [{palette.INK_3}]VRAM per process is only readable on NVIDIA GPUs.[/]"
-        )
+        if snapshot.process_vram_bytes is None:
+            lines.append(f"  [{palette.INK_3}]GPU memory per process: not readable here "
+                         "(NVIDIA, or Windows for any card).[/]")
+        elif snapshot.gpu_memory_source == "wddm":
+            lines.append(
+                f"  GPU memory (this server) {_gib(snapshot.process_vram_bytes)} on the card · "
+                f"{_gib(snapshot.process_gpu_shared_bytes or 0)} shared  "
+                f"[{palette.INK_3}](Windows counters)[/]"
+            )
+        else:
+            lines.append(f"  VRAM (this server) {_gib(snapshot.process_vram_bytes)}")
         self.query_one("#monitor-memory", Static).update("\n".join(lines))
 
     # ------------------------------------------------------------------ actions

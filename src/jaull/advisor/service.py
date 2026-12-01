@@ -787,8 +787,12 @@ class AdvisorService:
         web_ui: bool = False,
         prompt_cache: bool = True,
         opencode: bool = True,
+        on_launched: Callable[[int], None] | None = None,
     ) -> ServerStart:
-        """Start ``plan`` detached with the security defaults. Composes; no policy here."""
+        """Start ``plan`` detached with the security defaults. Composes; no policy here.
+
+        ``on_launched`` gets llama-server's pid once it runs, before it answers.
+        """
         from jaull.application.serving.client_config import (
             OPENCODE_CONFIG_FILENAME,
             client_context_limit,
@@ -874,6 +878,7 @@ class AdvisorService:
             argv, host=host, port=chosen_port, alias=plan.alias, tls=tls_cert is not None,
             total_context=plan.sizing.total_context, parallel=plan.sizing.parallel,
             context_per_user=plan.sizing.context_per_user, slots=slots, web_ui=web_ui,
+            on_launched=on_launched,
         )
         lan_url, rule = self._lan_share(chosen_port, tls_cert is not None) if lan else (None, None)
         wsl = lan and running_in_wsl()
@@ -1635,15 +1640,22 @@ class AdvisorService:
                 )
             device = match.device.runtime_id
         report("Running llama_bench_v2 (pp512 / tg128, 5 repetitions)")
-        return self.run_benchmark(BenchmarkRequest(
+        request = BenchmarkRequest(
             artifact=artifact, runtime=plan.runtime, backend=backend,
             device="none" if backend is ComputeBackend.CPU else device,
             gpu_layers=(BenchmarkGpuLayers.full() if raw_ngl in {"-1", "all"}
                         else BenchmarkGpuLayers.count_layers(int(raw_ngl))),
             prefill_sizes=FASTEST_PREFILL_SIZES, generation_sizes=FASTEST_GENERATION_SIZES,
             repetitions=FASTEST_REPETITIONS, timeout_seconds=900.0,
-        ), hardware=plan.hardware, backend_selection=plan.backend_selection,
-            on_bench_line=on_bench_line)
+        )
+        if on_bench_line is None:
+            return self.run_benchmark(
+                request, hardware=plan.hardware, backend_selection=plan.backend_selection,
+            )
+        return self.run_benchmark(
+            request, hardware=plan.hardware, backend_selection=plan.backend_selection,
+            on_bench_line=on_bench_line,
+        )
 
     # ------------------------------------------------------------------
     # Disk space. Deleting a model never touches stored results: evidence is

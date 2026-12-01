@@ -940,3 +940,19 @@ def test_monitor_says_when_no_server_runs(capsys: pytest.CaptureFixture[str]) ->
 
     assert run_serve_monitor(Nothing(), count=1, sleep=lambda _: None) == 1  # type: ignore[arg-type]
     assert json.loads(capsys.readouterr().out)["event"] == "stopped"
+
+
+def test_start_json_says_the_pid_as_soon_as_llama_server_runs(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # Before `started`, so a front end that cancels while it loads stops this pid only.
+    class Launching(FakeAdvisor):
+        def start_server(self, plan: ServerPlan, **kwargs: Any) -> ServerStart:
+            kwargs["on_launched"](4242)
+            return super().start_server(plan, **kwargs)
+
+    run_serve_start("a/b", ServeOptions(quantization=None, json=True), Launching())  # type: ignore[arg-type]
+    events = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    names = [event["event"] for event in events]
+    assert names.index("launched") < names.index("started")
+    assert events[names.index("launched")]["pid"] == 4242

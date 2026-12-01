@@ -954,6 +954,12 @@ export component AppWindow inherits Window {
                                 }
                             }
                             if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
+                            // The TUI's Context tab, on request: a sweep estimates the model several times.
+                            TButton {
+                                label: root.context-busy ? "Estimating…" : "Context on this PC";
+                                enabled: !root.context-busy && root.context-rows.length == 0;
+                                clicked => { root.sweep-context(root.recs[root.selected].repo, root.recs[root.selected].quant); }
+                            }
                         }
                         // Measuring a file that is not on disk: say so and ask before downloading.
                         if root.confirm-download: VerticalLayout {
@@ -984,6 +990,24 @@ export component AppWindow inherits Window {
                                 : "Use this model starts it on this PC for the Chat tab. Measure speed runs llama-bench here (5 runs); the file is downloaded first.";
                         }
                         if root.last-speed != "": Text { text: root.last-speed; color: Theme.green; font-size: Theme.small; wrap: word-wrap; }
+                        // Context on this PC: the memory at each context, and the largest that fits.
+                        if root.context-headline != "" || root.context-note != "": VerticalLayout {
+                            spacing: 4px;
+                            Rectangle { height: 4px; }
+                            if root.context-headline != "": Text {
+                                text: root.context-headline;
+                                color: root.context-headline == "Largest context that fits: none of these" ? Theme.red : Theme.green;
+                                font-size: Theme.text;
+                            }
+                            for row in root.context-rows: HorizontalLayout {
+                                spacing: 10px;
+                                Text { text: row.tokens + (row.largest ? "  ◂" : ""); width: 90px; color: row.largest ? Theme.fg : Theme.subtle; font-size: Theme.small; vertical-alignment: center; }
+                                VerticalLayout { alignment: center; horizontal-stretch: 1; MemoryBar { fraction: row.fraction; tone: root.fit-color(row.status); } }
+                                Text { text: row.total; width: 70px; color: Theme.fg; font-size: Theme.small; horizontal-alignment: right; vertical-alignment: center; }
+                                Text { text: row.words; width: 210px; color: root.fit-color(row.status); font-size: Theme.small; vertical-alignment: center; }
+                            }
+                            if root.context-note != "": Muted { text: root.context-note; }
+                        }
                         Rectangle { height: 8px; }
                         Hr { }
                         Rectangle { height: 6px; }
@@ -1043,32 +1067,6 @@ export component AppWindow inherits Window {
                         if root.recs[root.selected].placement != "": Muted { text: root.recs[root.selected].placement; }
                         Muted { text: root.recs[root.selected].detail; }
                         Rectangle { height: 8px; }
-                        // The TUI's Context tab: the memory at each context, and the largest that fits.
-                        HorizontalLayout {
-                            spacing: 10px;
-                            Label { text: "Context on this PC"; vertical-alignment: center; }
-                            Rectangle { horizontal-stretch: 1; }
-                            if root.context-rows.length == 0 && !root.context-busy: TButton {
-                                label: "Show";
-                                clicked => { root.sweep-context(root.recs[root.selected].repo, root.recs[root.selected].quant); }
-                            }
-                        }
-                        if root.context-rows.length == 0 && !root.context-busy && root.context-note == "": Muted {
-                            text: "How much context (conversation length) this model can have here, and the memory each size takes.";
-                        }
-                        if root.context-headline != "": Text {
-                            text: root.context-headline;
-                            color: root.context-headline == "Largest context that fits: none of these" ? Theme.red : Theme.green;
-                            font-size: Theme.text;
-                        }
-                        for row in root.context-rows: HorizontalLayout {
-                            spacing: 10px;
-                            Text { text: row.tokens + (row.largest ? "  ◂" : ""); width: 90px; color: row.largest ? Theme.fg : Theme.subtle; font-size: Theme.small; vertical-alignment: center; }
-                            VerticalLayout { alignment: center; horizontal-stretch: 1; MemoryBar { fraction: row.fraction; tone: root.fit-color(row.status); } }
-                            Text { text: row.total; width: 70px; color: Theme.fg; font-size: Theme.small; horizontal-alignment: right; vertical-alignment: center; }
-                            Text { text: row.words; width: 210px; color: root.fit-color(row.status); font-size: Theme.small; vertical-alignment: center; }
-                        }
-                        if root.context-note != "": Muted { text: root.context-note; }
                         Rectangle { height: 8px; }
                         Label { text: "Why"; }
                         Muted { text: root.recs[root.selected].reasons; color: Theme.subtle; }

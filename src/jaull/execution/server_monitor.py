@@ -23,6 +23,7 @@ import httpx
 import psutil
 
 from jaull.hardware.nvidia import NvidiaProcessMemorySampler
+from jaull.hardware.wddm import WddmGpuMemory
 
 # Field names that would carry what people typed or received.
 _TEXT_FIELDS = frozenset({"prompt", "prompts", "messages", "content", "text", "generated_text"})
@@ -75,8 +76,14 @@ class ServerSnapshot:
     process_ram_bytes: int | None = None
     ram_available_bytes: int | None = None
     ram_total_bytes: int | None = None
-    #: Device memory of the process; only NVIDIA (NVML) attributes it per process.
+    #: Device memory of the process: NVML on NVIDIA, else Windows' WDDM counters (any vendor),
+    #: on the adapter the process uses most. None when neither can attribute it.
     process_vram_bytes: int | None = None
+    #: System RAM the GPU maps for the process, on that adapter (WDDM only): what an integrated
+    #: GPU uses instead of VRAM.
+    process_gpu_shared_bytes: int | None = None
+    #: Where the GPU figures come from: ``nvml`` or ``wddm``; None when there are none.
+    gpu_memory_source: str | None = None
     #: The server released its model after sitting idle; asking for its slots would load it.
     asleep: bool = False
 
@@ -146,10 +153,13 @@ class ServerMonitor:
         process_ram, process_vram = (
             self._memory.process(self._pid) if self._pid is not None else (None, None)
         )
+        gpu = self._memory.gpu(self._pid) if self._pid is not None else None
         available, total = self._memory.system()
         return ServerSnapshot(
             process_ram_bytes=process_ram,
             process_vram_bytes=process_vram,
+            process_gpu_shared_bytes=gpu.shared_bytes if gpu is not None else None,
+            gpu_memory_source=gpu.source if gpu is not None else None,
             ram_available_bytes=available,
             ram_total_bytes=total,
             at=self._clock(),
@@ -199,26 +209,55 @@ class ServerMonitor:
         return response
 
 
+@dataclass(frozen=True)
+class ProcessGpuMemory:
+    """A process's GPU memory and where it was read; ``shared_bytes`` only from WDDM."""
+
+    dedicated_bytes: int | None
+    shared_bytes: int | None
+    source: str
+
+
 class MemoryReader(Protocol):
     def process(self, pid: int) -> tuple[int | None, int | None]: ...
 
     def system(self) -> tuple[int | None, int | None]: ...
 
+    def gpu(self, pid: int) -> ProcessGpuMemory | None: ...
+
 
 class ProcessMemoryReader:
-    """Resident RAM of a process, its NVIDIA VRAM when NVML can attribute it, and free RAM."""
+    """Resident RAM of a process, its GPU memory, and free RAM.
+
+    GPU memory comes from NVML when it attributes the process (NVIDIA), else from Windows'
+    WDDM counters, which see any vendor on Windows (docs/TFG/vram-wddm-b60.md).
+    """
 
     def __init__(self) -> None:
         self._nvidia: NvidiaProcessMemorySampler | None = None
+        self._wddm: WddmGpuMemory | None = None
 
     def process(self, pid: int) -> tuple[int | None, int | None]:
         try:
             ram: int | None = int(psutil.Process(pid).memory_info().rss)
         except (psutil.Error, OSError):
             ram = None
+        gpu = self.gpu(pid)
+        return ram, gpu.dedicated_bytes if gpu is not None else None
+
+    def gpu(self, pid: int) -> ProcessGpuMemory | None:
         if self._nvidia is None:
             self._nvidia = NvidiaProcessMemorySampler()
-        return ram, self._nvidia.sample_pid_bytes(pid)
+        nvml = self._nvidia.sample_pid_bytes(pid)
+        if nvml is not None:
+            return ProcessGpuMemory(dedicated_bytes=nvml, shared_bytes=None, source="nvml")
+        if self._wddm is None:
+            self._wddm = WddmGpuMemory()
+        wddm = self._wddm.read(pid)
+        if wddm is None:
+            return None
+        return ProcessGpuMemory(dedicated_bytes=wddm.dedicated_bytes,
+                                shared_bytes=wddm.shared_bytes, source="wddm")
 
     def system(self) -> tuple[int | None, int | None]:
         try:

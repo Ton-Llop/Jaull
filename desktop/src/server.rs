@@ -3,7 +3,7 @@
 use std::io::{BufRead, BufReader};
 use std::process::Stdio;
 use std::rc::Rc;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use serde_json::Value;
@@ -52,8 +52,6 @@ pub struct Server {
     pub history: Mutex<Vec<(String, String)>>,
     /// The `serve start` still downloading or starting, so it can be cancelled.
     start: Job,
-    /// Set once Jaull has planned the server: from then on llama-server may be up.
-    launching: AtomicBool,
     /// When the window began waiting for a server that was still loading at start-up.
     waiting_since: Mutex<Option<std::time::Instant>>,
     /// The last start asked for (repo, quantization, how): once llama.cpp is installed,
@@ -282,7 +280,6 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
         }
     };
     server.start.started(child.id());
-    server.launching.store(false, Ordering::SeqCst);
     window.set_server_busy(true);
     window.set_server_starting(true);
     window.set_runtime_backend("".into());
@@ -306,7 +303,8 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
                         }
                     });
                 }
-                Some("plan") => server.launching.store(true, Ordering::SeqCst),
+                // llama-server runs: from now on this pid is this window's to stop.
+                Some("launched") => *server.own_pid.lock().unwrap() = event["pid"].as_u64(),
                 Some("started") => {
                     *server.own_pid.lock().unwrap() = event["pid"].as_u64();
                     outcome = Some(started(&event));
@@ -318,10 +316,10 @@ pub fn use_model(window: &AppWindow, server: &Arc<Server>, repo: &str, quant: &s
         let _ = child.wait();
         let cancelled = server.start.ended();
         if cancelled {
-            // Ended halfway: a llama-server it had already launched must not stay behind.
-            if server.launching.load(Ordering::SeqCst) || server.own_pid.lock().unwrap().is_some() {
-                jaull::serve_stop();
-            }
+            // Ended halfway: the llama-server it launched (detached, so it outlives the start)
+            // must not stay behind. Only that pid: before `launched` nothing of this window's
+            // runs, and a server running then belongs to someone else (the TUI, a terminal).
+            stop_if_own(&server);
             *server.own_pid.lock().unwrap() = None;
         }
         let _ = slint::invoke_from_event_loop(move || {
@@ -451,14 +449,15 @@ pub fn check_limit(window: &AppWindow, checks: &Arc<LimitChecks>, repo: &str, qu
 /// When the window closes: end a start that is still running, and stop a model this
 /// window started, so neither keeps gigabytes of memory busy. Other servers are left alone.
 pub fn shut_down(server: &Server) {
-    let starting = server.start.cancel();
-    if starting && server.launching.load(Ordering::SeqCst) {
-        // This window's own start, cut halfway: its llama-server may be coming up.
-        jaull::serve_stop();
-        return;
-    }
+    // A start still running is ended too; its llama-server, if it had launched, is this
+    // window's and has its pid.
+    server.start.cancel();
+    stop_if_own(server);
+}
+
+/// Stops the running server only if it is the one this window launched (same pid).
+fn stop_if_own(server: &Server) {
     let Some(own) = *server.own_pid.lock().unwrap() else { return };
-    // Stop it only if the server running now is still the one this window started.
     if server_status()["pid"].as_u64() == Some(own) {
         jaull::serve_stop();
     }

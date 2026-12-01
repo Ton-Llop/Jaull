@@ -201,7 +201,8 @@ def test_serve_monitor_has_what_the_monitor_page_reads(capsys: pytest.CaptureFix
         "event", "answering", "waiting", "generation_tokens_per_second",
         "prompt_tokens_per_second", "asleep", "slots[].id", "slots[].n_ctx",
         "slots[].used_tokens", "slots[].busy", "note", "process_ram_bytes",
-        "process_vram_bytes", "ram_available_bytes", "ram_total_bytes", "ram_low",
+        "process_vram_bytes", "process_gpu_shared_bytes", "gpu_memory_source",
+        "ram_available_bytes", "ram_total_bytes", "ram_low",
     ]) == []
 
 

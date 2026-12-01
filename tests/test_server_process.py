@@ -365,3 +365,39 @@ def test_a_failed_start_does_not_touch_a_state_file_it_cannot_read(
                       alias="qwen", health_timeout_seconds=3, poll_seconds=0.1)
 
     assert manager.state_path.read_text(encoding="utf-8") == "{}"  # not ours: left as it is
+
+
+@posix_only
+def test_the_pid_is_told_once_it_runs_and_its_state_is_saved(
+    manager: ServerProcessManager, fake_server: Path,
+) -> None:
+    # The desktop app stops this pid, and only this one, if the start is cancelled halfway.
+    told: list[tuple[int, bool]] = []
+    port = _free_port()
+    state = manager.start(
+        [str(fake_server), "--port", str(port)], host="127.0.0.1", port=port, alias="qwen",
+        health_timeout_seconds=30, poll_seconds=0.1,
+        on_launched=lambda pid: told.append((pid, manager.state_path.is_file())),
+    )
+    try:
+        assert told == [(state.pid, True)]
+    finally:
+        manager.stop()
+
+
+@posix_only
+def test_a_start_refused_for_another_server_tells_no_pid(
+    manager: ServerProcessManager, fake_server: Path,
+) -> None:
+    # The case that stopped someone else's server: nothing of this start ever ran.
+    port = _free_port()
+    manager.start([str(fake_server), "--port", str(port)], host="127.0.0.1", port=port,
+                  alias="qwen", health_timeout_seconds=30, poll_seconds=0.1)
+    told: list[int] = []
+    try:
+        with pytest.raises(ServerProcessError, match="already running"):
+            manager.start([str(fake_server), "--port", str(_free_port())], host="127.0.0.1",
+                          port=_free_port(), alias="qwen", on_launched=told.append)
+        assert told == []
+    finally:
+        manager.stop()
