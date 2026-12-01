@@ -4,6 +4,8 @@ import subprocess
 from dataclasses import dataclass
 from typing import Any
 
+import pytest
+
 from jaull.domain.hardware import (
     AcceleratorType,
     AcceleratorVendor,
@@ -11,8 +13,20 @@ from jaull.domain.hardware import (
     BackendAvailabilityReason,
     ComputeBackend,
 )
+from jaull.hardware import detector
 from jaull.hardware.detector import detect_hardware
 from jaull.hardware.nvidia import NvidiaProcessMemorySampler, detect_nvidia_gpus
+from jaull.hardware.windows_adapters import WindowsAdapterProbe
+
+
+@pytest.fixture(autouse=True)
+def _no_real_adapter_listing(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep this PC's own GPUs out: Windows (WMI) and Linux (DRM) list real adapters."""
+    monkeypatch.setattr(
+        detector, "detect_windows_adapters",
+        lambda *_args, **_kwargs: WindowsAdapterProbe(accelerators=[], warnings=[]),
+    )
+    monkeypatch.setattr(detector, "detect_drm_adapters", lambda *_args, **_kwargs: [])
 
 
 @dataclass

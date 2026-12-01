@@ -1,0 +1,21 @@
+﻿    0.1s server started
+   37.9s never healthy
+   38.9s server stopped
+{
+  "case": "O5",
+  "ngl": "21",
+  "ctx": 4096,
+  "fill": false,
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-server.exe --model C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\bartowski\\Qwen2.5-14B-Instruct-GGUF\\Qwen2.5-14B-Instruct-Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 21 -np 1 -lv 4 --host 127.0.0.1 --port 18080",
+  "free_vram_before_mib": 5370,
+  "available_ram_before_mib": 7142,
+  "healthy": false,
+  "exit_code_during_load": 1,
+  "final_exit_code": 1,
+  "stopped_for_ram": true,
+  "offloaded": "21/49",
+  "min_available_ram_mib": 889,
+  "max_server_private_mib": 5220,
+  "max_vram_used_mib": 4883,
+  "min_vram_free_mib": 1063
+}

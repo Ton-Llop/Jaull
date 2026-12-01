@@ -1,0 +1,42 @@
+﻿    0.1s server started
+   24.8s health ok
+   26.8s request sent
+   34.1s request done: 7 prompt, 32 generated
+   35.8s server stopped
+{
+  "case": "O5",
+  "ngl": "21",
+  "ctx": 4096,
+  "fill": false,
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-server.exe --model C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\bartowski\\Qwen2.5-14B-Instruct-GGUF\\Qwen2.5-14B-Instruct-Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 21 -np 1 -lv 4 --host 127.0.0.1 --port 18080 -lm dio",
+  "free_vram_before_mib": 5362,
+  "available_ram_before_mib": 7877,
+  "healthy": true,
+  "exit_code_during_load": null,
+  "free_vram_after_load_mib": 1041,
+  "private_mib_after_load": 10074,
+  "available_ram_after_load_mib": 2237,
+  "request_ok": true,
+  "tokens_predicted": 32,
+  "tokens_evaluated": 7,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 7,
+    "prompt_ms": 675.499,
+    "prompt_per_token_ms": 96.49985714285715,
+    "prompt_per_second": 10.36270964131701,
+    "predicted_n": 32,
+    "predicted_ms": 6561.978,
+    "predicted_per_token_ms": 211.67670967741935,
+    "predicted_per_second": 4.724185299005879
+  },
+  "alive_after_request": true,
+  "min_free_vram_after_request_mib": 1041,
+  "final_exit_code": 1,
+  "stopped_for_ram": false,
+  "offloaded": "21/49",
+  "min_available_ram_mib": 2079,
+  "max_server_private_mib": 10110,
+  "max_vram_used_mib": 4905,
+  "min_vram_free_mib": 1041
+}

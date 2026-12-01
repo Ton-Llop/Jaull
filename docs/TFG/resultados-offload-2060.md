@@ -262,3 +262,32 @@ funciona i el full offload hi cap a 4.096 i 8.192.
 - La RAM i la VRAM lliures de partida van variar entre tirades (VRAM de 5.404 a 5.697 MiB, RAM de 9.245 a 9.504), amb processos
   en segon pla que no es van poder tancar del tot (WhatsApp va estar obert a les primeres tirades). Jaull havia fet les
   prediccions amb 5.271 MiB lliures.
+
+## Repetició d'O5 amb `-lm dio` (2026-12-01, fora del preregistre)
+
+O5 es va repetir l'1 de desembre per provar la primera proposta de «Què proposaria canviar». No era al preregistre, i es fa servir
+`measure.py` tal com estava, sense canvis. Jaull és al commit `59833b7`, i llama.cpp continua sent el b11889 CUDA. Evidència:
+`validation/offload-2060-20261201/`.
+
+Abans de començar es van tancar les aplicacions obertes. Tot i així, hi havia menys RAM disponible que el 30/11, perquè WSL ocupava
+uns 2,5 GiB. Amb aquesta memòria, Jaull recomana `-ngl 21` en lloc de 20. Una primera predicció, feta amb uns 5.000 MiB lliures
+abans de tancar res, recomanava `-ngl 0`, és a dir, tot a la CPU.
+
+| Tirada | Càrrega | RAM disponible (MES.) | VRAM lliure mínima (MES.) | Arrenca? | Generació (MES.) |
+|---|---|---:|---:|:-:|---:|
+| O5, `-ngl 21` | mmap (el que emet Jaull) | 7.142 → **889** | 1.063 | **parat (RAM)** als 38 s | — |
+| O5, `-ngl 21` | `-lm dio` | 7.877 → 2.079 | 1.041 | ✅ en 25 s | 4,72 tok/s (32 tokens) |
+
+`llama-bench` amb `-ngl 21 -lm dio` (pp512 i tg128, 3 repeticions) dona **481,3 ± 9,1 tok/s de prompt i 4,48 ± 0,03 tok/s de
+generació**. La campanya s'havia fet amb `-mmp 0`, però aquest build no l'accepta, i l'equivalent és `-lm dio`.
+
+- **Amb `-lm dio` el 14B arrenca, genera i manté la reserva de 1.024 MiB de VRAM** (en queden 1.041). La RAM baixa 5,8 GiB, que
+  s'acosten als 5.288 MiB que llama.cpp reserva a Host. Amb mmap, en canvi, baixa fins que salta el llindar.
+- Això confirma la causa que el 30/11 era UNVERIFIED: el que omple la RAM és la càrrega amb mmap, no la part de CPU de l'offload.
+  La primera proposta (afegir `-lm dio` a la recomanació d'offload a Windows) queda mesurada en un sol cas, no en general.
+- llama.cpp hi posa el mateix que el 30/11 amb un bloc més: 3.769 MiB de pesos a CUDA0 i 4.797 a Host, i projecta 4.231 MiB a la
+  GPU amb 5.103 lliures.
+- La memòria privada del procés amb `-lm dio` arriba a 10.110 MiB. Com ja s'explica més amunt, amb WDDM aquesta xifra inclou les
+  reserves de la GPU i no mesura RAM.
+- Igual que abans, és una tirada de servidor per variant en una sola màquina. La RAM de partida no és la mateixa a les dues
+  tirades (7.142 i 7.877 MiB). Amb mmap, la baixada de 6,3 GiB només és un mínim, perquè la tirada es va parar.

@@ -97,7 +97,11 @@ def test_host_backend_passes_request_environment() -> None:
     assert result.stdout == "visible\n"
 
 
-def test_host_backend_translates_missing_executable() -> None:
+def test_host_backend_translates_missing_executable(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    # An empty PATH: some real PATH entries (WSL's Windows folders) answer EACCES, not ENOENT.
+    monkeypatch.setenv("PATH", str(tmp_path))
     backend = HostExecutionBackend()
 
     with pytest.raises(ExecutableNotFoundError) as ctx:
