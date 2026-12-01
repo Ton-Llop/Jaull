@@ -122,8 +122,12 @@ In the chat, each answer ends with llama-server's own figures for it (tokens per
 the prompt and what came from the cache), from the `timings` of its last streamed chunk. Questions
 and answers can be selected and copied. With a server started from the window, the chat page also
 has the opencode.json to **Copy** (or **Show**) for opencode on another PC or in WSL.
-For a phone, as in the TUI: a server shared on the network with the chat page shows that page as
-a QR code, and **Show as QR** shows the API key as one, hidden again after 30 seconds.
+For a phone, as in the TUI: **Open on a phone** (a server shared on the network with the chat
+page) opens a panel over the window with the page as a QR code and, on request, the API key as
+another, hidden again after 30 seconds; **Show as QR** opens it for the key alone. llama.cpp's
+chat page takes no key in its URL, so the first time the key is pasted in its Settings; the
+phone's browser keeps it. The codes are transparent, in the text colour, or a classic white box
+for scanners that need one.
 
 Every page has a **Back** button, and the header has one too. Back first closes a question about
 removing a file, then cancels a search that is running, then goes to the previous page (from the

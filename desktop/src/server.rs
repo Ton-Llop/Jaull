@@ -67,8 +67,11 @@ fn read_key(path: &str) -> Option<String> {
 fn set_server_ready(window: &AppWindow, server: &Server, endpoint: Endpoint, info: ServerInfo) {
     // For a phone: the chat page only helps when it is reachable on the network.
     let shared_page = !info.lan_url.is_empty() && !info.chat_page.is_empty();
-    window.set_chat_page_qr(if shared_page { qr::image(&info.chat_page) } else { None }.unwrap_or_default());
-    window.set_key_qr(qr::image(&endpoint.key).unwrap_or_default());
+    let page = |white_box: bool| if shared_page { qr::image(&info.chat_page, white_box) } else { None }.unwrap_or_default();
+    window.set_chat_page_qr(page(false));
+    window.set_chat_page_qr_white(page(true));
+    window.set_key_qr(qr::image(&endpoint.key, false).unwrap_or_default());
+    window.set_key_qr_white(qr::image(&endpoint.key, true).unwrap_or_default());
     window.set_server_url(endpoint.url.clone().into());
     window.set_server_key(endpoint.key.clone().into());
     window.set_server_lan_url(info.lan_url.into());

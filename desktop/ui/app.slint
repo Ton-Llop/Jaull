@@ -305,9 +305,16 @@ export component AppWindow inherits Window {
     in property <string> opencode-command;
     // For a phone (the TUI's QR codes): the chat page when shared on the network, and the API
     // key on request, hidden again after 30 seconds in case it is left on screen.
+    // Each in the TUI's two styles: transparent in the text colour, or the classic white box
+    // that every scanner reads ("Can't scan? White box").
     in property <image> chat-page-qr;
+    in property <image> chat-page-qr-white;
     in property <image> key-qr;
+    in property <image> key-qr-white;
     property <bool> show-key-qr: false;
+    property <bool> qr-white-box: false;
+    // The panel over the window with the codes for a phone; Esc or a click outside closes it.
+    property <bool> phone-open: false;
     // The opencode.json written for the server (it holds the API key), to copy by hand.
     in property <string> opencode-config;
     property <bool> show-opencode-config: false;
@@ -315,7 +322,7 @@ export component AppWindow inherits Window {
     in property <string> wsl-command;
     property <bool> show-key: false;
     // A new server (or none) hides the key again.
-    changed server-key => { root.show-key = false; root.show-key-qr = false; }
+    changed server-key => { root.show-key = false; root.show-key-qr = false; root.phone-open = false; }
 
     property <[string]> use-cases: ["General chat and assistant", "Programming and code", "Documents and company knowledge", "Summarization and extraction", "Reasoning and problem solving", "Writing and translation"];
     property <[string]> priorities: ["Best quality", "Balanced", "Fast responses", "Lowest memory usage"];
@@ -377,6 +384,11 @@ export component AppWindow inherits Window {
     // Back undoes the smallest thing first: a question about deleting, then a running search,
     // then the page.
     function back() {
+        if (root.phone-open) {
+            root.phone-open = false;
+            root.show-key-qr = false;
+            return;
+        }
         if (root.confirm-remove >= 0 || root.confirm-logs) {
             root.confirm-remove = -1;
             root.confirm-logs = false;
@@ -1609,26 +1621,14 @@ export component AppWindow inherits Window {
                             Text { text: "API key"; width: 150px; color: Theme.subtle; vertical-alignment: center; }
                             Copyable { value: root.show-key ? root.server-key : "••••••••••••••••"; tone: Theme.amber; horizontal-stretch: 1; }
                             TButton { label: root.show-key ? "Hide" : "Show"; clicked => { root.show-key = !root.show-key; } }
-                            if root.key-qr.width > 0: TButton { label: root.show-key-qr ? "Hide QR" : "Show as QR"; clicked => { root.show-key-qr = !root.show-key-qr; } }
-                        }
-                        if root.show-key-qr: HorizontalLayout {
-                            spacing: 12px;
-                            padding-left: 162px;
-                            Image { source: root.key-qr; width: 150px; height: 150px; image-rendering: pixelated; }
-                            Muted { text: "The API key, for a phone. It hides itself in 30 seconds."; vertical-alignment: center; }
-                            Timer { interval: 30s; running: root.show-key-qr; triggered => { root.show-key-qr = false; } }
+                            if root.key-qr.width > 0: TButton { label: "Show as QR"; clicked => { root.show-key-qr = true; root.phone-open = true; } }
                         }
                         if root.chat-page-url != "": KV { key: "Chat page"; value: root.chat-page-url; tone: Theme.cyan; }
-                        // Shared on the network: a phone on it opens the chat page from this code.
+                        // Shared on the network: the codes for a phone open in a panel, so the chat keeps its room.
                         if root.chat-page-qr.width > 0: HorizontalLayout {
                             spacing: 12px;
-                            padding-left: 162px;
-                            Image { source: root.chat-page-qr; width: 150px; height: 150px; image-rendering: pixelated; }
-                            Muted {
-                                text: "Open the chat on your phone: scan this code. The phone has to be on the same network, and it warns once about the self-signed certificate.";
-                                vertical-alignment: center;
-                                wrap: word-wrap;
-                            }
+                            Text { text: "Phone"; width: 150px; color: Theme.subtle; vertical-alignment: center; }
+                            HorizontalLayout { alignment: start; TButton { label: "Open on a phone"; clicked => { root.phone-open = true; } } }
                         }
                         // opencode trusts the self-signed certificate only when told where it is.
                         if root.opencode-command != "": KV { key: "opencode"; value: root.opencode-command; tone: Theme.subtle; }
@@ -1773,5 +1773,69 @@ export component AppWindow inherits Window {
                 }
             }
         }
+    }
+
+    // For a phone: the chat page (when shared on the network) and the API key as QR codes, over
+    // the window. The page reads the key only from its own settings (llama.cpp's web UI takes no
+    // key in the URL), so the first time it is pasted there; the browser keeps it.
+    if root.phone-open: Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        background: #000000b0;
+        TouchArea {
+            clicked => { root.phone-open = false; root.show-key-qr = false; }
+        }
+        Rectangle {
+            width: panel.preferred-width;
+            height: panel.preferred-height;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: Theme.line;
+            background: Theme.mantle;
+            // Clicks inside the panel stay inside.
+            TouchArea { }
+            panel := VerticalLayout {
+                padding: 22px;
+                spacing: 12px;
+                Text { text: root.chat-page-qr.width > 0 ? "On your phone (same network)" : "The API key, for a phone"; color: Theme.fg; font-size: Theme.text; }
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 32px;
+                    if root.chat-page-qr.width > 0: VerticalLayout {
+                        spacing: 6px;
+                        Image { source: root.qr-white-box ? root.chat-page-qr-white : root.chat-page-qr; width: 180px; height: 180px; image-rendering: pixelated; }
+                        Muted { text: "1. Scan to open the chat.\n   It warns once about the\n   self-signed certificate."; }
+                    }
+                    VerticalLayout {
+                        spacing: 6px;
+                        if root.show-key-qr: Image { source: root.qr-white-box ? root.key-qr-white : root.key-qr; width: 180px; height: 180px; image-rendering: pixelated; }
+                        if !root.show-key-qr: Rectangle {
+                            width: 180px;
+                            height: 180px;
+                            border-radius: 4px;
+                            border-width: 1px;
+                            border-color: Theme.line;
+                            VerticalLayout {
+                                alignment: center;
+                                HorizontalLayout { alignment: center; TButton { label: "Show the key's QR"; clicked => { root.show-key-qr = true; } } }
+                            }
+                        }
+                        Muted {
+                            text: root.chat-page-qr.width > 0 ? "2. First time only: scan, copy\n   and paste it in the page's\n   Settings → API Key." : "Hidden again after 30 seconds.";
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    TButton { label: root.qr-white-box ? "Transparent" : "Can't scan? White box"; clicked => { root.qr-white-box = !root.qr-white-box; } }
+                    Rectangle { horizontal-stretch: 1; }
+                    TButton { label: "Close"; clicked => { root.phone-open = false; root.show-key-qr = false; } }
+                }
+            }
+        }
+        // The key's code hides itself after 30 seconds, in case it is left on screen.
+        Timer { interval: 30s; running: root.show-key-qr; triggered => { root.show-key-qr = false; } }
     }
 }
