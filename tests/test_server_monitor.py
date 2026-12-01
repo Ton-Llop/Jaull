@@ -7,6 +7,7 @@ The /metrics and /slots samples below are the shapes b11889 answered on 2026-11-
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -456,4 +457,36 @@ def test_on_windows_any_card_is_read_through_its_counters(tmp_path: Path) -> Non
     )
     snapshot = monitor.read()
     assert (snapshot.gpu_memory_source, snapshot.process_gpu_shared_bytes) == ("wddm", 3 * 1024**2)
+
+
+def test_gpu_memory_is_nvidias_when_nvml_sees_it_else_windows_counters(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The reader the monitor uses: NVML first (NVIDIA), then WDDM (any card on Windows).
+    from jaull.execution import server_monitor
+    from jaull.hardware.wddm import GpuProcessMemory
+
+    nvml: dict[int, int | None] = {1: 6 * 1024**3, 2: None, 3: None}
+    wddm = {2: GpuProcessMemory(dedicated_bytes=16 * 1024**3, shared_bytes=3 * 1024**2,
+                                adapter="0x0_0x1")}
+
+    class Nvml:
+        def sample_pid_bytes(self, pid: int) -> int | None:
+            return nvml.get(pid)
+
+    class Wddm:
+        def read(self, pid: int) -> GpuProcessMemory | None:
+            return wddm.get(pid)
+
+    monkeypatch.setattr(server_monitor, "NvidiaProcessMemorySampler", Nvml)
+    monkeypatch.setattr(server_monitor, "WddmGpuMemory", Wddm)
+    reader = server_monitor.ProcessMemoryReader()
+
+    assert reader.gpu(1) == ProcessGpuMemory(dedicated_bytes=6 * 1024**3, shared_bytes=None,
+                                             source="nvml")
+    assert reader.gpu(2) == ProcessGpuMemory(dedicated_bytes=16 * 1024**3,
+                                             shared_bytes=3 * 1024**2, source="wddm")
+    assert reader.gpu(3) is None
+    ram, vram = reader.process(os.getpid())
+    assert ram is not None and ram > 0 and vram is None  # this test process has no GPU memory
 

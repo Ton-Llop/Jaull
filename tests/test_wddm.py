@@ -49,3 +49,38 @@ def test_on_windows_the_counters_answer_without_failing() -> None:
     reader = WddmGpuMemory()
     result = reader.read(os.getpid())
     assert result is None or result.dedicated_bytes >= 0
+
+
+def test_readings_close_together_reuse_one_collection_and_a_failure_stops_asking(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    usage = {42: {B60: (16774 * MIB, 3 * MIB)}}
+    calls: list[int] = []
+
+    def collect() -> dict[int, dict[str, tuple[int, int]]]:
+        calls.append(1)
+        return usage
+
+    reader = WddmGpuMemory()
+    reader._broken = False  # as on Windows
+    monkeypatch.setattr(reader, "_collect", collect)
+    first = reader.read(42)
+    assert first is not None and first.dedicated_bytes == 16774 * MIB
+    assert reader.read(7) is None  # a process with no GPU memory, from the same collection
+    assert len(calls) == 1
+
+    def refuse() -> dict[int, dict[str, tuple[int, int]]]:
+        raise OSError("PdhOpenQueryW failed with 0xC0000BB8")
+
+    broken = WddmGpuMemory()
+    broken._broken = False
+    monkeypatch.setattr(broken, "_collect", refuse)
+    assert broken.read(42) is None
+    assert broken._broken is True  # counters missing: not asked again
+
+
+def test_a_pdh_status_other_than_success_is_an_error() -> None:
+    WddmGpuMemory._check(0, "PdhCollectQueryData")
+    with pytest.raises(OSError, match="PdhCollectQueryData failed with 0x800007D2"):
+        WddmGpuMemory._check(0x800007D2, "PdhCollectQueryData")
+

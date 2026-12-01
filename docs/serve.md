@@ -2,6 +2,13 @@
 
 What `jaull serve` and **Set up a local server** do, and what was measured. The option reference is in [cli.md](cli.md#serve--a-model-as-a-local-openai-compatible-server).
 
+![The desktop app: set up a local server for two people, start it, chat, and watch the Server monitor](assets/serve-demo.gif)
+
+*The Windows desktop app: Qwen3-4B for two people with the largest context that fits, started on
+this PC. The monitor opens by itself; a question in the chat shows up there as one person being
+answered, its writing speed and the context it uses. Waits are sped up; the speeds on screen are
+real. The red warning is real too: little RAM was free while recording.*
+
 Jaull can also leave the model running for the people who need it. The **Set up a local
 server** screen does it step by step and shows the largest context your machine can serve
 for the model you pick:

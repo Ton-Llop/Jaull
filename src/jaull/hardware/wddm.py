@@ -97,7 +97,7 @@ class WddmGpuMemory:
             self._last = (now, usage)
         return main_adapter(usage.get(pid, {}))
 
-    def _collect(self) -> Usage:
+    def _collect(self) -> Usage:  # pragma: no cover - PDH exists only on Windows
         if self._pdh is None:
             # getattr: WinDLL only exists on Windows, and this file is type-checked everywhere.
             self._pdh = getattr(ctypes, "WinDLL")("pdh")  # noqa: B009
@@ -117,7 +117,9 @@ class WddmGpuMemory:
         return usage_by_process(self._items(pdh, self._counters[0]),
                                 self._items(pdh, self._counters[1]))
 
-    def _items(self, pdh: ctypes.CDLL, counter: ctypes.c_void_p) -> list[tuple[str, int]]:
+    def _items(  # pragma: no cover - PDH exists only on Windows
+        self, pdh: ctypes.CDLL, counter: ctypes.c_void_p
+    ) -> list[tuple[str, int]]:
         size, count = ctypes.c_uint32(0), ctypes.c_uint32(0)
         status = pdh.PdhGetFormattedCounterArrayW(
             counter, _PDH_FMT_LARGE, ctypes.byref(size), ctypes.byref(count), None)
@@ -137,7 +139,7 @@ class WddmGpuMemory:
         if status & 0xFFFFFFFF != _ERROR_SUCCESS:
             raise OSError(f"{call} failed with 0x{status & 0xFFFFFFFF:08X}")
 
-    def __del__(self) -> None:
+    def __del__(self) -> None:  # pragma: no cover - only closes a PDH query on Windows
         # At interpreter shutdown ctypes may already be gone; the query dies with the process.
         if self._pdh is not None and self._query is not None:
             with contextlib.suppress(Exception):

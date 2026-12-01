@@ -13,6 +13,7 @@
 //   speed     measuring a downloaded model's speed, and its stored speeds (jaull benchmark)
 //   context   Results: the largest context that fits (jaull estimate --context-sweep)
 //   storage   downloaded files (jaull storage)
+//   qr        QR codes for a phone (chat page address, API key)
 //   monitor   the Server monitor page (jaull serve monitor, read while a server runs)
 //   tools     Advanced tools (jaull inspect, estimate, doctor)
 #![windows_subsystem = "windows"]
@@ -24,6 +25,7 @@ mod hardware;
 mod icon;
 mod jaull;
 mod monitor;
+mod qr;
 mod search;
 mod server;
 mod speed;

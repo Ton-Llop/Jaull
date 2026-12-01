@@ -15,6 +15,8 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 rustls-pemfile = "2"
 # The title bar and taskbar icon at the screen's scale, from the icon embedded in the .exe.
 raw-window-handle = "0.6"
+# QR codes for a phone (the chat page's address, the API key), as the TUI draws them.
+qrcode = { version = "0.14", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

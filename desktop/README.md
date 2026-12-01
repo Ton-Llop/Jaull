@@ -122,6 +122,8 @@ In the chat, each answer ends with llama-server's own figures for it (tokens per
 the prompt and what came from the cache), from the `timings` of its last streamed chunk. Questions
 and answers can be selected and copied. With a server started from the window, the chat page also
 has the opencode.json to **Copy** (or **Show**) for opencode on another PC or in WSL.
+For a phone, as in the TUI: a server shared on the network with the chat page shows that page as
+a QR code, and **Show as QR** shows the API key as one, hidden again after 30 seconds.
 
 Every page has a **Back** button, and the header has one too. Back first closes a question about
 removing a file, then cancels a search that is running, then goes to the previous page (from the

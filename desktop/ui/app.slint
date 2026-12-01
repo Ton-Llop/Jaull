@@ -303,6 +303,11 @@ export component AppWindow inherits Window {
     // Shown on the chat page once the server runs.
     in property <string> chat-page-url;
     in property <string> opencode-command;
+    // For a phone (the TUI's QR codes): the chat page when shared on the network, and the API
+    // key on request, hidden again after 30 seconds in case it is left on screen.
+    in property <image> chat-page-qr;
+    in property <image> key-qr;
+    property <bool> show-key-qr: false;
     // The opencode.json written for the server (it holds the API key), to copy by hand.
     in property <string> opencode-config;
     property <bool> show-opencode-config: false;
@@ -310,7 +315,7 @@ export component AppWindow inherits Window {
     in property <string> wsl-command;
     property <bool> show-key: false;
     // A new server (or none) hides the key again.
-    changed server-key => { root.show-key = false; }
+    changed server-key => { root.show-key = false; root.show-key-qr = false; }
 
     property <[string]> use-cases: ["General chat and assistant", "Programming and code", "Documents and company knowledge", "Summarization and extraction", "Reasoning and problem solving", "Writing and translation"];
     property <[string]> priorities: ["Best quality", "Balanced", "Fast responses", "Lowest memory usage"];
@@ -1604,8 +1609,27 @@ export component AppWindow inherits Window {
                             Text { text: "API key"; width: 150px; color: Theme.subtle; vertical-alignment: center; }
                             Copyable { value: root.show-key ? root.server-key : "••••••••••••••••"; tone: Theme.amber; horizontal-stretch: 1; }
                             TButton { label: root.show-key ? "Hide" : "Show"; clicked => { root.show-key = !root.show-key; } }
+                            if root.key-qr.width > 0: TButton { label: root.show-key-qr ? "Hide QR" : "Show as QR"; clicked => { root.show-key-qr = !root.show-key-qr; } }
+                        }
+                        if root.show-key-qr: HorizontalLayout {
+                            spacing: 12px;
+                            padding-left: 162px;
+                            Image { source: root.key-qr; width: 150px; height: 150px; image-rendering: pixelated; }
+                            Muted { text: "The API key, for a phone. It hides itself in 30 seconds."; vertical-alignment: center; }
+                            Timer { interval: 30s; running: root.show-key-qr; triggered => { root.show-key-qr = false; } }
                         }
                         if root.chat-page-url != "": KV { key: "Chat page"; value: root.chat-page-url; tone: Theme.cyan; }
+                        // Shared on the network: a phone on it opens the chat page from this code.
+                        if root.chat-page-qr.width > 0: HorizontalLayout {
+                            spacing: 12px;
+                            padding-left: 162px;
+                            Image { source: root.chat-page-qr; width: 150px; height: 150px; image-rendering: pixelated; }
+                            Muted {
+                                text: "Open the chat on your phone: scan this code. The phone has to be on the same network, and it warns once about the self-signed certificate.";
+                                vertical-alignment: center;
+                                wrap: word-wrap;
+                            }
+                        }
                         // opencode trusts the self-signed certificate only when told where it is.
                         if root.opencode-command != "": KV { key: "opencode"; value: root.opencode-command; tone: Theme.subtle; }
                         if root.wsl-command != "": KV { key: "opencode in WSL"; value: root.wsl-command; tone: Theme.subtle; }

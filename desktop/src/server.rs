@@ -11,6 +11,7 @@ use slint::{ComponentHandle, ModelRc, VecModel};
 
 use crate::format::{text, thousands};
 use crate::jaull::{self, Job};
+use crate::qr;
 use crate::{AppWindow, Msg};
 
 /// Where the chat sends its requests.
@@ -64,6 +65,10 @@ fn read_key(path: &str) -> Option<String> {
 }
 
 fn set_server_ready(window: &AppWindow, server: &Server, endpoint: Endpoint, info: ServerInfo) {
+    // For a phone: the chat page only helps when it is reachable on the network.
+    let shared_page = !info.lan_url.is_empty() && !info.chat_page.is_empty();
+    window.set_chat_page_qr(if shared_page { qr::image(&info.chat_page) } else { None }.unwrap_or_default());
+    window.set_key_qr(qr::image(&endpoint.key).unwrap_or_default());
     window.set_server_url(endpoint.url.clone().into());
     window.set_server_key(endpoint.key.clone().into());
     window.set_server_lan_url(info.lan_url.into());
