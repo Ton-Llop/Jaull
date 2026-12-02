@@ -229,13 +229,14 @@ def main() -> None:
     if args.figures:
         out = Path(args.figures)
         limit = (B60_FREE_MIB - 1024) / MIB_PER_GIB
-        draw(gpu, "Intel Arc Pro B60: quanta VRAM cal", out / "jaull-llmfit-llamacpp-b60-ca",
-             xlim=(16.0, 30.0), limit=(limit, "límit de llama.cpp:\nlliure menys 1 GiB"))
-        draw(cpu, "Portàtil sense GPU: quanta RAM cal (models nous, campanya CPU 3)",
-             out / "jaull-llmfit-llamacpp-cpu-ca", xlim=(0.0, 12.0), limit=None)
-        draw(before, "Portàtil sense GPU: quanta RAM cal, abans de D131 (campanya CPU 2)",
-             out / "jaull-antic-llmfit-llamacpp-cpu-ca", xlim=(0.0, 12.0), limit=None,
-             jaull_label="Jaull antic (abans de D131)", jaull_colour="#7f9cc7")
+        for lang, t in TEXT.items():
+            draw(gpu, t["b60"], out / f"jaull-llmfit-llamacpp-b60-{lang}", xlim=(16.0, 30.0),
+                 limit=(limit, t["limit"]), lang=lang)
+            draw(cpu, t["cpu"], out / f"jaull-llmfit-llamacpp-cpu-{lang}", xlim=(0.0, 12.0),
+                 limit=None, lang=lang)
+            draw(before, t["before"], out / f"jaull-antic-llmfit-llamacpp-cpu-{lang}",
+                 xlim=(0.0, 12.0), limit=None, lang=lang, jaull_label=t["old_jaull"],
+                 jaull_colour="#7f9cc7")
 
 
 STYLE = {
@@ -243,19 +244,52 @@ STYLE = {
     "llmfit": ("#dd6b20", "o", 8),
     "llama.cpp (mesurat)": ("#1a202c", "D", 9),
 }
-MISSING = {"Jaull": "Jaull: no prediu", "llmfit": "llmfit: no admet IQ4_XS"}
+TEXT = {
+    "ca": {
+        "b60": "Intel Arc Pro B60: quanta VRAM cal",
+        "cpu": "Portàtil sense GPU: quanta RAM cal (models nous, campanya CPU 3)",
+        "before": "Portàtil sense GPU: quanta RAM cal, abans de D131 (campanya CPU 2)",
+        "limit": "límit de llama.cpp:\nlliure menys 1 GiB",
+        "free": "VRAM lliure",
+        "subtitle": "Com més a prop del rombe negre (el que va reservar llama.cpp), millor",
+        "no_fit": "✗ no hi cap",
+        "hybrid": "híbrid",
+        "measured": "llama.cpp (mesurat)",
+        "old_jaull": "Jaull antic (abans de D131)",
+        "Jaull": "Jaull: no prediu",
+        "llmfit": "llmfit: no admet IQ4_XS",
+        "decimal": ",",
+    },
+    "en": {
+        "b60": "Intel Arc Pro B60: how much VRAM a model needs",
+        "cpu": "Laptop without a GPU: how much RAM a model needs (new models)",
+        "before": "Laptop without a GPU: how much RAM, before Jaull's CPU fix",
+        "limit": "llama.cpp limit:\nfree minus 1 GiB",
+        "free": "Free VRAM",
+        "subtitle": "The closer to the black diamond (what llama.cpp allocated), the better",
+        "no_fit": "✗ does not fit",
+        "hybrid": "hybrid",
+        "measured": "llama.cpp (measured)",
+        "old_jaull": "Jaull before its CPU fix",
+        "Jaull": "Jaull: no estimate",
+        "llmfit": "llmfit: IQ4_XS not supported",
+        "decimal": ".",
+    },
+}
 
 
-def gib_text(value_mib: float) -> str:
-    return f"{value_mib / MIB_PER_GIB:.1f}".replace(".", ",")
+def gib_text(value_mib: float, decimal: str = ",") -> str:
+    return f"{value_mib / MIB_PER_GIB:.1f}".replace(".", decimal)
 
 
 def draw(results: list[Result], title: str, stem: Path, *, xlim: tuple[float, float],
-         limit: tuple[float, str] | None, jaull_label: str = "Jaull",
+         limit: tuple[float, str] | None, lang: str = "ca", jaull_label: str = "Jaull",
          jaull_colour: str | None = None) -> None:
     import matplotlib.pyplot as plt
 
-    display = {name: name for name in STYLE} | {"Jaull": jaull_label}
+    t = TEXT[lang]
+    display = {name: name for name in STYLE} | {"Jaull": jaull_label,
+                                                 "llama.cpp (mesurat)": t["measured"]}
     style = dict(STYLE)
     if jaull_colour:
         style["Jaull"] = (jaull_colour, *STYLE["Jaull"][1:])
@@ -267,7 +301,7 @@ def draw(results: list[Result], title: str, stem: Path, *, xlim: tuple[float, fl
         ax.plot([min(known), max(known)], [y, y], color="#cbd5e0", linewidth=2, zorder=1)
         for (name, (colour, marker, size)), value in zip(style.items(), values, strict=True):
             if value is None:
-                ax.text(max(known) + 0.25, y, MISSING[name], color=colour, fontsize=8,
+                ax.text(max(known) + 0.25, y, t[name], color=colour, fontsize=8,
                         va="center", fontweight="bold")
                 continue
             gib = value / MIB_PER_GIB
@@ -275,11 +309,13 @@ def draw(results: list[Result], title: str, stem: Path, *, xlim: tuple[float, fl
             ax.plot(at, y, marker=marker, color=colour, markersize=size, linestyle="none",
                     zorder=3, label=display[name] if y == ys[0] else None)
             if gib > xlim[1]:
-                ax.annotate(f"llmfit: {gib_text(value)} GiB ▸", (at, y), xytext=(-8, 7),
+                ax.annotate(f"llmfit: {gib_text(value, t['decimal'])} GiB ▸", (at, y),
+                            xytext=(-8, 7),
                             textcoords="offset points", ha="right", color=colour, fontsize=8,
                             fontweight="bold")
-    labels = [r.label if r.fits in (None, True) else f"{r.label}  ✗ no hi cap"
-              for r in results]
+    names_ = [r.label.replace("híbrid", t["hybrid"]) for r in results]
+    labels = [name if r.fits in (None, True) else f"{name}  {t['no_fit']}"
+              for name, r in zip(names_, results, strict=True)]
     ax.set_yticks(ys, labels)
     for y, r in zip(ys, results, strict=True):
         if r.fits is False:
@@ -288,18 +324,19 @@ def draw(results: list[Result], title: str, stem: Path, *, xlim: tuple[float, fl
         ax.axvline(limit[0], color="#c53030", linestyle="--", linewidth=1)
         free = B60_FREE_MIB / MIB_PER_GIB
         ax.axvline(free, color="#a0aec0", linestyle=":", linewidth=1.2)
-        ax.text(free + 0.1, ys[0] + 0.55, f"VRAM lliure:\n{gib_text(B60_FREE_MIB)} GiB",
+        ax.text(free + 0.1, ys[0] + 0.55,
+                f"{t['free']}:\n{gib_text(B60_FREE_MIB, t['decimal'])} GiB",
                 color="#718096", fontsize=8, va="top", ha="left")
         ax.text(limit[0] - 0.1, ys[0] + 0.55, limit[1], color="#c53030", fontsize=8, va="top",
                 ha="right")
     ax.set_xlim(*xlim)
     ax.set_ylim(ys[-1] - 0.7, ys[0] + 0.7)
-    ax.xaxis.set_major_formatter(lambda value, _: f"{value:g} GiB".replace(".", ","))
+    ax.xaxis.set_major_formatter(lambda value, _: f"{value:g} GiB".replace(".", t["decimal"]))
     ax.grid(axis="x", color="#edf2f7")
     ax.set_axisbelow(True)
     ax.set_title(title, loc="left", fontsize=13, fontweight="bold", pad=28)
-    ax.text(0, 1.01, "Com més a prop del rombe negre (el que va reservar llama.cpp), millor",
-            transform=ax.transAxes, fontsize=9, color="#4a5568", va="bottom")
+    ax.text(0, 1.01, t["subtitle"], transform=ax.transAxes, fontsize=9, color="#4a5568",
+            va="bottom")
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="y", length=0)
     handles, names = ax.get_legend_handles_labels()
