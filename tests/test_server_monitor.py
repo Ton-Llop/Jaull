@@ -69,8 +69,21 @@ def test_metrics_lines_are_read_and_comments_skipped() -> None:
 def test_slots_give_context_in_use_per_conversation() -> None:
     busy, idle = parse_slots([SLOT_BUSY, SLOT_IDLE])
 
-    assert (busy.id, busy.n_ctx, busy.used_tokens, busy.busy) == (0, 4096, 268 + 225, True)
+    assert (busy.id, busy.n_ctx, busy.used_tokens, busy.busy) == (0, 4096, 268, True)
     assert (idle.used_tokens, idle.busy) == (0, False)
+
+
+def test_tokens_being_generated_are_counted_once() -> None:
+    seen = [(45, 1), (195, 152), (295, 251)]  # (n_prompt_tokens, n_decoded)
+    used = [
+        parse_slots([{**SLOT_BUSY, "n_prompt_tokens": prompt, "n_prompt_tokens_processed": 44,
+                      "next_token": [{"n_decoded": decoded}]}])[0].used_tokens
+        for prompt, decoded in seen
+    ]
+    assert used == [45, 196, 295]  # not 46, 347 and 546
+    older = parse_slots([{**SLOT_BUSY, "n_prompt_tokens": 44, "n_prompt_tokens_processed": 44,
+                          "next_token": [{"n_decoded": 152}]}])[0]
+    assert older.used_tokens == 44 + 152
 
 
 @pytest.mark.parametrize("field", ["prompt", "messages", "content"])

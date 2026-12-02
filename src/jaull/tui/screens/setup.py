@@ -983,7 +983,12 @@ class SetupScreen(Screen[None]):
         selected = self.query_one("#setup-model", Select).value
         if isinstance(selected, int):
             model = self._models[selected]
-            return model.repo_id, self._advisor().gguf_quantization(model.filename)
+            quantization = self._advisor().gguf_quantization(model.filename)
+            if quantization is None:
+                # Otherwise the repository's default variant would start instead.
+                return (f"Jaull does not recognise the quantization of {model.filename}, so it "
+                        "cannot start exactly that file. Choose another downloaded file.")
+            return model.repo_id, quantization
         repo = self.query_one("#setup-repo", Input).value.strip()
         if not repo:
             return "Choose a downloaded model or enter a repository."

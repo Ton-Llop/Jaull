@@ -169,7 +169,9 @@ jaull benchmark Qwen/Qwen2.5-7B-Instruct-GGUF -q Q4_K_M --history    # the speed
 The TUI's speed measurement for one model: `llama_bench_v2` with prompt processing (pp512) and
 generation (tg128), five repetitions, on the placement `jaull run` would use (backend, device and
 `--n-gpu-layers` from the launch policy). The record is stored with the other benchmarks, so the
-Fastest policy can use it. It downloads only with `--download` (with the same progress lines as
+Fastest policy can use it. It refuses while a Jaull server runs, and `serve start` refuses while
+it measures (a lock file with its process, ignored once that process is gone), so the stored
+speed is the model's own. It downloads only with `--download` (with the same progress lines as
 `serve start`); otherwise a model that is not on disk is an error (exit 4).
 
 While it measures, llama-bench runs with `--progress`, which only prints which test and run is

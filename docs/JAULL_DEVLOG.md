@@ -233,6 +233,7 @@ Activo Quality amb el fallback a la vista. Només intercanvia plans amb qualitat
 Speed i Balanced es queden en shadow: Balanced necessita qualitat **i** velocitat, i encara no hi ha cap mesura de velocitat aplicable. Els bloquejos de la suite dins del sandbox de Codex eren del sandbox: un exemple mínim sense Jaull es queda igual, i fora passa tot.
 
 ---
+Al final em vaig oblidar de seguir ficant les coses aqui, però he anat extreient tota la info necessaria per la planificació de la memoria, ficant missatges descriptius al repo.
 
 ## Ara mateix
 

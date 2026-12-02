@@ -294,11 +294,15 @@ def parse_slots(payload: Any) -> tuple[SlotUsage, ...]:
             int(token.get("n_decoded", 0))
             for token in item.get("next_token", []) if isinstance(token, dict)
         )
+        prompt = int(item.get("n_prompt_tokens", 0))
+        read = int(item.get("n_prompt_tokens_processed", 0))
+        busy = bool(item.get("is_processing", False))
         slots.append(SlotUsage(
             id=int(item.get("id", len(slots))),
             n_ctx=int(item.get("n_ctx", 0)),
-            used_tokens=int(item.get("n_prompt_tokens", 0)) + decoded,
-            busy=bool(item.get("is_processing", False)),
+            # b11889 already counts the generated tokens in n_prompt_tokens while answering.
+            used_tokens=max(prompt, read + decoded) if busy else prompt,
+            busy=busy,
             task=int(item.get("id_task", -1)),
             decoded=decoded,
             prompt_read=int(item.get("n_prompt_tokens_processed", 0)),

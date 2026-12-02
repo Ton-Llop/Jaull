@@ -1229,3 +1229,28 @@ def test_on_windows_the_card_also_offers_the_command_for_opencode_in_wsl(
             assert copied[-1].startswith("NODE_EXTRA_CA_CERTS=/mnt/c/Users/p/")
 
     asyncio.run(scenario())
+
+
+def test_a_file_whose_quantization_is_unknown_is_never_swapped_for_another() -> None:
+    class Mxfp4(SetupAdvisor):
+        def local_models(self) -> list[tuple[LocalModelFile, bool]]:
+            return [(LocalModelFile("org/Model-GGUF", "model-MXFP4_MOE.gguf",
+                                    Path("/m/b.gguf"), 1024**3, None), False)]
+
+    async def scenario() -> None:
+        advisor = Mxfp4()
+        app = JaullApp(advisor=advisor)  # type: ignore[arg-type]
+        async with app.run_test(size=(120, 40)) as pilot:
+            screen = await _open(pilot, app)
+            screen.query_one("#setup-users", Input).value = "1"
+            screen.query_one("#setup-model", Select).value = 0
+            await pilot.pause()
+            start = screen.query_one("#setup-start", Button)
+            start.disabled = False
+            start.press()
+            await pilot.pause()
+            assert "does not recognise the quantization of model-MXFP4_MOE.gguf" in _text(
+                screen, "#setup-status")
+            assert not any(advisor.called(step) for step in ("prepare", "plan", "start", "limit"))
+
+    asyncio.run(scenario())

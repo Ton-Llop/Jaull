@@ -31,7 +31,7 @@ pub fn refresh(window: &AppWindow) {
                 .map(|m| {
                     total += m["size_bytes"].as_f64().unwrap_or(0.0);
                     let note = match (m["verified"].as_bool(), m["measured"].as_bool(), m["quantization"].as_str()) {
-                        (_, _, None) => "quantization not recognised: start it from the CLI",
+                        (_, _, None) => "quantization not recognised: Jaull cannot start exactly this file",
                         (Some(false), _, _) => "not verified",
                         (_, Some(true), _) => "quality measured on this file",
                         _ => "",

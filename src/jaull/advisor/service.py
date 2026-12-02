@@ -12,7 +12,8 @@ from __future__ import annotations
 import logging
 import re
 import shutil
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field, replace
 from hashlib import file_digest
 from pathlib import Path
@@ -789,10 +790,35 @@ class AdvisorService:
         opencode: bool = True,
         on_launched: Callable[[int], None] | None = None,
     ) -> ServerStart:
-        """Start ``plan`` detached with the security defaults. Composes; no policy here.
+        """Start ``plan`` detached with the security defaults, holding the GPU lock.
 
         ``on_launched`` gets llama-server's pid once it runs, before it answers.
         """
+        from jaull.benchmarks.busy import SERVER_START, GpuBusyError, gpu_lock
+        from jaull.execution.server_process import ServerProcessError
+
+        try:
+            with gpu_lock(SERVER_START):
+                return self._start_server(
+                    plan, lan=lan, port=port, tls_cert=tls_cert, tls_key=tls_key, web_ui=web_ui,
+                    prompt_cache=prompt_cache, opencode=opencode, on_launched=on_launched,
+                )
+        except GpuBusyError as exc:
+            raise ServerProcessError(f"{exc} Nothing was started.") from exc
+
+    def _start_server(
+        self,
+        plan: ServerPlan,
+        *,
+        lan: bool,
+        port: int | None,
+        tls_cert: Path | None,
+        tls_key: Path | None,
+        web_ui: bool,
+        prompt_cache: bool,
+        opencode: bool,
+        on_launched: Callable[[int], None] | None,
+    ) -> ServerStart:
         from jaull.application.serving.client_config import (
             OPENCODE_CONFIG_FILENAME,
             client_context_limit,
@@ -1298,6 +1324,26 @@ class AdvisorService:
     def run_experiment(self, request: ExperimentRequest) -> ExperimentRunResult:
         return self._experiment_runner().run(request)
 
+    @contextmanager
+    def _benchmark_turn(self) -> Iterator[None]:
+        """Hold the GPU lock, then refuse if a Jaull server runs."""
+        from jaull.benchmarks.busy import BENCHMARK, GpuBusyError, gpu_lock
+        from jaull.benchmarks.errors import BenchmarkConfigurationError
+
+        with ExitStack() as held:
+            try:
+                held.enter_context(gpu_lock(BENCHMARK))
+            except GpuBusyError as exc:
+                raise BenchmarkConfigurationError(f"{exc} Nothing was measured.") from exc
+            status = self.server_status()
+            if status.running and status.state is not None:
+                raise BenchmarkConfigurationError(
+                    f"A Jaull model server is running ({status.state.alias}, process "
+                    f"{status.state.pid}). Stop it first: both would share the GPU and the "
+                    "memory, and the speed would not be this model's own. Nothing was measured."
+                )
+            yield
+
     def run_benchmark(
         self,
         request: BenchmarkRequest,
@@ -1308,6 +1354,20 @@ class AdvisorService:
         on_bench_line: Callable[[str], None] | None = None,
     ) -> BenchmarkRunResult:
         """``on_bench_line`` gets llama-bench's stderr live (its progress and per-test rows)."""
+        with self._benchmark_turn():
+            return self._run_benchmark(request, hardware=hardware, persist=persist,
+                                       backend_selection=backend_selection,
+                                       on_bench_line=on_bench_line)
+
+    def _run_benchmark(
+        self,
+        request: BenchmarkRequest,
+        *,
+        hardware: HardwareProfile,
+        persist: bool,
+        backend_selection: RuntimeBackendSelection | None,
+        on_bench_line: Callable[[str], None] | None,
+    ) -> BenchmarkRunResult:
         if request.runtime.runtime is RuntimeName.TRANSFORMERS:
             return self._run_transformers_benchmark(
                 request,
@@ -1393,7 +1453,8 @@ class AdvisorService:
         self,
         request: BenchmarkMatrixRequest,
     ) -> BenchmarkMatrixResult:
-        return self._benchmark_matrix_runner().run(request)
+        with self._benchmark_turn():
+            return self._benchmark_matrix_runner().run(request)
 
     def save_benchmark_record(self, record: BenchmarkRecord) -> Path:
         return self._benchmark_store().save(record)
