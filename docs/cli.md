@@ -106,6 +106,9 @@ behind those numbers.
 | `--safety-margin-percent` | automatic | Explicit extra percentage; omitted means GGUF headroom policy or 10% for other repositories |
 | `--device-reserve-gib` | 0.5 | GPU reserve; GGUF applies a 1 GiB VRAM minimum |
 | `--ram-reserve-gib` | 1 for a GGUF, 0.5 otherwise | RAM to leave free for CPU execution; `0` disables it, independent of the GPU reserve |
+| `--vram-gib` | detected | Assume one dedicated GPU with this much free VRAM instead of the detected hardware (also with `--context-sweep`); the report says it was assumed |
+| `--ram-gib` | detected | Assume this much available RAM instead of the detected amount |
+| `--brief` | off | Only the memory breakdown, what is available and the result, all in exact MiB |
 | `--json` | off | Emit stable JSON to stdout (`schema_version` identifies the current estimation contract) |
 | `--no-resolve-base-model` | off | Skip base-model resolution and GGUF-header enrichment |
 | `--no-runtime-recommendation` | off | Skip the runtime recommendation section |

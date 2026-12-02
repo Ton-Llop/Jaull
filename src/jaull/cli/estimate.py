@@ -10,7 +10,12 @@ from rich.console import Console
 
 from jaull.advisor.service import AdvisorService
 from jaull.application.model_reference import normalize_repo_id
-from jaull.domain.hardware import HardwareProfile
+from jaull.domain.hardware import (
+    AcceleratorProfile,
+    AcceleratorType,
+    HardwareProfile,
+    MemoryInfo,
+)
 from jaull.domain.inference import (
     InferenceConfiguration,
     TargetDevice,
@@ -27,7 +32,11 @@ from jaull.exceptions import (
     QuantizationNotFoundError,
 )
 from jaull.presentation.console import make_console
-from jaull.presentation.estimation_report import render_context_sweep, render_estimate
+from jaull.presentation.estimation_report import (
+    render_context_sweep,
+    render_estimate,
+    render_estimate_brief,
+)
 from jaull.reporting.context_sweep import context_sweep_to_json_dict
 from jaull.reporting.estimation import estimate_to_json_dict
 
@@ -50,6 +59,36 @@ class EstimateOptions:
     resolve_base_model: bool = True
     recommend_runtime: bool = True
     context_sweep: bool = False
+    vram_gib: float | None = None
+    ram_gib: float | None = None
+    brief: bool = False
+
+
+def assumed_hardware(
+    hardware: HardwareProfile, vram_gib: float | None, ram_gib: float | None,
+) -> HardwareProfile:
+    """The detected machine with the VRAM and RAM the person asked to assume."""
+    update: dict[str, object] = {}
+    notes = []
+    if vram_gib is not None:
+        vram = int(vram_gib * _GIB)
+        update["gpus"] = []
+        update["accelerators"] = [AcceleratorProfile(
+            name=f"Assumed GPU ({vram_gib:g} GiB free)", type=AcceleratorType.DEDICATED,
+            dedicated_memory_bytes=vram, available_memory_bytes=vram,
+            detection_sources=["--vram-gib"],
+        )]
+        notes.append(f"VRAM assumed with --vram-gib {vram_gib:g}, not detected.")
+    if ram_gib is not None:
+        ram = int(ram_gib * _GIB)
+        update["memory"] = MemoryInfo(
+            total_bytes=max(hardware.memory.total_bytes, ram), available_bytes=ram,
+        )
+        notes.append(f"Available RAM assumed with --ram-gib {ram_gib:g}, not detected.")
+    if not update:
+        return hardware
+    update["warnings"] = [*hardware.warnings, *notes]
+    return hardware.model_copy(update=update)
 
 
 def run_estimate(
@@ -96,7 +135,7 @@ def run_estimate(
         options=options,
     )
 
-    hardware = resolved.scan_hardware()
+    hardware = assumed_hardware(resolved.scan_hardware(), options.vram_gib, options.ram_gib)
 
     if options.context_sweep:
         return _run_context_sweep(
@@ -118,13 +157,17 @@ def run_estimate(
         _print_error(console, exc, options.as_json)
         return 8
 
+    assumed = _assumed_notes(options)
+    if assumed:
+        estimate = estimate.model_copy(update={"assumptions": [*assumed, *estimate.assumptions]})
+
     if options.as_json:
         payload = estimate_to_json_dict(estimate)
         sys.stdout.write(json.dumps(payload, indent=2, default=str))
         sys.stdout.write("\n")
         return 0
 
-    render_estimate(estimate, console)
+    (render_estimate_brief if options.brief else render_estimate)(estimate, console)
     return 0
 
 
@@ -151,13 +194,28 @@ def _run_context_sweep(
         _print_error(console, exc, options.as_json)
         return 8
 
+    assumed = _assumed_notes(options)
     if options.as_json:
-        sys.stdout.write(json.dumps(context_sweep_to_json_dict(repo_id, sweep), indent=2))
+        payload = context_sweep_to_json_dict(repo_id, sweep)
+        if assumed:
+            payload["assumed_hardware"] = assumed
+        sys.stdout.write(json.dumps(payload, indent=2))
         sys.stdout.write("\n")
         return 0
 
     render_context_sweep(repo_id, sweep, console)
+    for note in assumed:
+        console.print(f"[yellow]! {note}[/yellow]")
     return 0
+
+
+def _assumed_notes(options: EstimateOptions) -> list[str]:
+    notes = []
+    if options.vram_gib is not None:
+        notes.append(f"VRAM assumed with --vram-gib {options.vram_gib:g}, not detected.")
+    if options.ram_gib is not None:
+        notes.append(f"Available RAM assumed with --ram-gib {options.ram_gib:g}, not detected.")
+    return notes
 
 
 def _config_context(analysis: ModelAnalysis) -> int | None:

@@ -331,6 +331,22 @@ def estimate_command(
             "(replaces the single estimate; not combinable with --context)."
         ),
     ),
+    vram_gib: float | None = typer.Option(
+        None,
+        "--vram-gib",
+        min=0.0,
+        help="Assume one dedicated GPU with this much free VRAM (GiB) instead of the detected one.",
+    ),
+    ram_gib: float | None = typer.Option(
+        None,
+        "--ram-gib",
+        min=0.0,
+        help="Assume this much available RAM (GiB) instead of the detected amount.",
+    ),
+    brief: bool = typer.Option(
+        False, "--brief",
+        help="Only the memory breakdown in exact MiB, what is available and the result.",
+    ),
 ) -> None:
     options = EstimateOptions(
         quantization=quantization,
@@ -346,6 +362,9 @@ def estimate_command(
         resolve_base_model=not no_resolve_base_model,
         recommend_runtime=not no_runtime_recommendation,
         context_sweep=context_sweep,
+        vram_gib=vram_gib,
+        ram_gib=ram_gib,
+        brief=brief,
     )
     raise typer.Exit(code=run_estimate(reference, options))
 

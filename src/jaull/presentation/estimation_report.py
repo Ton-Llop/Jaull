@@ -15,6 +15,11 @@ from jaull.estimator.context_fit import ContextSweep
 from jaull.presentation.console import format_bytes
 
 
+def exact_mib(value: int | None) -> str:
+    """Not rounded to GiB: a few MiB decide whether a model fits."""
+    return "unknown" if value is None else f"{value / 2**20:,.1f} MiB"
+
+
 def render_estimate(estimate: MemoryEstimate, console: Console) -> None:
     console.print(_header_table(estimate))
     console.print()
@@ -39,6 +44,38 @@ def render_estimate(estimate: MemoryEstimate, console: Console) -> None:
         console.print("[bold]Warnings[/bold]")
         for warning in estimate.warnings:
             console.print(f"[yellow]  ! {warning}[/yellow]")
+
+
+def render_estimate_brief(estimate: MemoryEstimate, console: Console) -> None:
+    """The breakdown, what is available and the verdict, in exact MiB."""
+    assessment = estimate.assessment
+    variant = estimate.weights.gguf_variant or (
+        estimate.weights.precision.value if estimate.weights.precision else "")
+    console.print(f"[bold]{estimate.repository.repo_id}[/bold]  {variant}  "
+                  f"{estimate.inference_configuration.context_length:,} tokens")
+    table = Table(show_header=False, box=None, pad_edge=False)
+    table.add_column("Item", style="cyan", no_wrap=True)
+    table.add_column("MiB", justify="right", no_wrap=True)
+    table.add_column("How")
+    consumed = _components(estimate)[:3]
+    for component in consumed:
+        table.add_row(component.name, exact_mib(component.bytes), component.explanation)
+    sizes = [component.bytes for component in consumed]
+    physical = None if None in sizes else sum(size for size in sizes if size is not None)
+    table.add_row("[bold]Physical[/bold]", exact_mib(physical), "weights + KV cache + overhead")
+    for component in _components(estimate)[3:]:
+        table.add_row(component.name, exact_mib(component.bytes), component.explanation)
+    table.add_row("[bold]Total[/bold]", exact_mib(estimate.total_bytes), "")
+    available = (assessment.available_vram_bytes if assessment.effective_device.value == "gpu"
+                 else assessment.available_ram_bytes)
+    table.add_row(f"Available ({assessment.effective_device.value})", exact_mib(available), "")
+    console.print(table)
+    ratio = f", {assessment.ratio * 100:.1f}% used" if assessment.ratio is not None else ""
+    console.print(f"Result: {_pretty_status(assessment.status)}{ratio}, "
+                  f"confidence {assessment.confidence.value}")
+    for line in estimate.assumptions:
+        if "--vram-gib" in line or "--ram-gib" in line:
+            console.print(f"[yellow]! {line}[/yellow]")
 
 
 def _render_runtime(recommendation: object, console: Console) -> None:
@@ -130,24 +167,24 @@ def _breakdown_table(estimate: MemoryEstimate) -> Table:
     for component in _components(estimate):
         table.add_row(
             component.name,
-            format_bytes(component.bytes),
+            exact_mib(component.bytes),
             component.source.value,
             component.explanation,
         )
 
     if estimate.total_bytes is not None:
         if estimate.assessment.physical_bytes is not None:
-            table.add_row("Estimated consumption", format_bytes(estimate.physical_bytes), "", "")
-            table.add_row("Reserve shortfall", format_bytes(
+            table.add_row("Estimated consumption", exact_mib(estimate.physical_bytes), "", "")
+            table.add_row("Reserve shortfall", exact_mib(
                 estimate.assessment.reserve_shortfall_bytes
             ), "", "")
         table.add_row(
             "Budget including reserve" if estimate.assessment.physical_bytes is not None
-            else "Total required", format_bytes(estimate.total_bytes), "", "",
+            else "Total required", exact_mib(estimate.total_bytes), "", "",
         )
     for component in estimate.runtime_overhead.components:
         table.add_row(
-            component.name + " (overhead detail)", format_bytes(component.bytes),
+            component.name + " (overhead detail)", exact_mib(component.bytes),
             component.source.value, component.explanation,
         )
 
@@ -161,13 +198,13 @@ def _resources_table(estimate: MemoryEstimate) -> Table:
     table.add_column("Value")
     table.add_row(
         "Available VRAM",
-        format_bytes(assessment.available_vram_bytes)
+        exact_mib(assessment.available_vram_bytes)
         if assessment.available_vram_bytes is not None
         else "unknown (no dedicated GPU memory reported)",
     )
     table.add_row(
         "Available RAM",
-        format_bytes(assessment.available_ram_bytes)
+        exact_mib(assessment.available_ram_bytes)
         if assessment.available_ram_bytes is not None
         else "unknown",
     )
