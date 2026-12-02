@@ -69,27 +69,37 @@ def _open_lock(path: str, flags: int) -> int:
     return os.open(path, flags | os.O_CREAT, 0o600)
 
 
-def _acquire(fd: int) -> None:
+def _acquire_windows(fd: int) -> None:  # pragma: no cover - CI coverage runs on Linux
     if sys.platform == "win32":
         import msvcrt
 
         msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
-    else:
-        import fcntl
-
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
-def _release(fd: int) -> None:
+def _release_windows(fd: int) -> None:  # pragma: no cover - CI coverage runs on Linux
     if sys.platform == "win32":
         import msvcrt
 
         os.lseek(fd, 0, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
-    else:
+
+
+def _acquire_posix(fd: int) -> None:
+    if sys.platform != "win32":
+        import fcntl
+
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _release_posix(fd: int) -> None:
+    if sys.platform != "win32":
         import fcntl
 
         fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+_acquire = _acquire_windows if sys.platform == "win32" else _acquire_posix
+_release = _release_windows if sys.platform == "win32" else _release_posix
 
 
 @contextmanager

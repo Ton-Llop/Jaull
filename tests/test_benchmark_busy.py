@@ -177,3 +177,27 @@ def test_server_start_and_benchmark_take_the_same_lock(monkeypatch: pytest.Monke
     ):
         _advisor(server_running=False).run_benchmark(  # type: ignore[arg-type]
             SimpleNamespace(), hardware=SimpleNamespace())
+
+
+def test_an_unreadable_or_dead_holder_is_reported_without_a_process(tmp_path: Path) -> None:
+    from jaull.benchmarks import busy
+
+    lock = tmp_path / "gpu-busy.lock"
+    lock.write_bytes(b"\0not json")
+    with open(lock, "rb") as file:
+        assert busy._read_holder(file) is None
+    assert not busy._alive(busy.LockHolder(pid=2**30, created=0.0, purpose=BENCHMARK))
+    assert str(GpuBusyError(None)).startswith("Another Jaull GPU job holds the lock.")
+
+
+def test_a_lock_error_that_is_not_busy_is_not_hidden(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from jaull.benchmarks import busy
+
+    def broken(fd: int) -> None:
+        raise OSError(9, "Bad file descriptor")
+
+    monkeypatch.setattr(busy, "_acquire", broken)
+    with pytest.raises(OSError, match="Bad file descriptor"), gpu_lock(BENCHMARK, tmp_path / "l"):
+        pass
