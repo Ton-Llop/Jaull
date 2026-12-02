@@ -31,6 +31,10 @@ status = subprocess.run(GIT_SRC_STATUS, capture_output=True, text=True, check=Tr
 dirty = bool(status.strip())
 (OUT / "commit.txt").write_text(f"jaull_commit={commit}\nsrc_dirty={dirty}\n")
 
+def mib(value: int | None) -> float | str:
+    return "" if value is None else round(value / 2**20, 1)
+
+
 rows = []
 for case in csv.DictReader(CASES.open(encoding="utf-8")):
     cmd = [
@@ -45,12 +49,12 @@ for case in csv.DictReader(CASES.open(encoding="utf-8")):
     mem = report["memory"]
     rows.append({
         "id": case["id"], "repo": case["repo"], "quant": case["quant"], "ctx": case["ctx"],
-        "weights_mib": round(mem["weights_bytes"] / 2**20, 1),
-        "kv_mib": round(mem["kv_cache_bytes"] / 2**20, 1),
-        "overhead_mib": round(mem["runtime_overhead_bytes"] / 2**20, 1),
-        "physical_mib": round(mem["physical_bytes"] / 2**20, 1),
-        "reserve_mib": round(mem["device_reserve_bytes"] / 2**20, 1),
-        "total_mib": round(mem["total_bytes"] / 2**20, 1),
+        "weights_mib": mib(mem.get("weights_bytes")),
+        "kv_mib": mib(mem.get("kv_cache_bytes")),
+        "overhead_mib": mib(mem.get("runtime_overhead_bytes")),
+        "physical_mib": mib(mem.get("physical_bytes")),
+        "reserve_mib": mib(mem["device_reserve_bytes"]),
+        "total_mib": mib(mem["total_bytes"]),
         "confidence": report["assessment"]["confidence"],
     })
     last = rows[-1]

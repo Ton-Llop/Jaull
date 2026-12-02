@@ -1,5 +1,7 @@
 # Descarga llama.cpp (build fijado, con SHA-256) y TODOS los modelos que falten (con comprobacion de tamano),
 # y guarda el estado de la maquina. Se puede repetir: salta lo que ya esta y reanuda las descargas cortadas.
+# -Cases cases-v3.csv: only the models that file lists.
+param([string]$Cases = '')
 $ErrorActionPreference = 'Stop'
 $Root = 'C:\cpu-bench'
 New-Item -ItemType Directory -Force "$Root\llama", "$Root\models", "$Root\resultats" | Out-Null
@@ -33,8 +35,20 @@ $models = @(
   # campana v2
   @('TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF', 'tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf', 668788096),
   @('LiquidAI/LFM2.5-1.2B-Instruct-GGUF', 'LFM2.5-1.2B-Instruct-Q5_K_M.gguf', 843354944),
-  @('Qwen/Qwen2.5-Coder-7B-Instruct-GGUF', 'qwen2.5-coder-7b-instruct-q2_k.gguf', 3015940032)
+  @('Qwen/Qwen2.5-Coder-7B-Instruct-GGUF', 'qwen2.5-coder-7b-instruct-q2_k.gguf', 3015940032),
+  # campana v3 (modelos que no se usaron para calibrar)
+  @('bartowski/Llama-3.2-1B-Instruct-GGUF', 'Llama-3.2-1B-Instruct-Q4_K_M.gguf', 807694464),
+  @('bartowski/gemma-2-2b-it-GGUF', 'gemma-2-2b-it-Q4_K_M.gguf', 1708582752),
+  @('bartowski/Llama-3.2-3B-Instruct-GGUF', 'Llama-3.2-3B-Instruct-Q4_K_M.gguf', 2019377696),
+  @('bartowski/Phi-3.5-mini-instruct-GGUF', 'Phi-3.5-mini-instruct-Q4_K_M.gguf', 2393232672),
+  @('bartowski/Mistral-7B-Instruct-v0.3-GGUF', 'Mistral-7B-Instruct-v0.3-Q4_K_M.gguf', 4372812000),
+  @('bartowski/Meta-Llama-3.1-8B-Instruct-GGUF', 'Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf', 4920739232),
+  @('bartowski/Qwen2.5-14B-Instruct-GGUF', 'Qwen2.5-14B-Instruct-Q3_K_M.gguf', 7339204736)
 )
+if ($Cases) {
+  $wanted = @(Import-Csv (Join-Path $PSScriptRoot $Cases) | ForEach-Object { $_.file })
+  $models = @($models | Where-Object { $wanted -contains $_[1] })
+}
 $falta = 0
 foreach ($m in $models) {
   $dest = Join-Path "$Root\models" $m[1]
@@ -60,7 +74,7 @@ foreach ($m in $models) {
 }
 $mellum = @(Get-ChildItem "$env:LOCALAPPDATA\jaull\models" -Recurse -Filter 'Mellum*.gguf' -ErrorAction SilentlyContinue)
 Write-Host "Mellum encontrados: $($mellum.Count) (se esperan 2)"
-if ($mellum.Count -lt 2) { Write-Host 'AVISO: faltan Mellum; sus casos se saltaran.' -ForegroundColor Yellow }
+if (-not $Cases -and $mellum.Count -lt 2) { Write-Host 'AVISO: faltan Mellum; sus casos se saltaran.' -ForegroundColor Yellow }
 
 # 3) Estado de la maquina y hashes
 $out = "$Root\estat-maquina.txt"
