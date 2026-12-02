@@ -3661,6 +3661,45 @@ decisió, perquè depèn de la CPU i de la quantització.
 
 **Fonts:** D129, [resultats de la campanya 2](resultados-cpu-2.md), [preregistre 2](preregistre-cpu-2.md).
 
+### D131. A CPU: overhead mesurat (256 MiB), 1 GiB de reserva i sense mmap a tots els sistemes
+
+**Data i necessitat:** 2026-12-02. Les campanyes CPU 1 i 2 deien que l'overhead general de CPU (512 MiB més el 10 % dels pesos)
+sobreestima entre 0,5 i 1,3 GiB, i la comparació amb llmfit (`validacio-recomanador.md`, 4.4) ho va fer visible: a CPU, llmfit
+s'acosta més a llama.cpp que Jaull (488 contra 780 MiB d'error mitjà en 19 casos). A la GPU l'overhead ja estava calibrat (D120, D123).
+
+**Evidència:**
+- Sense mmap, el buffer de còmput de llama.cpp a CPU va ser de 55 a 200 MiB en 77 execucions (models de 0,5B a 14B).
+- **Retrospectiva sobre les mateixes 77 execucions (un argument, no una validació):**
+
+| Regla (overhead + reserva) | Encerts | Falsos positius | Falsos negatius |
+|---|---:|---:|---:|
+| Actual: 512 MiB + 10 % i 512 MiB | 73 | 0 | 4 |
+| 256 MiB i 512 MiB | 77 | 0 | 0 |
+| **256 MiB i 1 GiB** | 76 | 0 | 1 (C18B, per 122 MiB) |
+| 256 MiB i 1,5 GiB | 72 | 0 | 5 |
+
+**Decisió (de l'autor):**
+1. L'overhead d'un GGUF a CPU és de 256 MiB fixos (`CPU_COMPUTE_ALLOWANCE_BYTES`), com a la GPU.
+2. La reserva de RAM per defecte d'un GGUF a CPU és d'1 GiB (`GGUF_RAM_HEADROOM_BYTES`), la mateixa xifra que a la GPU i que el
+   criteri de marge de les campanyes. Un valor explícit de l'usuari (`--ram-reserve-gib`) es respecta tal com és, també 0.
+   La resta de formats continuen amb 512 MiB.
+3. `jaull serve` carrega sense mmap (`-lm none`) a CPU **a tots els sistemes**, no només a Windows (amplia D129). Amb això, la
+   proposta D130 només afecta qui demana mmap explícitament.
+
+**Per què 1 GiB i no la regla que puntua millor (256 + 512):** triar la millor sobre les mateixes dades seria sobreajustar. A més,
+amb 256 MiB el Mellum a 32K queda per sota del que reserva llama.cpp (Jaull en subestima el KV de finestra lliscant, E5), i la
+reserva d'1 GiB és el que el cobreix.
+
+**Estat:** IMPLEMENTED (`estimator/overhead.py`, `estimator/service.py`, `cli/estimate.py`, `application/serving/planner.py`;
+proves a `test_cpu_headroom_policy.py`, `test_cpu_memory_evidence.py` i `test_serving_planner.py`). **Pendent de validar** amb la
+campanya CPU 3, preregistrada, amb 7 models que no s'han fet servir per calibrar, a Windows i a WSL al mateix portàtil
+(`preregistre-cpu-3.md`).
+
+**Límits:** una màquina; Validate continua sense passar `-lm` (mmap per defecte de llama.cpp); la memòria unificada fa servir el
+mateix overhead i no s'ha mesurat.
+
+**Fonts:** D120, D123, D129, D130, [resultats CPU](resultados-cpu.md), [CPU 2](resultados-cpu-2.md).
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |

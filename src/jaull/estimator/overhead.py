@@ -63,39 +63,29 @@ def _gib(value: int) -> str:
 
 
 def estimate_gguf_cpu_overhead(weights_bytes: int | None) -> RuntimeOverheadEstimate:
-    """CPU fallback heuristic, not the GPU compute-buffer calibration.
+    """llama.cpp's compute buffer on the CPU, for a model loaded without mmap.
 
-    Reuse the general runtime allowance (512 MiB + 10% of weights) until
-    tensor/kernel-specific repacking is known. A single observed CPU_REPACK
-    allocation must not become a universal constant or an RSS correction.
+    Without mmap the repacked weights replace the original ones, so repacking adds nothing.
     """
-    result = estimate_overhead(weights_bytes)
     compute = CPU_COMPUTE_ALLOWANCE_BYTES
-    assert result.component.bytes is not None
+    result = estimate_overhead(weights_bytes, base_bytes=compute, weight_fraction=0.0)
     return result.model_copy(update={
         "component": result.component.model_copy(update={
-            "explanation": result.component.explanation + (
-                " CPU allowance, not GPU calibration. CPU repacking is runtime-dependent "
-                "and is not separately sized; this heuristic is not an upper bound."
+            "explanation": (
+                f"{_gib(compute)} GiB; llama.cpp's CPU compute buffer was 0.05-0.2 GiB "
+                "without mmap. With mmap, repacked weights also keep the original in RAM."
             ),
         }),
         "components": [
             MemoryComponent(
                 name="CPU compute allowance", bytes=compute,
                 source=EstimateSource.ASSUMED, confidence=EstimationConfidence.LOW,
-                explanation=f"{_gib(compute)} GiB heuristic; actual compute buffers "
-                "depend on token batching.",
-            ),
-            MemoryComponent(
-                name="Other CPU runtime allowance", bytes=result.component.bytes - compute,
-                source=EstimateSource.ASSUMED, confidence=EstimationConfidence.LOW,
-                explanation="Remaining general runtime heuristic; not a measured allocation.",
+                explanation=f"{_gib(compute)} GiB; measured 0.05-0.2 GiB without mmap.",
             ),
             MemoryComponent(
                 name="CPU repacking", bytes=None,
                 source=EstimateSource.UNKNOWN, confidence=EstimationConfidence.UNKNOWN,
-                explanation="Depends on tensor types, CPU kernels and runtime build. "
-                "Not separately added to the heuristic total.",
+                explanation="Only adds memory when the model is loaded with mmap.",
             ),
         ],
         "unmodelled_components": ["CPU repacking"],

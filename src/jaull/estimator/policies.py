@@ -58,7 +58,8 @@ OVERHEAD_MIN_BYTES = 256 * MiB
 GGUF_OVERHEAD_WEIGHT_FRACTION = 0.0
 # ... and its base is 256 MiB, 1.17x the largest compute buffer measured (218 MiB, 32B), D123.
 GGUF_OVERHEAD_BASE_BYTES = 256 * MiB
-# Independent CPU breakdown allowance, not a measurement or a GPU-derived calibration.
+# A GGUF on the CPU, loaded without mmap: llama.cpp's compute buffer was 55-200 MiB in 77 runs
+# of 0.5B-14B models (docs/TFG/resultados-cpu.md, resultados-cpu-2.md).
 CPU_COMPUTE_ALLOWANCE_BYTES = 256 * MiB
 
 # --------------------------------------------------------------------------
@@ -73,6 +74,9 @@ RAM_RESERVE_DEFAULT_BYTES = 512 * MiB
 # whole GPU headroom: it is the floor of the VRAM reserve and replaces the percentage
 # margin below (D123). CPU execution uses RAM_RESERVE_DEFAULT_BYTES instead.
 GGUF_DEVICE_HEADROOM_BYTES = 1024 * MiB
+# The same 1 GiB is left free in RAM when a GGUF runs on the CPU. It also covers the KV that
+# Jaull still underestimates (sliding-window models), now that the overhead is the measured one.
+GGUF_RAM_HEADROOM_BYTES = 1024 * MiB
 
 # --------------------------------------------------------------------------
 # Safety margin percentage applied on top of the sum of everything else.

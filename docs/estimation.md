@@ -207,15 +207,11 @@ overhead = max(min_overhead, base_overhead + weight_fraction * weights)
 Constants live in `estimator/policies.py` (`base = 512 MiB`, `fraction = 10%`,
 `min = 256 MiB`). Always tagged `ASSUMED` / `LOW` confidence.
 
-GGUF GPU plans retain their calibrated 256 MiB compute allowance. GGUF CPU plans
-instead use the general 512 MiB + 10% of weight bytes heuristic, including AUTO
-fallback to CPU. The CPU breakdown distinguishes a compute allowance and other
-runtime allowance; repacking remains explicitly **unknown**, not zero. This is
-not an upper bound or a universal correction fitted to one experiment.
-`CPU_REPACK` allocations depend on tensor types, CPU kernels and runtime build;
-mapped weights, repacked allocations and process RSS are not interchangeable or
-necessarily simultaneously resident. Measured allocations are shown as diagnostics,
-not silently used to recalibrate every model.
+GGUF plans use a fixed 256 MiB compute allowance on the GPU and on the CPU, including
+AUTO fallback to CPU (D120, D123, D131). On the CPU it is sized for a model loaded without
+mmap (`-lm none`, what `jaull serve` uses): llama.cpp's compute buffer was 55-200 MiB in
+77 runs. With mmap, repacked weights (`CPU_REPACK`) keep the original in RAM too and the
+process can use several GiB more; repacking stays explicitly **unknown**, not zero.
 
 ### 4. Device reserve and safety margin
 
@@ -224,8 +220,9 @@ policy: GGUF uses fixed headroom without a percentage margin; other repositories
 use 10 percent. An explicit number, including exactly `10`, is always applied. This distinction
 survives saving and loading the configuration.
 
-CPU execution reserves 512 MiB of **available RAM** by default, independently of GPU
-headroom. `--ram-reserve-gib` overrides this value, including `0` to disable it.
+CPU execution reserves **available RAM** by default, independently of GPU headroom:
+1 GiB for a GGUF (as on the GPU, D131) and 512 MiB otherwise. `--ram-reserve-gib` overrides
+this value, including `0` to disable it.
 GPU execution keeps `--device-reserve-gib`, with a 1 GiB VRAM minimum for GGUF.
 AUTO applies the CPU reserve if placement falls back to CPU; it does not carry the
 rejected GPU reserve into RAM. Shared-memory hardware is checked against one RAM

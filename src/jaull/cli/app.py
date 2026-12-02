@@ -53,14 +53,10 @@ from jaull.domain.requirements import (
     UserAnswers,
     WorkloadMode,
 )
-from jaull.estimator.policies import (
-    DEVICE_RESERVE_DEFAULT_BYTES,
-    RAM_RESERVE_DEFAULT_BYTES,
-)
+from jaull.estimator.policies import DEVICE_RESERVE_DEFAULT_BYTES
 from jaull.runtime.quality_eval_runner import QualityProfile, QualityRunRequest
 
 _DEFAULT_RESERVE_GIB = DEVICE_RESERVE_DEFAULT_BYTES / (1024**3)
-_DEFAULT_RAM_RESERVE_GIB = RAM_RESERVE_DEFAULT_BYTES / (1024**3)
 
 app = typer.Typer(
     add_completion=False,
@@ -305,11 +301,11 @@ def estimate_command(
         min=0.0,
         help="GPU reserve to leave free (GiB); GGUF keeps at least 1 GiB of VRAM.",
     ),
-    ram_reserve_gib: float = typer.Option(
-        _DEFAULT_RAM_RESERVE_GIB,
+    ram_reserve_gib: float | None = typer.Option(
+        None,
         "--ram-reserve-gib",
         min=0.0,
-        help="RAM reserve for CPU execution (GiB); independent of the GPU reserve.",
+        help="RAM reserve for CPU execution (GiB); default 1 for a GGUF, 0.5 otherwise.",
     ),
     as_json: bool = typer.Option(
         False, "--json", help="Emit stable JSON to stdout instead of a Rich report."

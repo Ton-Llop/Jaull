@@ -72,15 +72,13 @@ def test_cpu_uses_ram_reserve_even_with_a_vulkan_igpu(shared, target) -> None:
         CompatibilityStatus.COMPATIBLE, CompatibilityStatus.TIGHT,
     }
     assert estimate.device_reserve.name == "RAM reserve"
-    assert estimate.device_reserve.bytes == 512 * MIB
+    assert estimate.device_reserve.bytes == GIB
     assert estimate.safety_margin is None
-    overhead = 512 * MIB + int(estimate.weights.component.bytes * 0.1)
-    assert estimate.runtime_overhead.component.bytes == overhead
-    physical = estimate.weights.component.bytes + 224 * MIB + overhead
-    assert estimate.total_bytes == physical + 512 * MIB
-    assert estimate.total_bytes + 512 * MIB > 5330571264  # the old 1 GiB floor rejected it
+    assert estimate.runtime_overhead.component.bytes == 256 * MIB
+    physical = estimate.weights.component.bytes + 224 * MIB + 256 * MIB
+    assert estimate.total_bytes == physical + GIB
     if estimate.hardware_fit is not None:
-        assert estimate.hardware_fit.ram_reserve_bytes == 512 * MIB
+        assert estimate.hardware_fit.ram_reserve_bytes == GIB
         assert estimate.hardware_fit.ram_required_bytes == estimate.total_bytes
         assert estimate.hardware_fit.ram_physical_bytes == physical
 
@@ -216,3 +214,11 @@ def test_cli_keeps_cpu_and_gpu_reserve_options_independent(monkeypatch) -> None:
     config = _build_configuration(None, captured[0])
     assert config.ram_reserve_bytes == 256 * MIB
     assert config.device_reserve_bytes == 2 * GIB
+
+
+def test_without_a_cli_reserve_the_estimator_picks_its_own_default() -> None:
+    from jaull.cli.estimate import EstimateOptions, _build_configuration
+
+    config = _build_configuration(None, EstimateOptions())
+    assert config.ram_reserve_bytes is None
+    assert _estimate(_laptop()).device_reserve.bytes == GIB

@@ -107,8 +107,11 @@ def estimate_memory(
     )
 
     gpu_reserve_bytes = inference_cfg.device_reserve_bytes
+    default_ram_reserve = (
+        policies.GGUF_RAM_HEADROOM_BYTES if is_gguf else policies.RAM_RESERVE_DEFAULT_BYTES
+    )
     ram_reserve_bytes = (
-        policies.RAM_RESERVE_DEFAULT_BYTES
+        default_ram_reserve
         if inference_cfg.ram_reserve_bytes is None else inference_cfg.ram_reserve_bytes
     )
     margin_percent = inference_cfg.safety_margin_percent
@@ -180,15 +183,14 @@ def estimate_memory(
         ])
         if is_gguf:
             warnings.append(
-                f"CPU overhead uses a general {cpu_overhead.base_bytes / policies.MiB:g} MiB "
-                f"+ {cpu_overhead.weight_fraction:.0%} of weights heuristic, "
-                "not the GPU compute-buffer calibration. CPU repacking is not separately "
-                "sized and can exceed this allowance."
+                f"CPU overhead is {cpu_overhead.base_bytes / policies.MiB:g} MiB, sized for a "
+                "model loaded without mmap (-lm none). With mmap, repacked weights keep the "
+                "original in RAM too, and the process can use several GiB more."
             )
     if is_gguf:
         assumptions.append(
-            f"GGUF CPU headroom: {ram_reserve_bytes / policies.MiB:g} MiB of RAM; "
-            "the GPU's 1 GiB minimum does not apply."
+            f"GGUF CPU headroom: {ram_reserve_bytes / policies.MiB:g} MiB of RAM "
+            "(1 GiB by default, as on the GPU)."
             if uses_cpu else
             "GGUF GPU headroom: at least 1 GiB of VRAM."
         )

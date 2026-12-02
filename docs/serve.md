@@ -40,7 +40,7 @@ With HTTPS the certificate is self-signed, so each client has to be told to trus
 explains the WSL case).
 
 On native Windows, Serve defaults to direct I/O (`-lm dio`) when the model fits entirely
-on the GPU, and to loading without memory mapping (`-lm none`) on CPU. The dedicated Intel
+on the GPU. On the CPU it loads without memory mapping (`-lm none`) on every system. The dedicated Intel
 GPU path also sets a 45-second idle sleep threshold. These defaults address RAM pressure
 observed during loading or idle use; they are not a guarantee against running out of RAM.
 

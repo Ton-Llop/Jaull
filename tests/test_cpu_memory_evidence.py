@@ -81,12 +81,11 @@ def test_unstructured_gpu_run_does_not_compare_host_rss_with_a_gpu_budget() -> N
     assert "Difference" not in rows
 
 
-def test_cpu_overhead_reports_unknown_repacking_without_a_universal_correction() -> None:
+def test_cpu_overhead_is_the_measured_compute_buffer_and_repacking_stays_unknown() -> None:
+    # Without mmap llama.cpp's CPU compute buffer was 55-200 MiB in 77 runs (resultados-cpu*.md).
     small = estimate_gguf_cpu_overhead(1024**3)
-    large = estimate_gguf_cpu_overhead(2 * 1024**3)
-    assert large.component.bytes - small.component.bytes == (
-        int(2 * 1024**3 * 0.1) - int(1024**3 * 0.1)
-    )
+    large = estimate_gguf_cpu_overhead(8 * 1024**3)
+    assert small.component.bytes == large.component.bytes == 256 * 1024**2
     assert small.component.confidence is EstimationConfidence.LOW
     assert small.unmodelled_components == ["CPU repacking"]
     assert small.components[-1].bytes is None
@@ -116,14 +115,11 @@ def test_pressure_observations_are_additive_and_legacy_fields_stay_unknown() -> 
     assert old.system_swap_out_bytes is None
 
 
-def test_cpu_allowance_improves_the_recorded_laptop_case_without_claiming_exactness() -> None:
-    # Qwen2.5-Coder-7B Q3_K_M, CPU, FP16 KV/4096, observed on 2026-11-13.
+def test_a_run_loaded_with_mmap_uses_more_than_the_no_mmap_estimate() -> None:
+    # Qwen2.5-Coder-7B Q3_K_M, CPU, FP16 KV/4096, run by Validate with mmap on 2026-11-13.
     weights, kv, measured = 3_808_391_104, 234_881_024, 5_104_406_528
-    old_physical = weights + kv + 256 * 1024**2
     overhead = estimate_gguf_cpu_overhead(weights)
     physical = weights + kv + overhead.component.bytes
-    assert physical == 4_960_982_150
-    assert abs(measured - physical) < abs(measured - old_physical)
-    assert physical != measured
-    assert overhead.component.confidence is EstimationConfidence.LOW
-    assert overhead.unmodelled_components == ["CPU repacking"]
+    assert physical == weights + kv + 256 * 1024**2
+    assert measured > physical
+    assert "mmap" in overhead.components[-1].explanation

@@ -17,10 +17,7 @@ from jaull.domain.inference import (
     WeightPrecision,
 )
 from jaull.domain.model import ModelAnalysis
-from jaull.estimator.policies import (
-    DEVICE_RESERVE_DEFAULT_BYTES,
-    RAM_RESERVE_DEFAULT_BYTES,
-)
+from jaull.estimator.policies import DEVICE_RESERVE_DEFAULT_BYTES
 from jaull.exceptions import (
     EstimationError,
     HuggingFaceUnavailableError,
@@ -48,7 +45,7 @@ class EstimateOptions:
     kv_dtype: WeightPrecision = WeightPrecision.FLOAT16
     safety_margin_percent: float | None = None
     device_reserve_gib: float = DEVICE_RESERVE_DEFAULT_BYTES / _GIB
-    ram_reserve_gib: float = RAM_RESERVE_DEFAULT_BYTES / _GIB
+    ram_reserve_gib: float | None = None
     as_json: bool = False
     resolve_base_model: bool = True
     recommend_runtime: bool = True
@@ -182,7 +179,9 @@ def _build_configuration(
         quantization=options.quantization,
         kv_cache_dtype=options.kv_dtype,
         device_reserve_bytes=reserve_bytes,
-        ram_reserve_bytes=int(options.ram_reserve_gib * _GIB),
+        ram_reserve_bytes=(
+            None if options.ram_reserve_gib is None else int(options.ram_reserve_gib * _GIB)
+        ),
     )
     if options.safety_margin_percent is not None:
         config = config.model_copy(update={"safety_margin_percent": options.safety_margin_percent})
