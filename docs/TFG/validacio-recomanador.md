@@ -170,30 +170,61 @@ llmfit calcula `Q4_K_M`, i les dues coses no són exactament el mateix fitxer. N
 
 ### 4.4 Jaull, llmfit i llama.cpp: quanta memòria
 
-La mateixa comparació amb la xifra de Jaull al costat, i amb els 19 casos de la campanya CPU 2 sense mmap (llmfit pel
-camí `cpu_only`). Error = predit − el que va reservar llama.cpp, en MiB. Per a Jaull es fa servir la seva estimació
-física (pesos, KV i overhead), sense la reserva d'1 GiB. Taula sencera i figura: `scripts/llmfit_vs_measured.py` i
-`figures/jaull-llmfit-llamacpp-b60-ca.svg` i `figures/jaull-llmfit-llamacpp-cpu-ca.svg` (també en PNG).
+La mateixa comparació amb la xifra de Jaull al costat. Error = predit − el que va reservar llama.cpp, en MiB. Per a Jaull es fa
+servir la seva estimació física (pesos, KV i overhead), sense la reserva d'1 GiB; llmfit, a CPU, pel camí `cpu_only`. Taula
+sencera i figures: `scripts/llmfit_vs_measured.py`, `figures/jaull-llmfit-llamacpp-b60-ca.svg` i
+`figures/jaull-llmfit-llamacpp-cpu-ca.svg`, i la de CPU abans de D131 amb «Jaull antic»,
+`figures/jaull-antic-llmfit-llamacpp-cpu-ca.svg` (totes també en PNG).
 
 | Grup | Casos | Error mitjà de Jaull | Error mitjà de llmfit | Qui s'acosta més |
 |---|---:|---:|---:|---|
 | B60, models densos (Coder 30B, Qwen2.5 32B) | 9 | 368 | 1.101 | Jaull |
 | B60, model híbrid (Qwen3.8 27B) | 3 | 1.023 | 23.428 | Jaull, per molt |
-| Portàtil, CPU (Qwen2.5 de 1,5B a 14B, TinyLlama, LFM2.5) | 19 | 780 | 488 | llmfit |
+| B60, Qwen3.6-35B-A3B IQ4_XS (Biosfer) | 3 | 567 | no admet `IQ4_XS` | Només Jaull |
+| Portàtil, CPU, abans de D131 (campanya 2) | 19 | 779 | 488 | llmfit |
+| **Portàtil, CPU, després de D131 (campanya 3, models nous)** | 11 | **153** | 479 | **Jaull** |
 
-Els dos sobreestimen sempre: cap dels dos preveu menys memòria de la que es fa servir en cap dels 31 casos.
+Cap de les dues eines no preveu mai menys memòria de la que es fa servir, en cap cas.
 
-- **A la GPU, Jaull s'acosta unes 3 vegades més** als models densos i 23 vegades més a l'híbrid.
-- **A CPU, llmfit s'acosta més.** L'overhead de CPU de Jaull (512 MiB més el 10 % dels pesos) és massa gran, que ja era el
-  resultat de les campanyes CPU (E5, E6). És una constant que no s'ha calibrat mai a CPU.
-- **A l'LFM2.5 (híbrid) els dos fallen igual** (N03: +1.135 Jaull, +1.065 llmfit): ni l'un ni l'altre modela aquest tipus
-  d'híbrid (E6).
+- **A la GPU, Jaull s'acosta unes 3 vegades més** als models densos i 23 vegades més a l'híbrid. Al model de Biosfer, llmfit
+  no pot ni donar una xifra.
+- **A CPU, primer guanyava llmfit**, perquè l'overhead de CPU de Jaull no s'havia calibrat mai. La comparació ho va posar en
+  evidència i va motivar D131 (overhead de 256 MiB i reserva d'1 GiB). **Validat amb una campanya preregistrada amb models que
+  no es van fer servir per calibrar** (`resultados-cpu-3.md`): 12 de 12 encerts a Windows i a WSL, i un error mitjà de 153 MiB
+  contra 479 de llmfit en els mateixos casos.
+- **Als híbrids amb finestra lliscant (gemma-2, LFM2.5) les dues eines sobreestimen el KV igual.** Cap de les dues ho modela.
 
-Lectura per a la memòria: Jaull no és millor que llmfit en tot. És millor on el model de memòria és propi (KV dels
-híbrids amb atenció cada N capes, validat amb la capçalera i mesures) i on s'ha calibrat amb mesures (l'overhead de GPU,
-D120 i D123). És pitjor on la constant no s'ha calibrat (l'overhead de CPU).
+Lectura per a la memòria: la comparació amb llmfit no només situa Jaull; va servir per trobar una constant mal calibrada,
+corregir-la i validar la correcció amb dades noves, que és el cicle que el treball defensa.
 
-### 4.5 Aportacions diferencials, amb el que les sosté
+### 4.5 Quin context hi cap
+
+La pregunta que fa servir un usuari: amb aquesta targeta, fins a quants tokens de context puc arribar? B60 amb 23.613 MiB
+lliures, Q4_K_M. **Real** és la regla de llama.cpp (queda 1 GiB lliure), interpolada entre els casos mesurats d'E3. **Jaull**
+és el context més gran on `jaull estimate --vram-gib 23.06` diu que hi cap (estat `comfortable`, `compatible` o `tight`). **llmfit** és el context més gran on el seu
+camí `gpu` no diu `TooTight`, cercat per bisecció amb `plan` (pas de 64 tokens). Cal llegir el camí `gpu` i no el camp
+`current`: amb contextos curts llmfit recomana `CpuOffload` encara que el model càpiga a la GPU.
+
+| Model | Real | Jaull | llmfit |
+|---|---:|---:|---:|
+| Coder 30B | ~52.600 | 49.440 (−6 %) | 52.953 (+1 %) |
+| Qwen2.5 32B | ~15.450 | 13.542 (−12 %) | 14.564 (−6 %) |
+| Qwen3.8 27B híbrid | ~120.000 | ~103.600 (−14 %)¹ | **26.381 (−78 %)** |
+| Qwen3.6 35B-A3B IQ4_XS (Biosfer) | 262.144, tot el natiu | 262.144 | no admet `IQ4_XS` |
+
+- **Densos:** llmfit s'acosta més al límit real, perquè no deixa la reserva d'1 GiB de llama.cpp. Al Coder es passa uns 350
+  tokens, dins de la incertesa de la interpolació. Jaull es queda entre un 6 % i un 12 % curt, sempre del costat prudent.
+- **Híbrids:** llmfit deixa sense fer servir el 78 % del context que hi cap, perquè compta el KV a totes les capes. Jaull en
+  perd un 14 %.
+- **Model de Biosfer:** només Jaull dona una resposta, i és la correcta (llama.cpp accepta els 262.144 tokens amb 1.715 MiB
+  lliures, D125).
+- **D'on surt cada xifra.** Jaull: `jaull estimate --vram-gib 23.06 --ram-gib 28` a cada context, amb el seu propi veredicte,
+  cercat per bisecció amb pas de 64 tokens; qualsevol pot refer una fila amb una sola ordre. llmfit: `llmfit plan`, igual. Real: interpolació lineal entre els casos mesurats d'E3, no una
+  mesura a cada context. Tot es refà amb `scripts/llmfit_vs_measured.py`.
+- ¹ El fitxer del 27B que es va mesurar va ser substituït al Hub (unsloth hi va pujar quantitzacions noves); `jaull estimate` ja
+  no el pot llegir. La xifra és la fórmula de Jaull aplicada a mà al fitxer mesurat, tal com es va preregistrar.
+
+### 4.6 Aportacions diferencials, amb el que les sosté
 
 1. **Un model de memòria per a atenció híbrida validat amb mesures** (KV exacte al MiB en dos models i a diversos
    contextos, E2, E3, E4, E8). llmfit no el té en la versió provada, i és precisament el tipus de model que s'ha triat per a
@@ -208,8 +239,11 @@ D120 i D123). És pitjor on la constant no s'ha calibrat (l'overhead de CPU).
 5. **De la recomanació a un servidor que funciona**, amb la comanda, la memòria, la concurrència i el client configurats
    (E4). La comparació amb llmfit no ho cobreix.
 
-El que **no** és una aportació: encertar més que una regla simple (a CPU, `GGUF × 1,2` encerta més sense mmap, E5) ni
-encertar més que llmfit en models densos (apartat 4.3).
+El que **no** es pot defensar com a aportació:
+- Encertar sempre més que una regla simple. Amb la regla de CPU antiga, `GGUF × 1,2` encertava més sense mmap (E5). Amb D131,
+  a la campanya 3, la regla simple dona 4 falsos positius a cada sistema i Jaull cap, però és una sola màquina.
+- Encertar més que llmfit en el veredicte dels models densos a la GPU. Al límit de la B60, llmfit encerta més casos
+  (apartat 4.3), perquè Jaull deixa la reserva d'1 GiB que exigeix llama.cpp.
 
 ## 5. Què falta per tancar el punt 3
 
