@@ -56,7 +56,7 @@ foreach ($m in $models) {
 }
 $libre = (Get-PSDrive C).Free
 Write-Host ("Por descargar: {0:N1} GiB; libre en C: {1:N1} GiB" -f ($falta / 1GB), ($libre / 1GB))
-if ($libre -lt ($falta + 8GB)) { throw 'No hay espacio suficiente en C: (hace falta lo que falta por descargar mas 8 GiB de margen).' }
+if ($libre -lt ($falta + 4GB)) { throw 'No hay espacio suficiente en C: (hace falta lo que falta por descargar mas 4 GiB de margen).' }
 
 foreach ($m in $models) {
   $name = $m[1]; $size = [int64]$m[2]

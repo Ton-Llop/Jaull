@@ -47,7 +47,6 @@ try {
   $zip = "$Root\cpu-v3-$(Get-Date -Format 'yyyyMMdd-HHmm').zip"
   Compress-Archive -Path "$Root\resultats-v3-windows", "$Root\resultats-v3-wsl", "$Root\estat-maquina.txt" -DestinationPath $zip -Force
   Write-Host "DONE: $zip" -ForegroundColor Green
-  try { [console]::Beep(880, 400); [console]::Beep(1175, 600) } catch { }
 } finally {
   [Win.Power]::SetThreadExecutionState([uint32]2147483648) | Out-Null
   Stop-Transcript | Out-Null

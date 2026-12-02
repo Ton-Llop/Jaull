@@ -1,0 +1,162 @@
+{
+  "schema_version": 3,
+  "model": {
+    "repo_id": "bartowski/Phi-3.5-mini-instruct-GGUF",
+    "repository_type": "gguf",
+    "author": "bartowski",
+    "pipeline_tag": "text-generation",
+    "library_name": "transformers",
+    "license": "mit",
+    "gated": false
+  },
+  "inference_configuration": {
+    "context_length": 4096,
+    "batch_size": 1,
+    "target_device": "cpu",
+    "precision": null,
+    "quantization": "Q4_K_M",
+    "kv_cache_dtype": "float16",
+    "safety_margin_percent": null,
+    "device_reserve_bytes": 536870912,
+    "ram_reserve_bytes": null
+  },
+  "memory": {
+    "weights_bytes": 2393232672,
+    "kv_cache_bytes": null,
+    "runtime_overhead_bytes": 268435456,
+    "device_reserve_bytes": 1073741824,
+    "safety_margin_bytes": 0,
+    "total_bytes": 3735409952,
+    "components": [
+      {
+        "name": "Weights",
+        "bytes": 2393232672,
+        "source": "exact",
+        "confidence": "high",
+        "explanation": "Exact remote file size of the Q4_K_M variant."
+      },
+      {
+        "name": "KV cache",
+        "bytes": null,
+        "source": "unknown",
+        "confidence": "unknown",
+        "explanation": "Non-standard attention architecture: Custom architecture requiring trust_remote_code."
+      },
+      {
+        "name": "Runtime overhead",
+        "bytes": 268435456,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "0.25 GiB; llama.cpp's CPU compute buffer was 0.05-0.2 GiB without mmap. With mmap, repacked weights also keep the original in RAM."
+      },
+      {
+        "name": "RAM reserve",
+        "bytes": 1073741824,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "Configured RAM reserve of 1.00 GiB."
+      }
+    ],
+    "runtime_overhead_components": [
+      {
+        "name": "CPU compute allowance",
+        "bytes": 268435456,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "0.25 GiB; measured 0.05-0.2 GiB without mmap."
+      },
+      {
+        "name": "CPU repacking",
+        "bytes": null,
+        "source": "unknown",
+        "confidence": "unknown",
+        "explanation": "Only adds memory when the model is loaded with mmap."
+      }
+    ],
+    "unmodelled_overhead_components": [
+      "CPU repacking"
+    ]
+  },
+  "weights": {
+    "num_parameters": null,
+    "bits_per_parameter": null,
+    "precision": null,
+    "gguf_variant": "Q4_K_M",
+    "transformer_block_decomposition": {
+      "total_weight_bytes": 2393232672,
+      "estimated_transformer_block_weight_bytes": 2393232672,
+      "estimated_non_block_weight_bytes": 0,
+      "estimated_bytes_per_transformer_block": 74788521,
+      "total_transformer_blocks": 32,
+      "method": "uniform_weight_fallback"
+    }
+  },
+  "kv_cache": {
+    "layers": null,
+    "kv_heads": null,
+    "head_dim": null,
+    "context_length": 4096,
+    "batch_size": 1,
+    "dtype_bytes": 2,
+    "formula": "kv_bytes = 2 * num_layers * num_kv_heads * head_dim * context * batch * concurrent_users * bytes_per_kv_element",
+    "notes": [
+      "Non-standard attention architecture: Custom architecture requiring trust_remote_code."
+    ]
+  },
+  "hardware": {
+    "available_vram_bytes": null,
+    "available_ram_bytes": 2038902784
+  },
+  "assessment": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "target_device": "cpu",
+    "effective_device": "cpu",
+    "utilisation_ratio": null,
+    "reasons": [
+      "Cannot confirm compatibility: missing KV cache."
+    ],
+    "warnings": []
+  },
+  "hardware_fit": null,
+  "assumptions": [
+    "Selected explicitly by user: Q4_K_M.",
+    "Base model resolved to microsoft/Phi-3.5-mini-instruct via model_card_metadata.",
+    "KV cache dtype assumed to be float16.",
+    "GGUF CPU headroom: 1024 MiB of RAM (1 GiB by default, as on the GPU).",
+    "No automatic percentage margin is added to GGUF headroom."
+  ],
+  "warnings": [
+    "Repository contains 24 GGUF artifact representations (F32, IQ2_M, IQ3_M, IQ3_XS, IQ4_XS, Q2_K, Q2_K_L, Q3_K_L, Q3_K_M, Q3_K_S, Q3_K_XL, Q4_0, Q4_0_4_4, Q4_0_4_8, Q4_0_8_8, Q4_K_L, Q4_K_M, Q4_K_S, Q5_K_L, Q5_K_M, Q5_K_S, Q6_K, Q6_K_L, Q8_0); only one is loaded at a time.",
+    "GGUF header read up to its tokenizer; every key the memory estimate reads was present, the rest was not fetched.",
+    "Non-standard attention architecture: Custom architecture requiring trust_remote_code.",
+    "CPU overhead is 256 MiB, sized for a model loaded without mmap (-lm none). With mmap, repacked weights keep the original in RAM too, and the process can use several GiB more."
+  ],
+  "base_model_resolution": {
+    "repo_id": "microsoft/Phi-3.5-mini-instruct",
+    "source": "model_card_metadata",
+    "confidence": "high",
+    "evidence": [
+      "Model card `base_model: microsoft/Phi-3.5-mini-instruct`."
+    ],
+    "warnings": [],
+    "candidates": []
+  },
+  "configuration_sources": {
+    "architectures": "gguf_header",
+    "model_type": "gguf_header",
+    "max_position_embeddings": "gguf_header",
+    "hidden_size": "gguf_header",
+    "num_hidden_layers": "gguf_header",
+    "num_attention_heads": "gguf_header",
+    "num_key_value_heads": "gguf_header",
+    "sliding_window": "base_model_config",
+    "torch_dtype": "base_model_config",
+    "intermediate_size": "base_model_config",
+    "rope_scaling": "base_model_config",
+    "tie_word_embeddings": "base_model_config",
+    "vocab_size": "base_model_config"
+  },
+  "architecture": "phi3",
+  "runtime_recommendation": null
+}

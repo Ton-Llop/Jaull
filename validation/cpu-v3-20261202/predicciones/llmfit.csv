@@ -1,0 +1,14 @@
+id,llmfit_model,quant,ctx,ram_mib,kv_mib
+M01,meta-llama/Llama-3.2-1B-Instruct,Q4_K_M,32768,2270.0,1024.0
+M02,google/gemma-2-2b-it,Q4_K_M,8192,2896.7,832.0
+M03,meta-llama/Llama-3.2-3B-Instruct,Q4_K_M,8192,3316.1,896.0
+M04,microsoft/Phi-3.5-mini-instruct,Q4_K_M,4096,4317.4,1536.0
+M05,meta-llama/Llama-3.2-3B-Instruct,Q4_K_M,32768,6004.1,3584.0
+M06,mistralai/Mistral-7B-Instruct-v0.3,Q4_K_M,8192,5840.7,1024.0
+M07,meta-llama/Llama-3.1-8B-Instruct,Q4_K_M,8192,6305.3,1024.0
+M08,Qwen/Qwen2.5-14B-Instruct,Q3_K_M,2048,8155.8,384.0
+M09,meta-llama/Llama-3.2-3B-Instruct,Q4_K_M,65536,9588.1,7168.0
+M10,mistralai/Mistral-7B-Instruct-v0.3,Q4_K_M,32768,8912.7,4096.0
+M11,meta-llama/Llama-3.1-8B-Instruct,Q4_K_M,32768,9377.3,4096.0
+M12,Qwen/Qwen2.5-14B-Instruct,Q3_K_M,16384,10843.8,3072.0
+M13,meta-llama/Llama-3.1-8B-Instruct,Q4_K_M,65536,13473.3,8192.0
