@@ -3691,9 +3691,9 @@ amb 256 MiB el Mellum a 32K queda per sota del que reserva llama.cpp (Jaull en s
 reserva d'1 GiB és el que el cobreix.
 
 **Estat:** IMPLEMENTED (`estimator/overhead.py`, `estimator/service.py`, `cli/estimate.py`, `application/serving/planner.py`;
-proves a `test_cpu_headroom_policy.py`, `test_cpu_memory_evidence.py` i `test_serving_planner.py`). **Pendent de validar** amb la
-campanya CPU 3, preregistrada, amb 7 models que no s'han fet servir per calibrar, a Windows i a WSL al mateix portàtil
-(`preregistre-cpu-3.md`).
+proves a `test_cpu_headroom_policy.py`, `test_cpu_memory_evidence.py` i `test_serving_planner.py`). **VALIDATED a una màquina**
+amb la campanya CPU 3, preregistrada, amb 7 models que no s'havien fet servir per calibrar (`resultados-cpu-3.md`): 12 de 12 a
+Windows i 12 de 12 a WSL, sense cap fals positiu; error mitjà de 153 MiB, contra 479 de llmfit en els mateixos casos.
 
 **Límits:** una màquina; Validate continua sense passar `-lm` (mmap per defecte de llama.cpp); la memòria unificada fa servir el
 mateix overhead i no s'ha mesurat.

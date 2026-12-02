@@ -1,0 +1,912 @@
+# CPU campaign 3, native Windows, WSL shut down; free RAM is Windows AvailableMBytes. 13 runs, -lm none.
+# One section per run: summary, llama.cpp memory lines, RAM samples and the response timings
+# (the generated text is not kept). User names replaced by <user>. server.log files and transcripts are not included.
+
+==== M01-nommap-20261202-115718 ====
+[summary.txt]
+id=M01
+mode=nommap
+ctx=32768
+model=Llama-3.2-1B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9366
+disponible_carregat_mib=7514
+disponible_min_mib=7501
+disponible_final_mib=9398
+pagefile_abans_mib=372
+pagefile_max_mib=372
+servidor_ws_max_mib=1875
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=39.24
+tok_s_prompt=164.75
+prompt_tokens=17
+prompt_ms=103
+carrega_s=4
+calentament=0
+calentament_ms=
+buffer_model_mib=762.8
+buffer_kv_mib=1,024.0
+buffer_compute_mib=100.0
+buffer_rs_mib=0.0
+buffer_total_mib=1,886.8
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M01-nommap-20261202-115718
+[memlines.txt]
+0.00.952.905 I print_info: n_ctx_train           = 131072
+0.00.952.951 I print_info: n_ctx_orig_yarn       = 131072
+0.00.956.190 I load_tensors: offloaded 17/17 layers to GPU
+0.00.956.192 I load_tensors:          CPU model buffer size =   317.31 MiB
+0.00.956.194 I load_tensors:   CPU_REPACK model buffer size =   445.50 MiB
+0.02.197.043 I llama_context: n_ctx                 = 32768
+0.02.197.043 I llama_context: n_ctx_seq             = 32768
+0.02.197.057 I llama_context: n_ctx_seq (32768) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.02.197.124 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.02.197.553 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB
+0.02.397.288 I sched_reserve:        CPU compute buffer size =   100.02 MiB
+0.02.567.545 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.567.589 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.03.984.928 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9361,372,11,4
+2,8517,372,1022,1858
+4,7516,372,1869,1987
+4,7501,372,1875,1989
+6,7506,372,1875,1989
+7,7505,372,1875,1989
+8,7510,372,1875,1989
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 103.185, "prompt_per_token_ms": 6.069705882352942, "prompt_per_second": 164.75262877356207, "predicted_n": 128, "predicted_ms": 3236.746, "predicted_per_token_ms": 25.486188976377953, "predicted_per_second": 39.23693734386325}}
+
+==== M02-nommap-20261202-115745 ====
+[summary.txt]
+id=M02
+mode=nommap
+ctx=8192
+model=gemma-2-2b-it-Q4_K_M.gguf
+disponible_abans_mib=9415
+disponible_carregat_mib=7054
+disponible_min_mib=6663
+disponible_final_mib=9023
+pagefile_abans_mib=372
+pagefile_max_mib=372
+servidor_ws_max_mib=2347
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=11.28
+tok_s_prompt=50.10
+prompt_tokens=16
+prompt_ms=319
+carrega_s=5
+calentament=0
+calentament_ms=
+buffer_model_mib=1,623.7
+buffer_kv_mib=650.0
+buffer_compute_mib=89.0
+buffer_rs_mib=0.0
+buffer_total_mib=2,362.7
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M02-nommap-20261202-115745
+[memlines.txt]
+0.00.519.910 I print_info: n_ctx_train           = 8192
+0.00.519.967 I print_info: n_ctx_orig_yarn       = 8192
+0.00.525.132 I load_tensors: offloaded 27/27 layers to GPU
+0.00.525.135 I load_tensors:          CPU model buffer size =   702.29 MiB
+0.00.525.137 I load_tensors:   CPU_REPACK model buffer size =   921.38 MiB
+0.02.795.043 I llama_context: n_ctx                 = 8192
+0.02.795.043 I llama_context: n_ctx_seq             = 8192
+0.02.795.235 I llama_context:        CPU  output buffer size =     0.98 MiB
+0.02.795.419 I llama_kv_cache:        CPU KV buffer size =   416.00 MiB
+0.02.877.280 I llama_kv_cache:        CPU KV buffer size =   234.00 MiB
+0.02.929.130 I sched_reserve:        CPU compute buffer size =    89.03 MiB
+0.03.117.540 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.03.117.585 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+0.04.655.378 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 16
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9370,372,62,54
+2,8671,372,759,1693
+3,7272,372,2332,2372
+4,7088,372,2338,2467
+5,7037,369,2344,2469
+6,7009,368,2347,2472
+8,7013,368,2347,2472
+9,6997,366,2347,2472
+11,6999,366,2347,2472
+12,6978,366,2347,2472
+13,6758,364,2347,2472
+15,6673,364,2347,2472
+16,6663,364,2347,2472
+17,6664,364,2347,2472
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 16, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 16, "prompt_ms": 319.384, "prompt_per_token_ms": 19.9615, "prompt_per_second": 50.09643563860431, "predicted_n": 128, "predicted_ms": 11261.362, "predicted_per_token_ms": 88.67214173228346, "predicted_per_second": 11.277499116003908}}
+
+==== M03-nommap-20261202-115822 ====
+[summary.txt]
+id=M03
+mode=nommap
+ctx=8192
+model=Llama-3.2-3B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9037
+disponible_carregat_mib=6199
+disponible_min_mib=6162
+disponible_final_mib=9096
+pagefile_abans_mib=345
+pagefile_max_mib=345
+servidor_ws_max_mib=2903
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=10.87
+tok_s_prompt=48.82
+prompt_tokens=17
+prompt_ms=348
+carrega_s=6
+calentament=0
+calentament_ms=
+buffer_model_mib=1,918.4
+buffer_kv_mib=896.0
+buffer_compute_mib=86.0
+buffer_rs_mib=0.0
+buffer_total_mib=2,900.4
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M03-nommap-20261202-115822
+[memlines.txt]
+0.00.639.263 I print_info: n_ctx_train           = 131072
+0.00.639.311 I print_info: n_ctx_orig_yarn       = 131072
+0.00.645.327 I load_tensors: offloaded 29/29 layers to GPU
+0.00.645.330 I load_tensors:          CPU model buffer size =   618.98 MiB
+0.00.645.331 I load_tensors:   CPU_REPACK model buffer size =  1299.38 MiB
+0.04.016.717 I llama_context: n_ctx                 = 8192
+0.04.016.719 I llama_context: n_ctx_seq             = 8192
+0.04.016.742 I llama_context: n_ctx_seq (8192) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.04.016.872 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.04.017.057 I llama_kv_cache:        CPU KV buffer size =   896.00 MiB
+0.04.238.276 I sched_reserve:        CPU compute buffer size =    86.02 MiB
+0.04.599.976 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.04.600.022 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+0.06.067.919 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,8964,345,82,74
+2,8461,345,620,2015
+3,7811,345,1275,2006
+4,6162,345,2895,3019
+6,6197,345,2897,3020
+6,6178,345,2902,3020
+8,6184,345,2903,3021
+9,6190,345,2903,3021
+11,6190,345,2903,3021
+12,6190,345,2903,3021
+13,6192,345,2903,3021
+15,6201,345,2903,3021
+16,6193,345,2903,3021
+18,6197,345,2903,3021
+19,6195,345,2903,3021
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 348.248, "prompt_per_token_ms": 20.485176470588236, "prompt_per_second": 48.815786451034896, "predicted_n": 128, "predicted_ms": 11682.243, "predicted_per_token_ms": 91.98616535433071, "predicted_per_second": 10.87119999130304}}
+
+==== M04-nommap-20261202-115900 ====
+[summary.txt]
+id=M04
+mode=nommap
+ctx=4096
+model=Phi-3.5-mini-instruct-Q4_K_M.gguf
+disponible_abans_mib=9093
+disponible_carregat_mib=5314
+disponible_min_mib=5290
+disponible_final_mib=9279
+pagefile_abans_mib=345
+pagefile_max_mib=367
+servidor_ws_max_mib=3850
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=9.00
+tok_s_prompt=33.80
+prompt_tokens=17
+prompt_ms=503
+carrega_s=6
+calentament=0
+calentament_ms=
+buffer_model_mib=2,281.7
+buffer_kv_mib=1,536.0
+buffer_compute_mib=82.0
+buffer_rs_mib=0.0
+buffer_total_mib=3,899.7
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M04-nommap-20261202-115900
+[memlines.txt]
+0.00.124.098 I print_info: n_ctx_train           = 131072
+0.00.124.161 I print_info: n_ctx_orig_yarn       = 4096
+0.00.128.765 I load_tensors: offloaded 33/33 layers to GPU
+0.00.128.769 I load_tensors:          CPU model buffer size =  1039.66 MiB
+0.00.128.770 I load_tensors:   CPU_REPACK model buffer size =  1242.00 MiB
+0.03.680.710 I llama_context: n_ctx                 = 4096
+0.03.680.711 I llama_context: n_ctx_seq             = 4096
+0.03.680.723 I llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.03.680.759 I llama_context:        CPU  output buffer size =     0.12 MiB
+0.03.680.983 I llama_kv_cache:        CPU KV buffer size =  1536.00 MiB
+0.04.078.182 I sched_reserve:        CPU compute buffer size =    82.02 MiB
+0.04.603.576 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.04.603.638 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+0.06.073.280 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9011,345,126,2325
+2,8261,345,860,2325
+3,7398,345,1734,2298
+4,5290,345,3843,3956
+6,5315,345,3844,3956
+6,5302,345,3849,3956
+8,5300,345,3850,3956
+9,5308,345,3850,3956
+11,5420,367,3850,3956
+12,5463,367,3850,3956
+14,5463,367,3850,3956
+15,5463,367,3850,3956
+16,5463,367,3850,3956
+18,5458,367,3850,3956
+19,5451,367,3850,3956
+21,5453,367,3850,3956
+22,5447,367,3850,3956
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 502.996, "prompt_per_token_ms": 29.587999999999997, "prompt_per_second": 33.79748546708125, "predicted_n": 128, "predicted_ms": 14116.703, "predicted_per_token_ms": 111.15514173228345, "predicted_per_second": 8.996434932434294}}
+
+==== M05-nommap-20261202-115941 ====
+[summary.txt]
+id=M05
+mode=nommap
+ctx=32768
+model=Llama-3.2-3B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9276
+disponible_carregat_mib=3776
+disponible_min_mib=3733
+disponible_final_mib=9334
+pagefile_abans_mib=367
+pagefile_max_mib=367
+servidor_ws_max_mib=5592
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=10.86
+tok_s_prompt=44.05
+prompt_tokens=17
+prompt_ms=386
+carrega_s=6
+calentament=0
+calentament_ms=
+buffer_model_mib=1,918.4
+buffer_kv_mib=3,584.0
+buffer_compute_mib=110.0
+buffer_rs_mib=0.0
+buffer_total_mib=5,612.4
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M05-nommap-20261202-115941
+[memlines.txt]
+0.00.640.046 I print_info: n_ctx_train           = 131072
+0.00.640.093 I print_info: n_ctx_orig_yarn       = 131072
+0.00.646.498 I load_tensors: offloaded 29/29 layers to GPU
+0.00.646.503 I load_tensors:          CPU model buffer size =   618.98 MiB
+0.00.646.505 I load_tensors:   CPU_REPACK model buffer size =  1299.38 MiB
+0.02.851.118 I llama_context: n_ctx                 = 32768
+0.02.851.119 I llama_context: n_ctx_seq             = 32768
+0.02.851.132 I llama_context: n_ctx_seq (32768) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.02.851.237 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.02.851.690 I llama_kv_cache:        CPU KV buffer size =  3584.00 MiB
+0.03.735.182 I sched_reserve:        CPU compute buffer size =   110.02 MiB
+0.04.724.134 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.04.724.185 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.06.073.429 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9209,367,81,74
+2,8541,367,762,2014
+3,7020,367,2504,5581
+4,3733,367,5584,5738
+6,3779,367,5586,5738
+6,3768,367,5591,5738
+8,3769,367,5592,5740
+9,3757,367,5592,5740
+11,3759,367,5592,5740
+12,3757,367,5592,5740
+14,3759,367,5592,5740
+15,3760,367,5592,5740
+16,3759,367,5592,5740
+18,3762,367,5592,5740
+19,3756,367,5592,5740
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 385.961, "prompt_per_token_ms": 22.70358823529412, "prompt_per_second": 44.04590101072388, "predicted_n": 128, "predicted_ms": 11691.416, "predicted_per_token_ms": 92.05839370078739, "predicted_per_second": 10.862670526820704}}
+
+==== M06-nommap-20261202-120019 ====
+[summary.txt]
+id=M06
+mode=nommap
+ctx=8192
+model=Mistral-7B-Instruct-v0.3-Q4_K_M.gguf
+disponible_abans_mib=9347
+disponible_carregat_mib=4139
+disponible_min_mib=4081
+disponible_final_mib=9371
+pagefile_abans_mib=367
+pagefile_max_mib=368
+servidor_ws_max_mib=5229
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=5.19
+tok_s_prompt=21.67
+prompt_tokens=18
+prompt_ms=831
+carrega_s=10
+calentament=0
+calentament_ms=
+buffer_model_mib=4,169.5
+buffer_kv_mib=1,024.0
+buffer_compute_mib=132.0
+buffer_rs_mib=0.0
+buffer_total_mib=5,325.5
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M06-nommap-20261202-120019
+[memlines.txt]
+0.00.135.585 I print_info: n_ctx_train           = 32768
+0.00.135.637 I print_info: n_ctx_orig_yarn       = 32768
+0.00.142.421 I load_tensors: offloaded 33/33 layers to GPU
+0.00.142.424 I load_tensors:          CPU model buffer size =   965.52 MiB
+0.00.142.425 I load_tensors:   CPU_REPACK model buffer size =  3204.00 MiB
+0.07.830.271 I llama_context: n_ctx                 = 8192
+0.07.830.272 I llama_context: n_ctx_seq             = 8192
+0.07.830.287 I llama_context: n_ctx_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+0.07.830.358 I llama_context:        CPU  output buffer size =     0.12 MiB
+0.07.830.695 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB
+0.08.102.258 I sched_reserve:        CPU compute buffer size =   132.02 MiB
+0.08.801.458 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.08.801.493 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+0.10.145.319 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 18
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9230,367,103,4221
+2,8452,367,903,4221
+3,7683,367,1654,4221
+4,7077,367,2290,4221
+6,6487,367,2875,4199
+7,5714,367,3606,4190
+8,4081,367,5221,5400
+10,4140,367,5222,5401
+10,4131,367,5229,5401
+12,4168,368,5229,5401
+13,4167,368,5229,5401
+15,4163,368,5229,5401
+16,4153,368,5229,5401
+18,4150,368,5229,5401
+19,4153,368,5229,5401
+20,4154,368,5229,5401
+22,4152,368,5229,5401
+23,4156,368,5229,5401
+25,4152,368,5229,5401
+26,4155,368,5229,5401
+28,4153,368,5229,5401
+29,4158,368,5229,5401
+30,4158,368,5229,5401
+32,4158,368,5229,5401
+33,4160,368,5229,5401
+35,4157,368,5229,5401
+36,4160,368,5229,5401
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 18, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 18, "prompt_ms": 830.683, "prompt_per_token_ms": 46.149055555555556, "prompt_per_second": 21.668915819873526, "predicted_n": 128, "predicted_ms": 24447.069, "predicted_per_token_ms": 192.4966062992126, "predicted_per_second": 5.194896778832669}}
+
+==== M07-nommap-20261202-120114 ====
+[summary.txt]
+id=M07
+mode=nommap
+ctx=8192
+model=Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9384
+disponible_carregat_mib=3617
+disponible_min_mib=3540
+disponible_final_mib=9346
+pagefile_abans_mib=367
+pagefile_max_mib=367
+servidor_ws_max_mib=5800
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=4.83
+tok_s_prompt=18.29
+prompt_tokens=17
+prompt_ms=929
+carrega_s=11
+calentament=0
+calentament_ms=
+buffer_model_mib=4,685.3
+buffer_kv_mib=1,024.0
+buffer_compute_mib=132.0
+buffer_rs_mib=0.0
+buffer_total_mib=5,841.3
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M07-nommap-20261202-120114
+[memlines.txt]
+0.00.658.633 I print_info: n_ctx_train           = 131072
+0.00.658.690 I print_info: n_ctx_orig_yarn       = 131072
+0.00.665.768 I load_tensors: offloaded 33/33 layers to GPU
+0.00.665.773 I load_tensors:          CPU model buffer size =  1481.30 MiB
+0.00.665.774 I load_tensors:   CPU_REPACK model buffer size =  3204.00 MiB
+0.08.882.744 I llama_context: n_ctx                 = 8192
+0.08.882.745 I llama_context: n_ctx_seq             = 8192
+0.08.882.761 I llama_context: n_ctx_seq (8192) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.08.882.896 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.08.883.128 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB
+0.09.123.903 I sched_reserve:        CPU compute buffer size =   132.02 MiB
+0.09.842.187 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.09.842.232 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+0.11.467.042 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9314,367,82,74
+2,8760,367,614,4805
+3,7991,367,1366,4805
+4,7368,367,2048,4805
+6,6740,367,2670,4782
+7,6109,367,3273,4775
+8,4994,367,4378,4773
+10,3626,367,5791,5973
+11,3622,367,5792,5973
+12,3610,367,5799,5973
+13,3544,367,5800,5974
+15,3540,367,5800,5974
+16,3548,367,5800,5974
+18,3540,367,5800,5974
+19,3542,367,5800,5974
+20,3546,367,5800,5974
+22,3543,367,5800,5974
+23,3551,367,5800,5974
+25,3544,367,5800,5974
+26,3548,367,5800,5974
+27,3543,367,5800,5974
+29,3547,367,5800,5974
+30,3548,367,5800,5974
+32,3544,367,5800,5974
+33,3549,367,5800,5974
+35,3544,367,5800,5974
+36,3546,367,5800,5974
+38,3545,367,5800,5974
+39,3551,367,5800,5974
+40,3555,367,5800,5974
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 929.499, "prompt_per_token_ms": 54.67641176470588, "prompt_per_second": 18.289422581412136, "predicted_n": 128, "predicted_ms": 26317.086, "predicted_per_token_ms": 207.2211496062992, "predicted_per_second": 4.8257622443457455}}
+
+==== M08-nommap-20261202-120213 ====
+[summary.txt]
+id=M08
+mode=nommap
+ctx=2048
+model=Qwen2.5-14B-Instruct-Q3_K_M.gguf
+disponible_abans_mib=9339
+disponible_carregat_mib=2031
+disponible_min_mib=1952
+disponible_final_mib=9515
+pagefile_abans_mib=367
+pagefile_max_mib=367
+servidor_ws_max_mib=7457
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=3.07
+tok_s_prompt=10.50
+prompt_tokens=16
+prompt_ms=1,523
+carrega_s=13
+calentament=0
+calentament_ms=
+buffer_model_mib=6,993.5
+buffer_kv_mib=384.0
+buffer_compute_mib=133.0
+buffer_rs_mib=0.0
+buffer_total_mib=7,510.5
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M08-nommap-20261202-120213
+[memlines.txt]
+0.00.572.968 I print_info: n_ctx_train           = 32768
+0.00.573.022 I print_info: n_ctx_orig_yarn       = 32768
+0.00.582.908 I load_tensors: offloaded 49/49 layers to GPU
+0.00.582.917 I load_tensors:          CPU model buffer size =  4480.55 MiB
+0.00.582.919 I load_tensors:   CPU_REPACK model buffer size =  2512.97 MiB
+0.10.386.549 I llama_context: n_ctx                 = 2048
+0.10.386.550 I llama_context: n_ctx_seq             = 2048
+0.10.386.565 I llama_context: n_ctx_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+0.10.386.725 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.10.386.933 I llama_kv_cache:        CPU KV buffer size =   384.00 MiB
+0.10.492.567 I sched_reserve:        CPU compute buffer size =   133.02 MiB
+0.11.426.265 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.11.426.304 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+0.12.815.305 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 16
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9279,367,67,59
+2,8577,367,766,7110
+3,7645,367,1668,7110
+4,6957,367,2337,7086
+6,5964,367,3289,7072
+7,4927,367,4341,7072
+8,3940,367,5405,7072
+10,2808,367,6514,7072
+11,1952,367,7448,7682
+12,2030,367,7449,7682
+13,2016,367,7455,7683
+15,2015,367,7457,7684
+16,2018,367,7457,7684
+17,2018,367,7457,7684
+19,2016,367,7457,7684
+20,2015,367,7457,7684
+22,2007,367,7457,7684
+23,2004,367,7457,7684
+24,2006,367,7457,7684
+26,2008,367,7457,7684
+27,2005,367,7457,7684
+29,2008,367,7457,7684
+30,2005,367,7457,7684
+32,2009,367,7457,7684
+33,2008,367,7457,7684
+34,2009,367,7457,7684
+36,2016,367,7457,7684
+37,2011,367,7457,7684
+39,2013,367,7457,7684
+40,2012,367,7457,7684
+41,2013,367,7457,7684
+43,2016,367,7457,7684
+44,2013,367,7457,7684
+46,2067,367,7457,7684
+47,2062,367,7457,7684
+49,2069,361,7457,7684
+50,2069,361,7457,7684
+51,2067,361,7457,7684
+53,2069,361,7457,7684
+54,2065,361,7457,7684
+56,2067,361,7457,7684
+57,2071,361,7457,7684
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 16, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 16, "prompt_ms": 1523.274, "prompt_per_token_ms": 95.204625, "prompt_per_second": 10.50369139104324, "predicted_n": 128, "predicted_ms": 41362.387, "predicted_per_token_ms": 325.68808661417324, "predicted_per_second": 3.070422410582832}}
+
+==== M09-nommap-20261202-120330 ====
+[summary.txt]
+id=M09
+mode=nommap
+ctx=65536
+model=Llama-3.2-3B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9534
+disponible_carregat_mib=621
+disponible_min_mib=515
+disponible_final_mib=9749
+pagefile_abans_mib=361
+pagefile_max_mib=361
+servidor_ws_max_mib=9178
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=10.71
+tok_s_prompt=46.54
+prompt_tokens=17
+prompt_ms=365
+carrega_s=7
+calentament=0
+calentament_ms=
+buffer_model_mib=1,918.4
+buffer_kv_mib=7,168.0
+buffer_compute_mib=142.0
+buffer_rs_mib=0.0
+buffer_total_mib=9,228.4
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M09-nommap-20261202-120330
+[memlines.txt]
+0.00.641.997 I print_info: n_ctx_train           = 131072
+0.00.642.042 I print_info: n_ctx_orig_yarn       = 131072
+0.00.648.203 I load_tensors: offloaded 29/29 layers to GPU
+0.00.648.208 I load_tensors:          CPU model buffer size =   618.98 MiB
+0.00.648.209 I load_tensors:   CPU_REPACK model buffer size =  1299.38 MiB
+0.03.612.419 I llama_context: n_ctx                 = 65536
+0.03.612.420 I llama_context: n_ctx_seq             = 65536
+0.03.612.434 I llama_context: n_ctx_seq (65536) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.03.612.605 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.03.613.958 I llama_kv_cache:        CPU KV buffer size =  7168.00 MiB
+0.05.371.595 I sched_reserve:        CPU compute buffer size =   142.02 MiB
+0.06.831.264 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.06.831.303 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 65536
+0.07.421.901 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 65536, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9448,361,82,74
+2,8921,361,617,2014
+3,8175,361,1345,2003
+4,4375,361,5387,9174
+6,515,361,9170,9363
+7,619,361,9172,9363
+8,617,361,9177,9363
+9,616,361,9178,9365
+11,616,361,9178,9365
+12,614,361,9178,9365
+13,614,361,9178,9365
+15,614,361,9178,9365
+16,615,361,9178,9365
+18,613,361,9178,9365
+19,614,361,9178,9365
+20,618,361,9178,9365
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 365.262, "prompt_per_token_ms": 21.486, "prompt_per_second": 46.54193428278879, "predicted_n": 128, "predicted_ms": 11861.943, "predicted_per_token_ms": 93.40112598425196, "predicted_per_second": 10.706509043248648}}
+
+==== M10-nommap-20261202-120410 ====
+[summary.txt]
+id=M10
+mode=nommap
+ctx=32768
+model=Mistral-7B-Instruct-v0.3-Q4_K_M.gguf
+disponible_abans_mib=9769
+disponible_carregat_mib=1517
+disponible_min_mib=1497
+disponible_final_mib=9793
+pagefile_abans_mib=361
+pagefile_max_mib=361
+servidor_ws_max_mib=8303
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=5.17
+tok_s_prompt=21.28
+prompt_tokens=18
+prompt_ms=846
+carrega_s=10
+calentament=0
+calentament_ms=
+buffer_model_mib=4,169.5
+buffer_kv_mib=4,096.0
+buffer_compute_mib=156.0
+buffer_rs_mib=0.0
+buffer_total_mib=8,421.5
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M10-nommap-20261202-120410
+[memlines.txt]
+0.00.124.629 I print_info: n_ctx_train           = 32768
+0.00.124.685 I print_info: n_ctx_orig_yarn       = 32768
+0.00.132.387 I load_tensors: offloaded 33/33 layers to GPU
+0.00.132.392 I load_tensors:          CPU model buffer size =   965.52 MiB
+0.00.132.393 I load_tensors:   CPU_REPACK model buffer size =  3204.00 MiB
+0.07.243.581 I llama_context: n_ctx                 = 32768
+0.07.243.582 I llama_context: n_ctx_seq             = 32768
+0.07.243.626 I llama_context:        CPU  output buffer size =     0.12 MiB
+0.07.244.192 I llama_kv_cache:        CPU KV buffer size =  4096.00 MiB
+0.08.389.727 I sched_reserve:        CPU compute buffer size =   156.02 MiB
+0.09.461.439 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.09.461.473 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.10.026.976 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 0, task.n_tokens = 18
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9722,361,84,4221
+2,8923,361,872,4221
+3,8122,361,1661,4221
+4,7419,361,2352,4221
+6,6799,361,2986,4199
+7,5837,361,3944,4190
+8,1996,361,7956,8294
+10,1517,361,8295,8504
+10,1497,361,8302,8504
+12,1498,361,8303,8505
+13,1500,361,8303,8505
+15,1498,361,8303,8505
+16,1504,361,8303,8505
+18,1502,361,8303,8505
+19,1503,361,8303,8505
+20,1507,361,8303,8505
+22,1502,361,8303,8505
+23,1507,361,8303,8505
+25,1503,361,8303,8505
+26,1504,361,8303,8505
+28,1503,361,8303,8505
+29,1506,361,8303,8505
+30,1508,361,8303,8504
+32,1504,361,8303,8504
+33,1506,361,8303,8504
+35,1504,361,8303,8504
+36,1509,361,8303,8504
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 18, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 18, "prompt_ms": 846.054, "prompt_per_token_ms": 47.003, "prompt_per_second": 21.275237750781866, "predicted_n": 128, "predicted_ms": 24565.327, "predicted_per_token_ms": 193.42777165354332, "predicted_per_second": 5.169888436657081}}
+
+==== M11-nommap-20261202-120505 ====
+[summary.txt]
+id=M11
+mode=nommap
+ctx=32768
+model=Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=9814
+disponible_carregat_mib=1031
+disponible_min_mib=968
+disponible_final_mib=9878
+pagefile_abans_mib=361
+pagefile_max_mib=361
+servidor_ws_max_mib=8874
+carregat=1
+generat=1
+tokens=128
+tok_s_generacio=4.84
+tok_s_prompt=19.82
+prompt_tokens=17
+prompt_ms=858
+carrega_s=11
+calentament=0
+calentament_ms=
+buffer_model_mib=4,685.3
+buffer_kv_mib=4,096.0
+buffer_compute_mib=156.0
+buffer_rs_mib=0.0
+buffer_total_mib=8,937.3
+aturat=
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M11-nommap-20261202-120505
+[memlines.txt]
+0.00.647.911 I print_info: n_ctx_train           = 131072
+0.00.647.957 I print_info: n_ctx_orig_yarn       = 131072
+0.00.655.197 I load_tensors: offloaded 33/33 layers to GPU
+0.00.655.201 I load_tensors:          CPU model buffer size =  1481.30 MiB
+0.00.655.203 I load_tensors:   CPU_REPACK model buffer size =  3204.00 MiB
+0.08.522.569 I llama_context: n_ctx                 = 32768
+0.08.522.570 I llama_context: n_ctx_seq             = 32768
+0.08.522.585 I llama_context: n_ctx_seq (32768) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.08.522.654 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.08.523.209 I llama_kv_cache:        CPU KV buffer size =  4096.00 MiB
+0.09.541.827 I sched_reserve:        CPU compute buffer size =   156.02 MiB
+0.10.825.234 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.10.825.359 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.11.441.137 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 0, task.n_tokens = 17
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9768,361,72,64
+2,9268,361,560,4805
+3,8485,361,1329,4805
+4,7710,361,2107,4805
+6,7034,361,2797,4782
+7,6340,361,3483,4773
+8,5205,361,4625,4773
+10,968,361,8864,9076
+11,1031,360,8865,9076
+12,1026,360,8872,9076
+13,1012,360,8873,9077
+15,1017,360,8873,9077
+16,1013,360,8873,9077
+18,1016,360,8873,9077
+19,1019,360,8873,9077
+20,1015,360,8873,9077
+22,1017,360,8873,9077
+23,1016,360,8873,9077
+25,1019,360,8873,9077
+26,1016,360,8873,9077
+28,1019,360,8873,9077
+29,1019,360,8873,9077
+30,1018,360,8873,9077
+32,1020,360,8873,9077
+33,1018,360,8873,9077
+35,1020,360,8873,9077
+36,1015,360,8873,9077
+38,1017,360,8873,9077
+39,1021,360,8874,9077
+40,1017,360,8874,9077
+[response timings]
+{"tokens_predicted": 128, "tokens_evaluated": 17, "truncated": false, "stop_type": "limit", "timings": {"cache_n": 0, "prompt_n": 17, "prompt_ms": 857.579, "prompt_per_token_ms": 50.44582352941176, "prompt_per_second": 19.823246604685984, "predicted_n": 128, "predicted_ms": 26243.258, "predicted_per_token_ms": 206.63982677165356, "predicted_per_second": 4.839338164491619}}
+
+==== M12-nommap-20261202-120605 ====
+[summary.txt]
+id=M12
+mode=nommap
+ctx=16384
+model=Qwen2.5-14B-Instruct-Q3_K_M.gguf
+disponible_abans_mib=9880
+disponible_carregat_mib=210
+disponible_min_mib=91
+disponible_final_mib=10357
+pagefile_abans_mib=360
+pagefile_max_mib=360
+servidor_ws_max_mib=10135
+carregat=0
+generat=0
+tokens=
+tok_s_generacio=
+tok_s_prompt=
+prompt_tokens=
+prompt_ms=
+carrega_s=
+calentament=0
+calentament_ms=
+buffer_model_mib=6,993.5
+buffer_kv_mib=3,072.0
+buffer_compute_mib=147.0
+buffer_rs_mib=0.0
+buffer_total_mib=10,212.5
+aturat=disponible 91 MiB < 400 MiB
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M12-nommap-20261202-120605
+[memlines.txt]
+0.00.567.166 I print_info: n_ctx_train           = 32768
+0.00.567.211 I print_info: n_ctx_orig_yarn       = 32768
+0.00.577.019 I load_tensors: offloaded 49/49 layers to GPU
+0.00.577.024 I load_tensors:          CPU model buffer size =  4480.55 MiB
+0.00.577.025 I load_tensors:   CPU_REPACK model buffer size =  2512.97 MiB
+0.09.862.787 I llama_context: n_ctx                 = 16384
+0.09.862.789 I llama_context: n_ctx_seq             = 16384
+0.09.862.833 I llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+0.09.863.141 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.09.863.650 I llama_kv_cache:        CPU KV buffer size =  3072.00 MiB
+0.10.831.723 I sched_reserve:        CPU compute buffer size =   147.02 MiB
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9834,360,67,59
+2,9157,360,745,7110
+3,8225,360,1631,7110
+4,7407,360,2416,7086
+6,6208,360,3635,7072
+7,5047,360,4796,7072
+8,4029,360,5800,7072
+10,2982,360,6854,7072
+11,91,360,10135,10390
+
+==== M13-nommap-20261202-120636 ====
+[summary.txt]
+id=M13
+mode=nommap
+ctx=65536
+model=Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+disponible_abans_mib=10013
+disponible_carregat_mib=17
+disponible_min_mib=3
+disponible_final_mib=11350
+pagefile_abans_mib=358
+pagefile_max_mib=359
+servidor_ws_max_mib=8893
+carregat=0
+generat=0
+tokens=
+tok_s_generacio=
+tok_s_prompt=
+prompt_tokens=
+prompt_ms=
+carrega_s=
+calentament=0
+calentament_ms=
+buffer_model_mib=4,685.3
+buffer_kv_mib=8,192.0
+buffer_compute_mib=0.0
+buffer_rs_mib=0.0
+buffer_total_mib=12,877.3
+aturat=disponible 3 MiB < 400 MiB
+exit_code=
+carpeta=C:\cpu-bench\resultats-v3-windows\M13-nommap-20261202-120636
+[memlines.txt]
+0.00.651.890 I print_info: n_ctx_train           = 131072
+0.00.651.946 I print_info: n_ctx_orig_yarn       = 131072
+0.00.659.234 I load_tensors: offloaded 33/33 layers to GPU
+0.00.659.239 I load_tensors:          CPU model buffer size =  1481.30 MiB
+0.00.659.240 I load_tensors:   CPU_REPACK model buffer size =  3204.00 MiB
+0.08.316.851 I llama_context: n_ctx                 = 65536
+0.08.316.852 I llama_context: n_ctx_seq             = 65536
+0.08.316.879 I llama_context: n_ctx_seq (65536) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.08.317.160 I llama_context:        CPU  output buffer size =     0.49 MiB
+0.08.320.293 I llama_kv_cache:        CPU KV buffer size =  8192.00 MiB
+[ram.csv]
+seg,disponible_mib,pagefile_mib,servidor_ws_mib,servidor_privat_mib
+0,9969,358,73,65
+2,9433,358,591,4805
+3,8689,358,1341,4805
+4,7958,358,2072,4805
+6,7233,358,2814,4782
+7,6384,358,3565,4773
+8,5261,358,4769,4770
+10,1302,358,8893,12972
+11,3,359,8375,12972
