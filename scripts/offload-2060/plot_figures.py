@@ -8,8 +8,9 @@ into docs/TFG/figures/:
 - 2060-14b-ram-mmap-dio: available RAM while llama-server loads the Qwen2.5-14B with -ngl 21,
   memory-mapped (how Jaull launches it) and with -lm dio, from the runs of 2026-12-01
   (validation/offload-2060-20261201/, docs/TFG/resultados-offload-2060.md).
-- 2060-7b-offload-speed: tg128 of the Qwen2.5-7B with Jaull's -ngl and with every layer on the
-  GPU, at four contexts (taula 24 of the thesis, campaign of 2026-11-30).
+- 2060-7b-offload-speed: generation speed of the Qwen2.5-7B with Jaull's -ngl (llama-bench tg128)
+  and with every layer on the GPU, with llama-bench where it fits and with the context 86 % full
+  (level 3 of docs/TFG/resultados-offload-2060.md), campaign of 2026-11-30.
 - b60-wddm-vram: the B60's dedicated memory of the llama-server process as llama.cpp reports
   its buffers and as Windows' WDDM counters measure it (docs/TFG/vram-wddm-b60.md).
 
@@ -33,11 +34,13 @@ BLUE, ORANGE, GREEN, GREY, PURPLE = "#0072B2", "#D55E00", "#009E73", "#666666", 
 RAM_STOP_MIB = 1024  # measure.py's preregistered safety stop
 
 # tg128 (tok/s) and Jaull's -ngl for the Qwen2.5-7B Q4_K_M, RTX 2060, 2026-11-30 (taula 24).
-OFFLOAD_7B = [  # context, Jaull's -ngl, tg128 with it, tg128 with -ngl 29
-    (4096, 26, 31.4, 59.2),
-    (8192, 25, 27.7, 59.2),
-    (16384, 22, 17.8, 59.2),
-    (32768, 19, 13.0, 59.2),
+# -ngl 29 with llama-bench only where it fits (its short prompt hides that 16k and 32k do not);
+# the last value is -ngl 29 with the context 86 % full, level 3 of the campaign.
+OFFLOAD_7B = [  # context, Jaull's -ngl, tg128 with it, tg128 with -ngl 29, -ngl 29 context full
+    (4096, 26, 31.4, 59.2, 55.7),
+    (8192, 25, 27.7, 59.2, 53.6),
+    (16384, 22, 17.8, None, 41.9),
+    (32768, 19, 13.0, None, 15.7),
 ]
 # B60, Qwen3.6-35B-A3B UD-IQ4_XS, -c 8192 -np 1 (docs/TFG/vram-wddm-b60.md), MiB.
 B60_BUFFERS = [("weights", 16383.34), ("kv", 160.00), ("recurrent", 62.81), ("compute", 84.02)]
@@ -54,9 +57,11 @@ TEXT = {
         "speed_title": "Qwen2.5-7B Q4_K_M on the RTX 2060: generation speed",
         "context": "Context (tokens)",
         "tg": "tg128 (tokens/s)",
-        "jaull_ngl": "Jaull's -ngl (19 to 26 layers on the GPU)",
-        "full": "Every layer on the GPU (-ngl 29)",
-        "overflow": "hatched: does not fit,\nWindows spills it to system RAM",
+        "jaull_ngl": "Jaull's -ngl (llama-bench)",
+        "full": "Every layer on the GPU (llama-bench)",
+        "full_ctx": "Every layer on the GPU, context 86 % full",
+        "overflow": "hatched: does not fit,\nWindows spills part to system RAM",
+        "no_fit": "does not\nfit",
         "wddm_title": "Intel Arc Pro B60: VRAM of the llama-server process",
         "llama": "llama.cpp's buffers",
         "windows": "Windows (WDDM)",
@@ -75,9 +80,11 @@ TEXT = {
         "speed_title": "Qwen2.5-7B Q4_K_M a la RTX 2060: velocitat de generació",
         "context": "Context (tokens)",
         "tg": "tg128 (tokens/s)",
-        "jaull_ngl": "-ngl de Jaull (de 19 a 26 capes a la GPU)",
-        "full": "Totes les capes a la GPU (-ngl 29)",
+        "jaull_ngl": "-ngl de Jaull (llama-bench)",
+        "full": "Totes les capes a la GPU (llama-bench)",
+        "full_ctx": "Totes les capes a la GPU, context ple al 86 %",
         "overflow": "ratllat: no hi cap,\nWindows en passa una part a la RAM",
+        "no_fit": "no hi\ncap",
         "wddm_title": "Intel Arc Pro B60: VRAM del procés llama-server",
         "llama": "Búfers de llama.cpp",
         "windows": "Windows (WDDM)",
@@ -126,25 +133,24 @@ def ram_figure(t: dict[str, str], lang: str) -> None:
 
 
 def speed_figure(t: dict[str, str], lang: str) -> None:
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, ax = plt.subplots(figsize=(8, 4.4))
     labels = [f"{c:,}".replace(",", "." if lang == "ca" else ",") for c, *_ in OFFLOAD_7B]
-    x = range(len(OFFLOAD_7B))
-    width = 0.38
-    jaull = [row[2] for row in OFFLOAD_7B]
-    full = [row[3] for row in OFFLOAD_7B]
-    ax.bar([i - width / 2 for i in x], jaull, width, color=BLUE, label=t["jaull_ngl"])
-    bars = ax.bar([i + width / 2 for i in x], full, width, color=GREEN, label=t["full"])
-    for i, (_, ngl, speed, _) in enumerate(OFFLOAD_7B):
-        ax.text(i - width / 2, speed + 1, f"{number(speed, lang)}\n-ngl {ngl}", ha="center",
+    width = 0.27
+    for i, (_, ngl, jaull, full, full_ctx) in enumerate(OFFLOAD_7B):
+        ax.bar(i - width, jaull, width, color=BLUE, label=t["jaull_ngl"] if i == 0 else None)
+        ax.text(i - width, jaull + 1, f"{number(jaull, lang)}\n-ngl {ngl}", ha="center",
                 fontsize=8)
-    for i, bar in enumerate(bars):
-        ax.text(bar.get_x() + bar.get_width() / 2, full[i] + 1, number(full[i], lang),
-                ha="center", fontsize=8)
-    for i in (2, 3):  # 16k and 32k: -ngl 29 does not fit and the driver spills it
-        bars[i].set_hatch("//")
-        bars[i].set_alpha(0.55)
-    ax.text(2.6, 66, t["overflow"], ha="center", fontsize=8, color=GREY)
-    ax.set_xticks(list(x), labels)
+        if full is None:
+            ax.text(i, 2, t["no_fit"], ha="center", va="bottom", fontsize=7.5, color=GREY)
+        else:
+            ax.bar(i, full, width, color=GREEN, label=t["full"] if i == 0 else None)
+            ax.text(i, full + 1, number(full, lang), ha="center", fontsize=8)
+        spills = full is None  # 16k and 32k: -ngl 29 does not fit and the driver spills it
+        ax.bar(i + width, full_ctx, width, color=ORANGE, alpha=0.55 if spills else 1.0,
+               hatch="//" if spills else None, label=t["full_ctx"] if i == 0 else None)
+        ax.text(i + width, full_ctx + 1, number(full_ctx, lang), ha="center", fontsize=8)
+    ax.text(2.5, 66, t["overflow"], ha="center", fontsize=8, color=GREY)
+    ax.set_xticks(range(len(OFFLOAD_7B)), labels)
     ax.set_xlabel(t["context"])
     ax.set_ylabel(t["tg"])
     ax.set_ylim(0, 80)
