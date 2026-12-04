@@ -64,6 +64,11 @@ README roadmap says so.
   the real limit from the system (the amdgpu GTT size, probably through sysfs, whose exact
   file names are also unchecked) and take the smaller of that and RAM, rather than assume a
   fraction of RAM.
+- **Memory assigned to an integrated GPU in the BIOS is not detected** (issue #32). With 96 GB
+  given to the GPU and 32 GB left as RAM, Jaull sees only the 32 GB. `JAULL_GPU_MEMORY_GIB`
+  (or the field on the desktop app's Hardware screen) gives the integrated GPU that memory by
+  hand; it was checked on a laptop's Radeon iGPU with `jaull scan` and `jaull estimate`, not
+  on an APU with a real carve-out.
 - A software renderer (llvmpipe and similar, common under WSL) proves the Vulkan API is
   present, not that a usable accelerator exists. It is recorded as a software renderer and
   not selected as a backend.

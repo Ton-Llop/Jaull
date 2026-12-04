@@ -54,7 +54,10 @@ Optional but useful:
 - an NVIDIA driver + NVML for VRAM detection (everything degrades cleanly without it);
 - `vulkaninfo` for non-NVIDIA accelerator and backend detection;
 - a local `llama.cpp` build (`llama-cli`, `llama-bench`) for GGUF execution and benchmarks;
-- `HF_TOKEN` in the environment for gated or private repositories.
+- `HF_TOKEN` in the environment for gated or private repositories;
+- `JAULL_GPU_MEMORY_GIB` when part of the RAM is assigned to an integrated GPU in the BIOS
+  (some AMD Ryzen APUs): Jaull cannot detect that memory, so it treats the integrated GPU as
+  having this many GiB of its own. The desktop app sets it from the Hardware screen.
 
 ```bash
 uv run jaull                             # opens the TUI when run in a terminal

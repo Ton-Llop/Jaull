@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import platform
 import re
 from collections.abc import Callable
@@ -14,6 +15,7 @@ from jaull.domain.hardware import (
     HardwareProfile,
 )
 from jaull.hardware.cpu import detect_cpu
+from jaull.hardware.gpu_memory_override import GPU_MEMORY_ENV, apply_gpu_memory_override
 from jaull.hardware.linux_drm import (
     detect_drm_adapters,
     normalized_pci_bus,
@@ -63,7 +65,10 @@ def detect_hardware(
     scan = combine_accelerators(
         nvidia.accelerators, vulkan, windows.accelerators, detect_drm_adapters(),
     )
-    accelerators = scan.accelerators
+    accelerators, override_notes = apply_gpu_memory_override(
+        scan.accelerators, os.environ.get(GPU_MEMORY_ENV),
+    )
+    warnings.extend(override_notes)
     # The guidance names the card and what to install, so the generic note is redundant.
     warnings.extend(
         warning for warning in vulkan.warnings

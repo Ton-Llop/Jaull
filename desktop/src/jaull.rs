@@ -1,6 +1,6 @@
 //! Starting the Python engine: one `python -m jaull <command>` process per action.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
@@ -35,8 +35,45 @@ pub fn command() -> Command {
     // Into a pipe, Python on Windows writes in the old code page (cp1252), and the window reads
     // UTF-8: ✓, … and accented paths came out as ◆?. Ask for UTF-8 everywhere.
     cmd.env("PYTHONUTF8", "1").env("PYTHONIOENCODING", "utf-8");
+    if let Some(gib) = gpu_memory_gib() {
+        cmd.env(GPU_MEMORY_ENV, gib);
+    }
     hide_console(&mut cmd);
     cmd
+}
+
+/// Read by the engine's hardware detection (jaull/hardware/gpu_memory_override.py).
+const GPU_MEMORY_ENV: &str = "JAULL_GPU_MEMORY_GIB";
+
+/// The integrated GPU's memory set on the Hardware screen (issue #32), kept between sessions.
+fn gpu_memory_file() -> Option<PathBuf> {
+    std::env::var_os("LOCALAPPDATA").map(|base| PathBuf::from(base).join("jaull").join("desktop-gpu-memory-gib.txt"))
+}
+
+pub fn gpu_memory_gib() -> Option<String> {
+    let text = std::fs::read_to_string(gpu_memory_file()?).ok()?;
+    let text = text.trim();
+    (!text.is_empty()).then(|| text.to_string())
+}
+
+/// Saves the value, or forgets it with None.
+pub fn set_gpu_memory_gib(gib: Option<f32>) -> std::io::Result<()> {
+    let Some(path) = gpu_memory_file() else { return Ok(()) };
+    match gib {
+        Some(gib) => {
+            if let Some(dir) = path.parent() {
+                std::fs::create_dir_all(dir)?;
+            }
+            std::fs::write(path, format!("{gib}"))
+        }
+        None if path.exists() => std::fs::remove_file(path),
+        None => Ok(()),
+    }
+}
+
+/// "96", "15,5" or "15.5" as GiB; None for anything that is not a positive number.
+pub fn parse_gib(text: &str) -> Option<f32> {
+    text.trim().replace(',', ".").parse::<f32>().ok().filter(|gib| gib.is_finite() && *gib > 0.0)
 }
 
 /// Ends a process and its children (the virtualenv's python.exe starts another one).
@@ -152,4 +189,18 @@ fn hide_console(cmd: &mut Command) {
     }
     #[cfg(not(windows))]
     let _ = cmd;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_gib;
+
+    #[test]
+    fn gpu_memory_accepts_a_decimal_comma_and_rejects_the_rest() {
+        assert_eq!(parse_gib(" 96 "), Some(96.0));
+        assert_eq!(parse_gib("15,5"), Some(15.5));
+        for bad in ["", "abc", "0", "-4", "inf", "NaN"] {
+            assert_eq!(parse_gib(bad), None, "{bad}");
+        }
+    }
 }

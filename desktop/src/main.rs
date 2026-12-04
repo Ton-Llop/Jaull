@@ -67,6 +67,7 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     on!(on_rescan, |w| hardware::start_scan(&w));
+    on!(on_set_gpu_memory, |w, value| hardware::set_gpu_memory(&w, &value));
     // q: the same as closing the window, so the clean-up after `run` happens.
     on!(on_toggle_fullscreen, |w| {
         let window = w.window();
@@ -150,6 +151,7 @@ fn main() -> Result<(), slint::PlatformError> {
         j.cancel();
     });
 
+    window.set_gpu_memory_text(jaull::gpu_memory_gib().unwrap_or_default().into());
     hardware::start_scan(&window);
     server::check_server(&window, &server);
     // `run`, split so the icon can be set once the window exists.

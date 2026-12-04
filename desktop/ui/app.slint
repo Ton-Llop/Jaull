@@ -123,6 +123,9 @@ export component AppWindow inherits Window {
     }
     in property <float> ram-total-gib: 16;
     callback rescan();
+    // An integrated GPU's memory assigned in the BIOS, which Jaull cannot detect (issue #32).
+    in-out property <string> gpu-memory-text: "";
+    callback set-gpu-memory(string);
 
     // Your needs: the TUI wizard's questions, options and defaults (requirements_wizard.py).
     in-out property <int> use-case: 0;
@@ -749,6 +752,22 @@ export component AppWindow inherits Window {
                             Text { text: row.label; width: 150px; color: Theme.subtle; font-size: Theme.text; }
                             Text { text: row.value; horizontal-stretch: 1; color: Theme.fg; font-size: Theme.text; wrap: word-wrap; horizontal-alignment: right; }
                         }
+                    }
+                    Hr { }
+                    Text { text: "Integrated GPU memory (GiB)"; color: Theme.fg; font-size: Theme.text; }
+                    Muted { text: "Only if part of the RAM is assigned to an integrated GPU in the BIOS, as on some AMD Ryzen processors. Jaull cannot detect it, so write it here; leave it empty otherwise."; wrap: word-wrap; }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Field {
+                            width: 120px;
+                            placeholder: "e.g. 96";
+                            enabled: !root.busy;
+                            text <=> root.gpu-memory-text;
+                            accepted(value) => { root.set-gpu-memory(value); }
+                        }
+                        TButton { label: "Apply"; enabled: !root.busy; clicked => { root.set-gpu-memory(root.gpu-memory-text); } }
+                        TButton { label: "Clear"; enabled: !root.busy && root.gpu-memory-text != ""; clicked => { root.set-gpu-memory(""); } }
+                        Rectangle { horizontal-stretch: 1; }
                     }
                     Rectangle { vertical-stretch: 1; }
                     HorizontalLayout {

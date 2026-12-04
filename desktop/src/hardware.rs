@@ -144,3 +144,25 @@ pub fn available_ram_gib() -> Option<f32> {
 pub fn available_ram_gib() -> Option<f32> {
     None
 }
+
+/// Hardware screen: keeps the integrated GPU's memory set by hand (or forgets it with an empty
+/// field) and detects again, so the rows and every later search use it.
+pub fn set_gpu_memory(window: &AppWindow, value: &str) {
+    let gib = if value.trim().is_empty() {
+        None
+    } else {
+        match jaull::parse_gib(value) {
+            Some(gib) => Some(gib),
+            None => {
+                window.set_status("Write the GPU memory in GiB, for example 96.".into());
+                return;
+            }
+        }
+    };
+    if let Err(error) = jaull::set_gpu_memory_gib(gib) {
+        window.set_status(format!("Could not save the GPU memory: {error}").into());
+        return;
+    }
+    window.set_gpu_memory_text(gib.map_or(String::new(), |gib| format!("{gib}")).into());
+    start_scan(window);
+}
