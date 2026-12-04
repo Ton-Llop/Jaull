@@ -1,0 +1,4 @@
+﻿jaull N1: 48.4 s
+jaull N2: 18.8 s
+llmfit N1: 6,5 s
+llmfit N2: 6,3 s

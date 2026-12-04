@@ -1,0 +1,25 @@
+﻿# Màquina C, abans de recollir les recomanacions
+data: 2026-12-04 11:38:04
+sistema: Microsoft Windows 11 Home 10.0.26200
+cpu: AMD Ryzen 5 5500U with Radeon Graphics (6 nuclis, 12 fils)
+ram_total_mib: 15723
+ram_lliure_mib: 7802
+JAULL_GPU_MEMORY_GIB: (no definida)
+
+processos amb més memòria (MiB):
+  Memory Compression               800
+  vmmemWSL                         618
+  claude                           477
+  explorer                         324
+  MsMpEng                          316
+  msedgewebview2                   101
+  WindowsTerminal                   97
+  dwm                               92
+  SearchHost                        89
+  msedge                            87
+  powershell                        85
+  msedge                            80
+
+nota: WSL (vmmemWSL) queda obert perquè hi corre la sessió de Claude.
+commit de Jaull: aae6fbf
+llmfit 1.1.10

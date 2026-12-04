@@ -1,0 +1,224 @@
+{
+  "models": [
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 1048576,
+      "disk_size_gb": 1.3,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": null,
+        "local_calibration": null,
+        "method": "backend_constant"
+      },
+      "estimated_tps": 53.4,
+      "fit_label": "Good",
+      "fit_level": "Good",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": null,
+      "measured_tps": null,
+      "memory_available_gb": 7.44,
+      "memory_required_gb": 2.05,
+      "moe_offloaded_gb": null,
+      "name": "ShahriarFerdoush/llama-3.2-1b-code-instruct",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 1048576; use --max-context to override)",
+        "GPU: insufficient VRAM, spilling to system RAM",
+        "Performance will be significantly reduced",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 53.4 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "1.2B",
+      "params_b": 1.24,
+      "provider": "shahriarferdoush",
+      "release_date": null,
+      "run_mode": "CPU+GPU",
+      "run_mode_label": "CPU+GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 79.8,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 59.6,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "total_memory_gb": 2.05,
+      "usable_context": 184948,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 27.5,
+      "verify_command": null
+    },
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 32768,
+      "disk_size_gb": 1.62,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": null,
+        "local_calibration": null,
+        "method": "backend_constant"
+      },
+      "estimated_tps": 42.8,
+      "fit_label": "Good",
+      "fit_level": "Good",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": "other",
+      "measured_tps": null,
+      "memory_available_gb": 7.44,
+      "memory_required_gb": 2.34,
+      "moe_offloaded_gb": null,
+      "name": "cutelemonlili/Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: insufficient VRAM, spilling to system RAM",
+        "Performance will be significantly reduced",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 42.8 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "1.5B",
+      "params_b": 1.54,
+      "provider": "cutelemonlili",
+      "release_date": null,
+      "run_mode": "CPU+GPU",
+      "run_mode_label": "CPU+GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 79.4,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 58.7,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2
+      ],
+      "total_memory_gb": 2.34,
+      "usable_context": 32768,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 31.4,
+      "verify_command": null
+    },
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 32768,
+      "disk_size_gb": 1.66,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": null,
+        "local_calibration": null,
+        "method": "backend_constant"
+      },
+      "estimated_tps": 41.6,
+      "fit_label": "Good",
+      "fit_level": "Good",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": "apache-2.0",
+      "measured_tps": null,
+      "memory_available_gb": 7.44,
+      "memory_required_gb": 2.38,
+      "moe_offloaded_gb": null,
+      "name": "unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: insufficient VRAM, spilling to system RAM",
+        "Performance will be significantly reduced",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 41.6 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "1.6B",
+      "params_b": 1.58,
+      "provider": "unsloth",
+      "release_date": "2024-09-23",
+      "run_mode": "CPU+GPU",
+      "run_mode_label": "CPU+GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 79.4,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 58.7,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2
+      ],
+      "total_memory_gb": 2.38,
+      "usable_context": 32768,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 32.0,
+      "verify_command": null
+    }
+  ],
+  "system": {
+    "available_ram_gb": 7.44,
+    "backend": "Vulkan",
+    "cpu_cores": 12,
+    "cpu_name": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "gpu_available_gb": null,
+    "gpu_count": 1,
+    "gpu_name": "AMD Radeon(TM) Graphics",
+    "gpu_vram_gb": 0.5,
+    "gpus": [
+      {
+        "backend": "Vulkan",
+        "count": 1,
+        "memory_bandwidth_gbps": null,
+        "name": "AMD Radeon(TM) Graphics",
+        "unified_memory": false,
+        "vram_gb": 0.5
+      }
+    ],
+    "has_gpu": true,
+    "total_ram_gb": 15.35,
+    "unified_memory": false
+  }
+}

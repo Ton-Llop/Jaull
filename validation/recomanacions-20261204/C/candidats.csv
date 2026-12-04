@@ -1,0 +1,23 @@
+necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,nota
+N1,Jaull,1,unsloth/Qwen3.5-9B-GGUF,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,
+N1,Jaull,2,mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF,Q4_K_S,mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF,DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_S.gguf,
+N1,Jaull,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,
+N1,llmfit,1,taobao-mnn/Qwen3-VL-8B-Instruct-Eagle3,Q8_0,,,sense GGUF: només safetensors; és un model esborrany EAGLE3 per a descodificació especulativa
+N1,llmfit,2,ketiswp/meta-Llama-3.2-1B-Instruct-bilinear,Q8_0,,,repositori no accessible (HTTP 401) i sense GGUF públic
+N1,llmfit,3,argilla/Llama-3.2-1B-Instruct-APIGen-FC-v0.1,Q8_0,mradermacher/Llama-3.2-1B-Instruct-APIGen-FC-v0.1-GGUF,Llama-3.2-1B-Instruct-APIGen-FC-v0.1.Q8_0.gguf,repositori de l'ordre que dona el mateix llmfit
+N1,canirun.ai,1,Mellum 2.1 12B-A2.5B,Q4_K_M,bartowski/Mellum2.1-12B-A2.5B-Thinking-GGUF,Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf,canirun.ai el descriu com el model thinking; Q4_K_M és la quantització de 6.6 GB de la llista
+N1,canirun.ai,2,Qwen 3.5 0.8B,Q4_K_M,unsloth/Qwen3.5-0.8B-GGUF,Qwen3.5-0.8B-Q4_K_M.gguf,Q4_K_M és la quantització de 0.9 GB de la llista
+N1,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,repositori oficial (no n'hi ha de bartowski ni d'unsloth); cal que llama.cpp b11889 llegeixi Q1_0
+N1,R1,1,ornith-ai/Ornith-1.5-9B-GGUF,Q5_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q5_K_M.gguf,el de més paràmetres que hi cap segons Jaull; empat a 9B resolt pel fitxer més gran
+N1,R2,1,ornith-ai/Ornith-1.5-9B-GGUF,Q5_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q5_K_M.gguf,6.19 GiB x 1.2 = 7.42 <= 7.55 GiB lliures
+N2,Jaull,1,unsloth/Qwen3.5-9B-GGUF,Q4_K_S,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_S.gguf,
+N2,Jaull,2,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,
+N2,Jaull,3,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf,
+N2,llmfit,1,ShahriarFerdoush/llama-3.2-1b-code-instruct,Q8_0,,,sense GGUF: només safetensors (ciphermosaic/Llama-3.2-1B-code-Instruct-GGUF és un altre model)
+N2,llmfit,2,cutelemonlili/Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview,Q8_0,RichardErkhov/cutelemonlili_-_Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview-gguf,Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview.Q8_0.gguf,únic GGUF públic del model (no declara base_model; el nom coincideix)
+N2,llmfit,3,unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit,Q8_0,unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF,Qwen2.5-Coder-1.5B-Instruct-Q8_0.gguf,recomana una quantització bnb-4bit de Transformers; es fa servir el GGUF d'unsloth del mateix model
+N2,canirun.ai,1,Mellum 2.1 12B-A2.5B,Q4_K_M,bartowski/Mellum2.1-12B-A2.5B-Thinking-GGUF,Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf,la mateixa llista que N1: canirun.ai no separa xat i codi
+N2,canirun.ai,2,Qwen 3.5 0.8B,Q4_K_M,unsloth/Qwen3.5-0.8B-GGUF,Qwen3.5-0.8B-Q4_K_M.gguf,
+N2,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,
+N2,R1,1,ornith-ai/Ornith-1.5-9B-GGUF,Q5_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q5_K_M.gguf,el de més paràmetres que hi cap segons Jaull; empat a 9B resolt pel fitxer més gran
+N2,R2,1,mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF,Q4_K_S,mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF,DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_S.gguf,5.11 GiB x 1.2 = 6.13 <= 7.34 GiB lliures; l'Ornith Q5_K_M (7.42) ja no hi passa
