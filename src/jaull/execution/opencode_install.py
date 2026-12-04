@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from jaull.execution.private_files import write_private
+
 _PROVIDER_ID = "jaull"
 _BACKUP_SUFFIX = ".jaull-backup"
 
@@ -99,8 +101,7 @@ def install_opencode_config(ours: dict[str, Any]) -> OpencodeInstall | None:
             backup = target.with_name(target.name + _BACKUP_SUFFIX)
             if not backup.exists():  # the first one is the file as the person had it
                 shutil.copy2(target, backup)
-        staged.write_text(json.dumps(merge.config, indent=2) + "\n", encoding="utf-8")
-        staged.chmod(0o600)  # the file now holds the API key
+        write_private(staged, json.dumps(merge.config, indent=2) + "\n")  # it holds the API key
         os.replace(staged, target)
     except OSError:
         staged.unlink(missing_ok=True)  # never leave a half-written copy of the key behind

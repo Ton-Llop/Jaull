@@ -8,7 +8,6 @@ a client has to be told to trust the file.
 from __future__ import annotations
 
 import ipaddress
-import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -19,6 +18,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
+from jaull.execution.private_files import write_private
 from jaull.execution.server_process import ServerProcessError
 from jaull.runtime import policies
 
@@ -164,9 +164,7 @@ def _unique(items: Sequence[str]) -> list[str]:
 
 
 def _write_private(path: Path, data: bytes) -> None:
-    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(descriptor, "wb") as handle:
-        handle.write(data)
+    write_private(path, data)
 
 
 __all__ = ["ServerCertificate", "ensure_server_certificate", "has_server_certificate"]

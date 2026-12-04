@@ -28,6 +28,7 @@ import httpx
 import psutil
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from jaull.execution.private_files import write_private
 from jaull.runtime import policies
 
 STATE_SCHEMA_VERSION = 1
@@ -114,9 +115,7 @@ class ServerProcessManager:
             return path, None
         self.directory.mkdir(parents=True, exist_ok=True)
         key = secrets.token_urlsafe(policies.LLAMA_SERVER_API_KEY_BYTES)
-        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            handle.write(key + "\n")
+        write_private(path, key + "\n")
         return path, key
 
     def read_api_key(self) -> str | None:
@@ -138,10 +137,7 @@ class ServerProcessManager:
         """A client configuration next to the key. It holds the key, so only its owner reads it."""
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / name
-        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            json.dump(config, handle, indent=2)
-            handle.write("\n")
+        write_private(path, json.dumps(config, indent=2) + "\n")
         return path
 
     def write_start_script(self, argv: list[str], *, windows: bool) -> Path:
