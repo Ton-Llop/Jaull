@@ -1,0 +1,18 @@
+{
+  "repo": "unsloth/Qwen3.5-9B-GGUF",
+  "file": "Qwen3.5-9B-Q4_K_M.gguf",
+  "origins": [
+    "N1 Jaull 1"
+  ],
+  "bytes": 5680522464,
+  "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+  "works_test": {
+    "loaded": false,
+    "tokens": 0,
+    "min_available_mib": 812,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": true
+  },
+  "works": false,
+  "measured_at": "2026-12-04 13:15:19"
+}

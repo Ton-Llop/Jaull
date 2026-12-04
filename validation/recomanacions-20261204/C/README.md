@@ -30,6 +30,15 @@ preregistre ja comitejat (`aae6fbf`) i abans de descarregar o mesurar cap model.
 5. **Fitxer de cada recomanació sense fitxer.** Repositori GGUF de bartowski o d'unsloth quan n'hi ha; si no, el
    repositori oficial o l'únic GGUF públic del model, i ho diu la columna `nota`.
 
+## Aclariment fet durant la mesura
+
+6. **El servidor es tanca sol durant la prova de qualitat.** Amb el Qwen3.5-9B (prompt 14 de 50, als 20 min) i el
+   DeepSeek…heretic (prompt 26 de 50, als 24 min), `llama-server` es va tancar sense cap error al registre, sense
+   aturada per RAM (mínim lliure de 2.982 i 3.367 MiB) i sense cap entrada al registre de Windows. A partir d'aquí, si el
+   servidor cau, l'script el torna a arrencar i lm-eval continua on era amb la seva memòria cau (`--use_cache`). El
+   límit continua sent de 30 minuts **en total**, comptant tots els intents (fins a tres), i es desa el codi de sortida
+   del servidor. Les dues mesures anteriors són a `mesures-invalides/` i es tornen a fer.
+
 ## Primera lectura (sense mesures)
 
 - llmfit veu el portàtil com a «CPU+GPU» i recomana models d'1 a 2B, molts d'ells afinaments poc coneguts; només dona

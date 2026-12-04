@@ -1,0 +1,43 @@
+{
+  "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+  "file": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_S.gguf",
+  "origins": [
+    "N1 Jaull 2",
+    "N2 R2 1"
+  ],
+  "bytes": 5488555872,
+  "sha256": "c11a17c15fa15300955139c3acdfd7eccc8b3192e33986299fe78dfb9de2032c",
+  "available_before_mib": 8928,
+  "swap_before_mib": 386,
+  "n_params": 9197093888,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 3367,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "within_limit": false,
+      "returncode": 1,
+      "seconds": 1445.5
+    },
+    "N2": {
+      "task": "humaneval_instruct",
+      "limit": 40,
+      "within_limit": false,
+      "returncode": 1,
+      "seconds": 23.4
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 31.469007,
+    "tg128": 3.922935
+  },
+  "measured_at": "2026-12-04 18:40:43"
+}

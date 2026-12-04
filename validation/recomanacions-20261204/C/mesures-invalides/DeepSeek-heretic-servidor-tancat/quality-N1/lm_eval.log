@@ -1,0 +1,163 @@
+2026-12-04:18:13:25 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-04:18:13:25 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-04:18:15:10 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-04:18:15:10 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-04:18:15:10 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-04:18:15:10 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-04:18:15:11 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-04:18:15:11 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-04:18:15:11 INFO     [models.api_models:197] Using tokenizer None
+2026-12-04:18:15:22 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-04:18:15:22 INFO     [evaluator_utils:506] Task: ifeval (ifeval\ifeval.yaml)
+2026-12-04:18:15:22 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0, 'max_gen_toks': 512}
+2026-12-04:18:15:22 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+
+  0%|          | 0/50 [00:00<?, ?it/s]
+100%|##########| 50/50 [00:00<00:00, 22542.75it/s]
+2026-12-04:18:15:22 INFO     [evaluator:589] Running generate_until requests
+2026-12-04:18:15:22 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+
+Requesting API:   0%|          | 0/50 [00:00<?, ?it/s]2026-12-04:18:15:22 WARNING  [models.api_models:375] Cannot determine EOS string to pass to stop sequence. Manually set by passing `eos_string` to model_args.
+
+Requesting API:   2%|2         | 1/50 [01:13<59:50, 73.28s/it]
+Requesting API:   4%|4         | 2/50 [02:25<58:00, 72.50s/it]
+Requesting API:   6%|6         | 3/50 [04:34<1:16:58, 98.26s/it]
+Requesting API:   8%|8         | 4/50 [05:01<53:47, 70.16s/it]  
+Requesting API:  10%|#         | 5/50 [05:06<35:02, 46.71s/it]
+Requesting API:  12%|#2        | 6/50 [05:30<28:39, 39.08s/it]
+Requesting API:  14%|#4        | 7/50 [06:22<30:59, 43.24s/it]
+Requesting API:  16%|#6        | 8/50 [07:32<36:15, 51.81s/it]
+Requesting API:  18%|#8        | 9/50 [07:41<26:17, 38.49s/it]
+Requesting API:  20%|##        | 10/50 [09:51<44:28, 66.72s/it]
+Requesting API:  22%|##2       | 11/50 [12:01<55:49, 85.87s/it]
+Requesting API:  24%|##4       | 12/50 [13:10<51:08, 80.75s/it]
+Requesting API:  26%|##6       | 13/50 [14:20<47:50, 77.58s/it]
+Requesting API:  28%|##8       | 14/50 [15:43<47:28, 79.12s/it]
+Requesting API:  30%|###       | 15/50 [17:10<47:32, 81.51s/it]
+Requesting API:  32%|###2      | 16/50 [17:26<35:05, 61.93s/it]
+Requesting API:  34%|###4      | 17/50 [17:34<25:04, 45.59s/it]
+Requesting API:  36%|###6      | 18/50 [17:44<18:37, 34.91s/it]
+Requesting API:  38%|###8      | 19/50 [17:52<13:52, 26.86s/it]
+Requesting API:  40%|####      | 20/50 [17:57<10:06, 20.22s/it]
+Requesting API:  42%|####2     | 21/50 [19:07<17:04, 35.33s/it]
+Requesting API:  44%|####4     | 22/50 [19:17<12:59, 27.83s/it]
+Requesting API:  46%|####6     | 23/50 [19:45<12:25, 27.60s/it]
+Requesting API:  48%|####8     | 24/50 [19:58<10:09, 23.44s/it]
+Requesting API:  50%|#####     | 25/50 [21:23<17:24, 41.79s/it]
+Requesting API:  52%|#####2    | 26/50 [21:59<16:01, 40.05s/it]Traceback (most recent call last):
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 567, in request
+    self.endheaders()
+  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1322, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1081, in _send_output
+    self.send(msg)
+  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1025, in send
+    self.connect()
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8091): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\lm-eval-venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8091): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8091): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\lm-eval-venv\Scripts\lm_eval.exe\__main__.py", line 10, in <module>
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\_cli\harness.py", line 60, in execute
+    args.func(args)
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\_cli\run.py", line 395, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\evaluator.py", line 363, in simple_evaluate
+    results = evaluate(
+              ^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\evaluator.py", line 600, in evaluate
+    resps = getattr(lm, reqtype)(cloned_reqs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\models\api_models.py", line 775, in generate_until
+    outputs = retry(
+              ^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\lm_eval\models\api_models.py", line 464, in model_call
+    response = requests.post(
+               ^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\lm-eval-venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8091): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8091): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"))
+
+Requesting API:  52%|#####2    | 26/50 [22:06<20:24, 51.02s/it]
