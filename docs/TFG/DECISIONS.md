@@ -3700,6 +3700,30 @@ mateix overhead i no s'ha mesurat.
 
 **Fonts:** D120, D123, D129, D130, [resultats CPU](resultados-cpu.md), [CPU 2](resultados-cpu-2.md).
 
+### D132. Quality llegeix la qualitat de qualsevol nom de quantització, no només de deu noms
+
+**Data i necessitat:** 2026-12-04. Amb una GPU integrada a la qual s'assignen 96 GiB (`JAULL_GPU_MEMORY_GIB`), la cerca amb
+prioritat Best quality va recomanar l'Ornith-1.5-122B en `Q3_K_XL` (58,5 GiB, 59,5 % de la memòria, «comfortable») en lloc del
+`Q4_K_XL` del mateix repositori (77,6 GiB, 78,9 %, «compatible»), que també hi cap sencer a la GPU.
+
+**Causa:** la clau de qualitat de la quantització (`_quantization_quality_rank`) només coneixia deu noms exactes (de F16 a
+Q2_K). Totes les altres (les barreges `_XL` d'unsloth, les `IQ`, BF16) empataven a l'última posició, de manera que el
+desempat el decidia l'eix següent, l'aptitud d'execució, i «comfortable» guanyava «compatible». No és un canvi de política:
+la clau ja deia que la qualitat de la quantització va abans; només no reconeixia el nom.
+
+**Decisió (de l'autor):** la clau llegeix els bits del nom i, amb els mateixos bits, la mida de la barreja (XL > L > M > S >
+XS > XXS; una `K` sola compta com a M). Els deu noms clàssics conserven exactament el mateix rang que abans, i qualsevol altre
+nom s'hi encabeix entre ells. Un nom sense bits llegibles (`MXFP4`) continua a l'última posició.
+
+**Estat:** IMPLEMENTED (`recommendation/engine_v2.py`; proves a `test_quantization_quality_rank.py`). L'ordre és una heurística
+de noms, no una mesura de qualitat. Les campanyes de la memòria no canvien: els seus veredictes de memòria no depenen
+d'aquesta clau. El rànquing de la B60 (taula 34) es va fer amb la clau anterior.
+
+**Límits:** amb molta memòria, la cerca potser tampoc no arriba a models més grans (sostre de mida i 12 inspeccions); no s'ha
+comprovat.
+
+**Fonts:** captura de l'aplicació amb 96 GiB (2026-12-04), `jaull estimate` del 122B en Q3_K_XL, Q4_K_XL i Q5_K_XL.
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |
@@ -3808,7 +3832,7 @@ Aquests punts d'entrada faciliten la consulta a GitHub:
 
 ### 16.3. Com mantenir aquest registre
 
-Conservar els IDs D001-D130 perquè es puguin citar a la memòria. Quan canviï
+Conservar els IDs D001-D132 perquè es puguin citar a la memòria. Quan canviï
 una decisió, no esborrar la motivació antiga: marcar-la com a substituïda,
 enllaçar la nova i afegir data, commit, efecte i evidència. Afegir nous IDs
 sense renumerar els existents.

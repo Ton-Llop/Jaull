@@ -1572,28 +1572,51 @@ def _prioritize_confirmed_memory_fit(
     return [*confirmed, *unconfirmed]
 
 
-def _quantization_quality_rank(plan: ExecutionPlan) -> int:
+_CLASSIC_QUANTIZATIONS = (
+    "F16", "Q8_0", "Q6_K", "Q5_K_M", "Q5_K_S", "Q4_K_M", "Q4_K_S", "Q3_K_M", "Q3_K_S", "Q2_K",
+)
+# Within the same bits, a bigger mix keeps more precision: Q4_K_XL > Q4_K_M > IQ4_XS.
+_QUANTIZATION_MIX_ORDER = ("XL", "L", "M", "S", "XS", "XXS")
+
+
+def _quantization_quality_key(name: str) -> tuple[int, int] | None:
+    """(fewer bits, smaller mix) for names such as Q4_K_M, UD-Q4_K_XL, IQ4_XS or BF16."""
+    name = name.upper().removeprefix("UD-")
+    if name in {"F32", "F16", "BF16"}:
+        bits = 32 if name == "F32" else 16
+    else:
+        match = re.match(r"I?Q(\d)", name)
+        if match is None:
+            return None
+        bits = int(match.group(1))
+    mix = name.rsplit("_", 1)[-1] if "_" in name else ""
+    mix = "M" if mix == "K" else mix  # Q6_K, Q2_K: the only K mix at those bits
+    mix_rank = (_QUANTIZATION_MIX_ORDER.index(mix) if mix in _QUANTIZATION_MIX_ORDER
+                else len(_QUANTIZATION_MIX_ORDER))
+    return 32 - bits, mix_rank
+
+
+def _quantization_quality_rank(plan: ExecutionPlan) -> float:
+    """Lower is better. The classic names keep their place; any other name is slotted
+    among them by bits and mix, so Q4_K_XL no longer ties with Q3_K_XL as unknown."""
     if plan.artifact.format is not ArtifactVariantFormat.GGUF:
         return 0
     quant = plan.artifact.quantization
     if quant is None:
         return 0
-    order = (
-        "F16",
-        "Q8_0",
-        "Q6_K",
-        "Q5_K_M",
-        "Q5_K_S",
-        "Q4_K_M",
-        "Q4_K_S",
-        "Q3_K_M",
-        "Q3_K_S",
-        "Q2_K",
-    )
-    try:
-        return order.index(quant.upper())
-    except ValueError:
-        return len(order)
+    if quant.upper() in _CLASSIC_QUANTIZATIONS:
+        return _CLASSIC_QUANTIZATIONS.index(quant.upper())
+    key = _quantization_quality_key(quant)
+    if key is None:
+        return len(_CLASSIC_QUANTIZATIONS)
+    for index, classic in enumerate(_CLASSIC_QUANTIZATIONS):
+        classic_key = _quantization_quality_key(classic)
+        assert classic_key is not None
+        if key == classic_key:
+            return index
+        if key < classic_key:
+            return index - 0.5
+    return len(_CLASSIC_QUANTIZATIONS) - 0.5
 
 
 def _memory_efficiency_rank(assessment: PlanAssessment) -> int:
