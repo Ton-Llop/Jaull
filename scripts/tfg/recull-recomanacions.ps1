@@ -5,7 +5,6 @@ param(
     [Parameter(Mandatory)] [ValidateSet("A", "B", "C")] [string] $Machine,
     [string] $Date = (Get-Date -Format "yyyyMMdd")
 )
-$ErrorActionPreference = "Stop"
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $out = "validation\recomanacions-$Date\$Machine"
 New-Item -ItemType Directory -Force $out | Out-Null

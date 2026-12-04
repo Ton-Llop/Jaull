@@ -32,10 +32,13 @@ if (-not $llmfit -or (& llmfit --version) -notmatch "1\.1\.10") {
 }
 
 uv sync
+if ($LASTEXITCODE -ne 0) { throw "uv sync failed" }
 uv run jaull runtime install --backend $Backend
+if ($LASTEXITCODE -ne 0) { throw "jaull runtime install failed" }
 
 if (-not (Test-Path "$Venv\Scripts\python.exe")) { uv venv $Venv --python 3.12 }
 uv pip install --python "$Venv\Scripts\python.exe" "lm-eval[ifeval,api]==0.4.13" httpx psutil huggingface_hub
+if ($LASTEXITCODE -ne 0) { throw "lm-eval install failed" }
 New-Item -ItemType Directory -Force $Models | Out-Null
 
 $llama = Get-ChildItem "$env:LOCALAPPDATA\jaull\runtimes\llama.cpp" -Directory |
