@@ -7,6 +7,8 @@ param(
     [string] $Models = "C:\rec-models"
 )
 $ErrorActionPreference = "Stop"
+# Hard links from uv's cache fail when OneDrive manages the profile (os error 396).
+$env:UV_LINK_MODE = "copy"
 
 function Refresh-Path {
     $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" +
