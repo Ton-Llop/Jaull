@@ -1,0 +1,48 @@
+{
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "file": "qwen2.5-3b-instruct-q5_k_m.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 3",
+    "N2 Jaull 2"
+  ],
+  "bytes": 2438740384,
+  "sha256": "2c63dde5f2c9ab1fd64d47dee2d34dade6ba9ff62442d1d20b5342310c982081",
+  "available_before_mib": 11039,
+  "swap_before_mib": 424,
+  "n_params": 3397103616,
+  "works_test": {
+    "loaded": true,
+    "tokens": 124,
+    "min_available_mib": 8006,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 1,
+      "seconds": 957.9,
+      "within_limit": false
+    },
+    "N2": {
+      "task": "humaneval_instruct",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 1,
+      "seconds": 16.6,
+      "within_limit": false
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 1086.778539,
+    "tg128": 12.017513
+  },
+  "measured_at": "2026-12-05 04:06:42"
+}

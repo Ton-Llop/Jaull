@@ -1,0 +1,6 @@
+﻿commit de Jaull: c5b188e
+llmfit 1.1.10
+jaull N1: 59.1 s
+llmfit N1: 6.0 s
+jaull N2: 17.4 s
+llmfit N2: 5.9 s

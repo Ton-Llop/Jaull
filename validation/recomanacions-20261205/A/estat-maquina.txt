@@ -1,0 +1,22 @@
+﻿# Màquina A, abans de recollir les recomanacions
+data: 2026-12-05 00:52:50
+sistema: Microsoft Windows 11 Pro 10.0.26300
+cpu: AMD Ryzen 5 3600 6-Core Processor (6 nuclis, 12 fils)
+ram_total_mib: 16295
+ram_lliure_mib: 10114
+gpu (nom, controlador, total MiB, lliure MiB): NVIDIA GeForce RTX 2060, 621.14, 6144 MiB, 5385 MiB
+JAULL_GPU_MEMORY_GIB: (no definida)
+
+processos amb més memòria (MiB):
+  MsMpEng                           438
+  explorer                          368
+  WhatsApp.Root                     172
+  Taskmgr                           172
+  PhoneExperienceHost               166
+  StartMenuExperienceHost           156
+  SearchHost                        145
+  msedgewebview2                    126
+  Memory Compression                120
+  msedgewebview2                    119
+  WindowsTerminal                   107
+  OneDrive                          102

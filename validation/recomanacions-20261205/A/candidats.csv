@@ -1,0 +1,7 @@
+necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,nota
+N1,Jaull,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q3_K_M,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q3_K_M.gguf,,llama-server --model Yi-1.5-6B-Chat-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,2,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,3,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1

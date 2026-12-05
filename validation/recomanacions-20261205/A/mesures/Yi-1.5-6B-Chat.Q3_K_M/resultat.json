@@ -1,0 +1,39 @@
+{
+  "repo": "MaziyarPanahi/Yi-1.5-6B-Chat-GGUF",
+  "file": "Yi-1.5-6B-Chat.Q3_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 1"
+  ],
+  "bytes": 2992836480,
+  "sha256": "17e27684338d0e2aa75944e6e84d6cf9ea2ad869e4d0f44c673c32dbc73fe406",
+  "available_before_mib": 9825,
+  "swap_before_mib": 166,
+  "n_params": 6061035520,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 6183,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "within_limit": false,
+      "timed_out": true,
+      "seconds": 1800.1
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 708.565575,
+    "tg128": 9.27588
+  },
+  "measured_at": "2026-12-05 02:09:31"
+}

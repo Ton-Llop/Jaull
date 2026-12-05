@@ -1,0 +1,48 @@
+{
+  "repo": "unsloth/Qwen3.5-4B-GGUF",
+  "file": "Qwen3.5-4B-Q5_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 2",
+    "N2 Jaull 1"
+  ],
+  "bytes": 3143656608,
+  "sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+  "available_before_mib": 10097,
+  "swap_before_mib": 164,
+  "n_params": 4205751296,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 6407,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "within_limit": false,
+      "timed_out": true,
+      "seconds": 1800.0
+    },
+    "N2": {
+      "task": "humaneval_instruct",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 1,
+      "seconds": 17.7,
+      "within_limit": false
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 778.243961,
+    "tg128": 6.117717
+  },
+  "measured_at": "2026-12-05 03:29:45"
+}

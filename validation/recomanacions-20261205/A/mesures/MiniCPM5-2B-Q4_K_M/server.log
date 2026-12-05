@@ -1,0 +1,18 @@
+0.00.117.974 I srv  llama_server: initializing ...
+0.00.117.985 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.118.371 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.125.147 I srv    load_model: loading model 'C:\rec-models\MiniCPM5-2B-Q4_K_M.gguf'
+0.01.073.505 I cmn          init: llama threadpool init, n_threads = 6
+0.01.251.121 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.01.258.612 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.01.258.636 I srv  server_run_i: model loaded
+0.01.258.641 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.01.583.918 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.583.956 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.042.118 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  18.79 t/s, tg_3s =  18.98 t/s
+0.08.556.144 I slot print_timing: id  0 | task 0 | prompt eval time =     190.58 ms /     8 tokens (   23.82 ms per token,    41.98 tokens per second)
+0.08.556.153 I slot print_timing: id  0 | task 0 |        eval time =    6781.56 ms /   128 tokens (   53.40 ms per token,    18.73 tokens per second)
+0.08.556.154 I slot print_timing: id  0 | task 0 |       total time =    6972.15 ms /   136 tokens
+0.08.556.155 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.08.556.157 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.08.556.183 I slot      release: id  0 | task 0 | stop processing: n_tokens = 135, truncated = 0
