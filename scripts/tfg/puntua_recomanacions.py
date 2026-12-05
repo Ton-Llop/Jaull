@@ -70,10 +70,14 @@ def outcome(folder: Path, row: dict[str, str], need: str) -> Outcome:
               "aturat per RAM" if works_test["stopped_for_ram"] else
               "no carrega" if not works_test["loaded"] else
               "sense marge de VRAM" if margin is not None and margin < 1024 else "sense marge")
-    if result["works"] and not test.get("within_limit"):
-        reason = ("no acaba la prova en 30 min" if "returncode" not in test
+    works = result["works"]
+    if works and test.get("ram", {}).get("stopped_for_ram"):
+        # Preregistration, 4.3: below 1 GiB of free RAM the run stops and counts as not working.
+        works, reason, hits = False, "aturat per RAM a la prova de qualitat", None
+    elif works and not test.get("within_limit"):
+        reason = ("no acaba la prova en 30 min" if test.get("timed_out")
                   else f"la prova falla als {test['seconds'] / 60:.0f} min")
-    return Outcome(row["fitxer"], result["works"], reason, result.get("speed", {}).get("tg128"),
+    return Outcome(row["fitxer"], works, reason, result.get("speed", {}).get("tg128"),
                    hits, total, result.get("n_params"))
 
 

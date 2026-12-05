@@ -44,7 +44,7 @@ def main() -> None:
         for rec in report["recommendations"][:3]:
             quant = rec["artifact"]["quantization"]
             preview = rec["memory"]["runtime_recommendation"]["command_preview"]
-            ngl = re.search(r"--n-gpu-layers (\d+)", preview)
+            ngl = re.search(r"--n-gpu-layers (-?\d+)", preview)
             file, note = gguf_file(rec["repo_id"], quant)
             rows.append({"necessitat": need, "origen": "Jaull", "posicio": rec["rank"],
                          "model_recomanat": rec["repo_id"], "quantitzacio": quant,

@@ -1,0 +1,88 @@
+2026-12-05:04:10:24 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:04:10:24 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:04:10:37 INFO     [_cli.run:392] Selected Tasks: ['humaneval_instruct']
+2026-12-05:04:10:37 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-05:04:10:37 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-05:04:10:37 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-05:04:10:38 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-05:04:10:38 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-05:04:10:38 INFO     [models.api_models:197] Using tokenizer None
+2026-12-05:04:10:38 INFO     [evaluator:278] Using cache at validation\recomanacions-20261205\A\mesures\MiniCPM5-2B-Q4_K_M\quality-N2\cache_rank0.db
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\rec-venv\Scripts\lm_eval.exe\__main__.py", line 10, in <module>
+  File "C:\rec-venv\Lib\site-packages\lm_eval\__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\harness.py", line 60, in execute
+    args.func(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\run.py", line 395, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\evaluator.py", line 302, in simple_evaluate
+    loaded = task_manager.load(tasks)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\manager.py", line 208, in load
+    obj = self._load_spec(spec) if not isinstance(spec, (Task, Group)) else spec  # type:ignore[invalid-argument-type]
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\manager.py", line 154, in _load_spec
+    return self._factory.build(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_factory.py", line 61, in build
+    return self._build_task(entry, overrides)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_factory.py", line 67, in _build_task
+    cfg = self._load_full_config(entry, overrides)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_factory.py", line 261, in _load_full_config
+    cfg = deepcopy(load_yaml(entry.yaml_path, resolve_func=True))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_yaml_loader.py", line 185, in load_yaml
+    cfg = yaml.load(fh, Loader=loader_cls)  # noqa: S506
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\yaml\constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_yaml_loader.py", line 22, in ctor
+    return _import_func_in_yml(spec, base_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_yaml_loader.py", line 109, in _import_func_in_yml
+    module = _load_module_with_cache(rel)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\_yaml_loader.py", line 88, in _load_module_with_cache
+    spec.loader.exec_module(module)  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\humaneval\utils.py", line 10, in <module>
+    raise e
+  File "C:\rec-venv\Lib\site-packages\lm_eval\tasks\humaneval\utils.py", line 8, in <module>
+    results = compute_.compute(references=test_cases, predictions=candidates, k=[1])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\evaluate\module.py", line 467, in compute
+    output = self._compute(**inputs, **compute_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\.cache\huggingface\modules\evaluate_modules\metrics\evaluate-metric--code_eval\78d307ea938083398db7d9815f03ed661e9c15f60d77880ce007a8a02648f176\code_eval.py", line 162, in _compute
+    raise NotImplementedError("This metric is currently not supported on Windows.")
+NotImplementedError: This metric is currently not supported on Windows.

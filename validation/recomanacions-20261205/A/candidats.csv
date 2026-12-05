@@ -1,7 +1,23 @@
 necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,nota
-N1,Jaull,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q3_K_M,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q3_K_M.gguf,,llama-server --model Yi-1.5-6B-Chat-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N1,Jaull,2,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N1,Jaull,3,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q3_K_M,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q3_K_M.gguf,-1,llama-server --model Yi-1.5-6B-Chat-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,2,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,3,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,llmfit,1,amd/Llama-3.3-70B-Instruct-w4a16-llmcompressor-v0.11.0,Q2_K,bartowski/Llama-3.3-70B-Instruct-GGUF,Llama-3.3-70B-Instruct-Q2_K.gguf,-1,"quantització w4a16 de Llama-3.3-70B-Instruct (repositori no accessible); GGUF de bartowski del mateix model, 24.6 GiB; llmfit hi compta 11.3B paràmetres"
+N1,llmfit,2,r-karra/gemma-4-kjv-bible-instruct,Q6_K,,,,sense GGUF: repositori amb accés restringit i cap GGUF públic
+N1,llmfit,3,typhoon-ai/llama3.2-typhoon2-3b-instruct,Q8_0,mradermacher/llama3.2-typhoon2-3b-instruct-GGUF,llama3.2-typhoon2-3b-instruct.Q8_0.gguf,-1,repositori de l'ordre que dona el mateix llmfit (-ngl all)
+N2,llmfit,1,unsloth/Qwen2.5-Coder-3B-bnb-4bit,Q8_0,bartowski/Qwen2.5-Coder-3B-GGUF,Qwen2.5-Coder-3B-Q8_0.gguf,-1,"quantització bnb-4bit del model base (no instruct); unsloth no en té GGUF, es fa servir el de bartowski"
+N2,llmfit,2,ryzdfm/qwen2.5-coder-3b-claude_opus_4.6-distilled,Q8_0,,,,sense GGUF: només safetensors
+N2,llmfit,3,unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit,Q8_0,unsloth/Qwen2.5-Coder-3B-Instruct-GGUF,Qwen2.5-Coder-3B-Instruct-Q8_0.gguf,-1,quantització bnb-4bit; es fa servir el GGUF d'unsloth del mateix model
+N1,R1,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q3_K_M,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q3_K_M.gguf,-1,el de més paràmetres que hi cap sense offload segons Jaull (candidats_regles.py)
+N1,R2,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q3_K_M,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q3_K_M.gguf,-1,2.79 GiB x 1.2 = 3.34 <= 5.26 GiB lliures; el Qwen3-VL-8B (5.62) ja no hi passa
+N2,R1,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,el de més paràmetres que hi cap sense offload; els altres 4B tenen encaix desconegut
+N2,R2,1,XHToken/Spark-X2.6-4B-GGUF,Q4_K_M,XHToken/Spark-X2.6-4B-GGUF,Spark-X2.6-4B-Q4_K_M.gguf,-1,3.30 GiB x 1.2 = 3.96 <= 5.26 GiB; empat a 4B resolt pel fitxer més gran; el Bielik 4.5B Q8_0 (5.66) ja no hi passa
+N1,canirun.ai,1,Qwen 3.5 9B,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,-1,"5.1 GB a la llista, la mida d'un Q4_K_M (9B a 4.5 bits)"
+N1,canirun.ai,2,Qwen3-VL 8B,Q4_K_M,unsloth/Qwen3-VL-8B-Instruct-GGUF,Qwen3-VL-8B-Instruct-Q4_K_M.gguf,-1,"5.0 GB a la llista (Q4_K_M); la versió Instruct, en el GGUF d'unsloth"
+N1,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,-1,"repositori oficial (no n'hi ha de bartowski ni d'unsloth), com a la màquina C"
+N2,canirun.ai,1,Qwen 3.5 9B,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi
+N2,canirun.ai,2,Qwen3-VL 8B,Q4_K_M,unsloth/Qwen3-VL-8B-Instruct-GGUF,Qwen3-VL-8B-Instruct-Q4_K_M.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi
+N2,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi

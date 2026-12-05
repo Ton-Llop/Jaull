@@ -41,7 +41,9 @@ SWAP_GROWTH_MIB = 512
 QUALITY_LIMIT_S = 30 * 60
 PORT = 8091
 PROMPT = "Write a short paragraph about the sea."
-TASKS = {"N1": ("ifeval", 50), "N2": ("humaneval_instruct", 40)}
+TASKS = {"N1": ("ifeval", 50), "N2": ("humaneval_instruct_win", 40)}
+TASKS_DIR = Path(__file__).resolve().parent / "lm_eval_tasks"
+USER_PATH = re.compile(r"([A-Za-z]:)(\\\\|\\|/)Users\2(?!<user>)[^\\/\"'\s]+")
 PROJECTED = re.compile(r"projected to use (\d+) MiB of device memory vs\. (\d+) MiB")
 
 
@@ -99,6 +101,17 @@ class RamWatch:
         self.killed = False
         self.thread = threading.Thread(target=self._run, daemon=True)
 
+    def reset(self) -> None:
+        """Start a new phase (each quality test): minimum and page file from now, kill re-armed."""
+        self.min_available = psutil.virtual_memory().available / MIB
+        self.swap_start = self.swap_max = psutil.swap_memory().used / MIB
+        self.killed = False
+
+    def phase(self) -> dict:
+        return {"min_available_mib": round(self.min_available),
+                "swap_growth_mib": round(self.swap_max - self.swap_start),
+                "stopped_for_ram": self.killed}
+
     def _run(self) -> None:
         ticks = 0
         while not self.stop_event.wait(0.5):
@@ -134,9 +147,11 @@ def sha256(path: Path) -> str:
 
 
 def start_server(llama: Path, model: Path, ngl: int, log: Path) -> subprocess.Popen:
+    # --cache-ram 0: the prompt cache (8 GiB of RAM by default) only fills up with the quality
+    # test's unrelated prompts, until the 1 GiB guard stops a model that would otherwise run.
     command = [str(llama / "llama-server.exe"), "-m", str(model), "-c", str(CONTEXT),
                "-ngl", str(ngl), "-np", "1", "-lm", "none", "--jinja", "--reasoning-budget", "0",
-               "--host", "127.0.0.1", "--port", str(PORT)]
+               "--cache-ram", "0", "--host", "127.0.0.1", "--port", str(PORT)]
     handle = log.open("w", encoding="utf-8")
     return subprocess.Popen(command, stdout=handle, stderr=subprocess.STDOUT)
 
@@ -193,8 +208,10 @@ def quality(lm_eval: Path, need: str, out: Path, code_task: str,
                "num_concurrent=1,max_retries=3,tokenized_requests=False",
                "--tasks", task, "--limit", str(limit), "--apply_chat_template",
                "--gen_kwargs", "temperature=0,max_gen_toks=512",
-               "--output_path", str(out), "--log_samples", "--use_cache", str(out / "cache")]
-    env = dict(os.environ)
+               "--output_path", str(out), "--log_samples", "--use_cache", str(out / "cache"),
+               "--include_path", str(TASKS_DIR)]
+    # lm-eval prints its results table with "↑", which a cp1252 console cannot encode.
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     if need == "N2":
         command.append("--confirm_run_unsafe_code")
         env["HF_ALLOW_CODE_EVAL"] = "1"
@@ -206,12 +223,13 @@ def quality(lm_eval: Path, need: str, out: Path, code_task: str,
         try:
             if left <= 0:
                 raise subprocess.TimeoutExpired(command, 0)
-            run = subprocess.run(command, capture_output=True, text=True, env=env,
-                                 timeout=left, check=False)
+            run = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
+                                 env=env, timeout=left, check=False)
         except subprocess.TimeoutExpired:
             return {**result, "within_limit": False, "timed_out": True,
                     "seconds": round(time.monotonic() - started, 1)}
-        (out / f"lm_eval-{attempt}.log").write_text(run.stdout + run.stderr, encoding="utf-8")
+        (out / f"lm_eval-{attempt}.log").write_text(anonymize(run.stdout + run.stderr),
+                                                    encoding="utf-8")
         result |= {"returncode": run.returncode, "seconds": round(time.monotonic() - started, 1)}
         if run.returncode == 0:
             return {**result, "within_limit": True}
@@ -221,12 +239,26 @@ def quality(lm_eval: Path, need: str, out: Path, code_task: str,
         result["server_exit_codes"].append(exit_code)
 
 
+def anonymize(text: str) -> str:
+    """Replace the user name in any C:\\Users\\<name> path, also JSON-escaped or with slashes."""
+    return USER_PATH.sub(r"\1\2Users\2<user>", text)
+
+
+def anonymize_tree(folder: Path) -> None:
+    for path in folder.rglob("*"):
+        if path.suffix in {".json", ".jsonl", ".log"}:
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if anonymize(text) != text:
+                path.write_text(anonymize(text), encoding="utf-8")
+
+
 def bench(llama: Path, model: Path, ngl: int, out: Path) -> dict:
     threads = psutil.cpu_count(logical=False) or 1
     command = [str(llama / "llama-bench.exe"), "-m", str(model), "-p", "512", "-n", "128",
                "-r", "3", "-ngl", str(ngl), "-b", "512", "-ub", "512", "-fa", "off",
                "-ctk", "f16", "-ctv", "f16", "-t", str(threads), "-o", "json"]
-    run = subprocess.run(command, capture_output=True, text=True, check=False)
+    run = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
+                         check=False)
     (out / "llama-bench.json").write_text(run.stdout, encoding="utf-8")
     rows = json.loads(run.stdout) if run.returncode == 0 and run.stdout.strip() else []
     speeds = {("pp512" if r["n_prompt"] else "tg128"): r["avg_ts"] for r in rows}
@@ -236,6 +268,8 @@ def bench(llama: Path, model: Path, ngl: int, out: Path) -> dict:
 def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     ngl = c.ngl or 0
+    # Jaull writes -1 for "every layer"; llama-bench needs a number, so pass a large one.
+    layers = 999 if ngl < 0 else ngl
     model = Path(hf_hub_download(c.repo, c.file, local_dir=args.models_dir))
     result: dict = {"repo": c.repo, "file": c.file, "ngl": ngl, "origins": c.origins,
                     "bytes": model.stat().st_size, "sha256": sha256(model)}
@@ -247,17 +281,18 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
         raise SystemExit(f"Only {available:.0f} MiB of RAM available before {c.file}; the "
                          f"preregistration needs at least {args.min_free_gib} GiB. Close other "
                          "programs (browser, WSL) and run again: measured candidates are kept.")
-    if ngl > 0:
+    gpu = layers > 0
+    if gpu:
         vram = gpu_free_mib()
         result["vram_free_before_mib"] = vram
         if args.min_vram_free_mib and (vram is None or vram < args.min_vram_free_mib):
             raise SystemExit(f"Only {vram} MiB of VRAM free before {c.file}; the tools saw "
                              f"{args.min_vram_free_mib} MiB. Close other programs and run again.")
     log = out / "server.log"
-    server = start_server(args.llama_dir, model, ngl, log)
+    server = start_server(args.llama_dir, model, layers, log)
     works = False
     try:
-        with RamWatch(server.pid, gpu=ngl > 0) as watch:
+        with RamWatch(server.pid, gpu=gpu) as watch:
             loaded = wait_ready(server)
             tokens = 0
             if loaded and not watch.killed:
@@ -266,9 +301,9 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
                     tokens = generate()
                 except httpx.HTTPError as error:
                     result["generate_error"] = str(error)
-            device = projected(log) if ngl > 0 else None
+            device = projected(log) if gpu else None
             vram_ok = True
-            if ngl > 0:
+            if gpu:
                 margin = device["margin_mib"] if device else watch.min_vram_free
                 vram_ok = margin is not None and margin >= MARGIN_MIB
             result["works_test"] = {
@@ -285,10 +320,11 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
 
             def restart() -> int | None:
                 nonlocal server, restarts
-                if server.poll() is None:
+                if server.poll() is None or watch.killed:
+                    # Alive, or stopped by the RAM guard: the test ends there.
                     return None
                 exit_code, restarts = server.returncode, restarts + 1
-                server = start_server(args.llama_dir, model, ngl,
+                server = start_server(args.llama_dir, model, layers,
                                       out / f"server-restart-{restarts}.log")
                 watch.pid = server.pid
                 wait_ready(server)
@@ -297,15 +333,17 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
             if works:
                 result["quality"] = {}
                 for need in sorted(c.needs):
+                    watch.reset()
                     restart()
-                    result["quality"][need] = quality(args.lm_eval, need, out / f"quality-{need}",
-                                                      args.code_task, restart)
+                    folder = out / f"quality-{need}"
+                    test = quality(args.lm_eval, need, folder, args.code_task, restart)
+                    result["quality"][need] = {**test, "ram": watch.phase()}
     finally:
         if server.poll() is None:
             kill(server.pid)
             server.wait(timeout=10)
     if works:
-        result["speed"] = bench(args.llama_dir, model, ngl, out)
+        result["speed"] = bench(args.llama_dir, model, layers, out)
     if not args.keep_models:
         model.unlink()
     return result
@@ -318,8 +356,8 @@ def main() -> None:
     parser.add_argument("--lm-eval", type=Path, required=True)
     parser.add_argument("--models-dir", type=Path, required=True)
     parser.add_argument("--keep-models", action="store_true")
-    parser.add_argument("--code-task", default="humaneval_instruct",
-                        help="humaneval if this lm-evaluation-harness has no humaneval_instruct")
+    parser.add_argument("--code-task", default="humaneval_instruct_win",
+                        help="humaneval_instruct where code_eval runs (not on Windows)")
     parser.add_argument("--min-free-gib", type=float, default=7.3,
                         help="RAM the tools saw when recommending (machine C: 7.34 GiB)")
     parser.add_argument("--min-vram-free-mib", type=int, default=0,
@@ -334,6 +372,7 @@ def main() -> None:
         result = measure(c, args, out)
         result["measured_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
         (out / "resultat.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        anonymize_tree(out)
         print(f"   works={result['works']} speed={result.get('speed')} "
               f"quality={result.get('quality')}", flush=True)
     sys.exit(0)

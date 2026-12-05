@@ -30,14 +30,26 @@ preregistre ja comitejat (`aae6fbf`) i abans de descarregar o mesurar cap model.
 5. **Fitxer de cada recomanació sense fitxer.** Repositori GGUF de bartowski o d'unsloth quan n'hi ha; si no, el
    repositori oficial o l'únic GGUF públic del model, i ho diu la columna `nota`.
 
-## Aclariment fet durant la mesura
+## Aclariments fets durant la mesura
 
-6. **El servidor es tanca sol durant la prova de qualitat.** Amb el Qwen3.5-9B (prompt 14 de 50, als 20 min) i el
-   DeepSeek…heretic (prompt 26 de 50, als 24 min), `llama-server` es va tancar sense cap error al registre, sense
-   aturada per RAM (mínim lliure de 2.982 i 3.367 MiB) i sense cap entrada al registre de Windows. A partir d'aquí, si el
-   servidor cau, l'script el torna a arrencar i lm-eval continua on era amb la seva memòria cau (`--use_cache`). El
-   límit continua sent de 30 minuts **en total**, comptant tots els intents (fins a tres), i es desa el codi de sortida
-   del servidor. Les dues mesures anteriors són a `mesures-invalides/` i es tornen a fer.
+6. **El servidor s'aturava a la prova de qualitat per la guàrdia de RAM.** Amb el Qwen3.5-9B (prompt 14 de 50, als
+   20 min) i el DeepSeek…heretic (prompt 26 de 50, als 24 min), `llama-server` es va tancar sense cap error al seu
+   registre. Primer es va pensar que es tancava sol, perquè `stopped_for_ram` deia `false`, però aquella dada es desava
+   abans de començar la prova de qualitat. La segona nit el servidor va sortir amb el codi 1, que és el de `taskkill /F`,
+   i l'únic que fa `taskkill` durant la prova és la guàrdia d'1 GiB de RAM lliure. La causa més probable és la memòria
+   cau de prompts de `llama-server` (fins a 8 GiB de RAM per defecte), que creix amb cada prompt de l'IFEval.
+   Canvis a partir d'aquí:
+   - la memòria cau de prompts es desactiva (`--cache-ram 0`) a totes les mesures;
+   - la RAM es controla per separat a cada prova de qualitat (`quality.<N>.ram`);
+   - si la guàrdia atura el servidor, la prova s'acaba i el cas compta com que no funciona (preregistre, 4.3);
+   - si el servidor cau per una altra raó, es torna a arrencar i lm-eval continua on era (`--use_cache`), dins dels
+     mateixos 30 minuts en total i amb tres intents com a màxim.
+
+   Les mesures anteriors són a `mesures-invalides/` i es tornen a fer.
+7. **Reinici de Windows Update.** La segona nit, Windows Update va reiniciar el portàtil a les 3:14, enmig de la prova del
+   DeepSeek…heretic. Aquell candidat es torna a mesurar des de zero.
+8. **HumanEval a Windows.** La mètrica `code_eval` de `evaluate` no funciona a Windows. Es fa servir
+   `humaneval_instruct_win` (`scripts/tfg/lm_eval_tasks/`), igual que a les màquines A i B.
 
 ## Primera lectura (sense mesures)
 

@@ -1,0 +1,34 @@
+# humaneval_instruct from lm-evaluation-harness 0.4.13, with the same prompts and pass@1, scored in
+# a separate Python process because the `code_eval` metric refuses to run on Windows. The filter
+# reads the code block of a chat answer (humaneval_win.chat_program).
+task: humaneval_instruct_win
+dataset_path: openai/openai_humaneval
+unsafe_code: true
+output_type: generate_until
+test_split: test
+doc_to_text: "Write a solution to the following problem and make sure that it passes the tests:\n```python\n{{ prompt }}\n```\n"
+gen_prefix: "Here is the completed function:\n```python\n{{ prompt }}\n"
+doc_to_target: "{{test}}\ncheck({{entry_point}})"
+metric_list:
+  - metric: !function humaneval_win.pass_at_k
+    aggregation: mean
+    higher_is_better: true
+    k: [1]
+generation_kwargs:
+  until:
+    - "\nclass"
+    - "\ndef"
+    - "\n#"
+    - "\nif"
+    - "\nprint"
+  max_gen_toks: 1024
+  do_sample: false
+repeats: 1
+num_fewshot: 0
+filter_list:
+  - name: "create_test"
+    filter:
+      - function: "custom"
+        filter_fn: !function humaneval_win.build_predictions_chat
+metadata:
+  version: 4.0

@@ -87,6 +87,6 @@ Traceback (most recent call last):
   File "C:\lm-eval-venv\Lib\site-packages\evaluate\module.py", line 467, in compute
     output = self._compute(**inputs, **compute_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Antoni\.cache\huggingface\modules\evaluate_modules\metrics\evaluate-metric--code_eval\78d307ea938083398db7d9815f03ed661e9c15f60d77880ce007a8a02648f176\code_eval.py", line 162, in _compute
+  File "C:\Users\<user>\.cache\huggingface\modules\evaluate_modules\metrics\evaluate-metric--code_eval\78d307ea938083398db7d9815f03ed661e9c15f60d77880ce007a8a02648f176\code_eval.py", line 162, in _compute
     raise NotImplementedError("This metric is currently not supported on Windows.")
 NotImplementedError: This metric is currently not supported on Windows.

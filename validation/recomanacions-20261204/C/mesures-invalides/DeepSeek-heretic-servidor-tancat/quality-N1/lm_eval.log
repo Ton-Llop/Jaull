@@ -64,11 +64,11 @@ Traceback (most recent call last):
     conn.request(
   File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 567, in request
     self.endheaders()
-  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1322, in endheaders
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1322, in endheaders
     self._send_output(message_body, encode_chunked=encode_chunked)
-  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1081, in _send_output
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1081, in _send_output
     self.send(msg)
-  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1025, in send
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1025, in send
     self.connect()
   File "C:\lm-eval-venv\Lib\site-packages\urllib3\connection.py", line 398, in connect
     self.sock = self._new_conn()
@@ -133,10 +133,10 @@ Traceback (most recent call last):
   File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 216, in reraise
     raise self.last_attempt.result()
           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
     return self.__get_result()
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
     raise self._exception
   File "C:\lm-eval-venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
     result = fn(*args, **kwargs)

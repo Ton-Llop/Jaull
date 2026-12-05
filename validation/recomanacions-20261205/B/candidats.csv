@@ -1,7 +1,23 @@
 necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,nota
-N1,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q3_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf,,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N1,Jaull,2,Qwen/Qwen2.5-7B-Instruct-GGUF,Q3_K_M,Qwen/Qwen2.5-7B-Instruct-GGUF,qwen2.5-7b-instruct-q3_k_m.gguf,,llama-server --model Qwen2.5-7B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N1,Jaull,3,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,,llama-server --model Qwen3.5-9B-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q3_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf,,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,2,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,Q3_K_M,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,qwen2.5-coder-7b-instruct-q3_k_m.gguf,,llama-server --model Qwen2.5-Coder-7B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
-N2,Jaull,3,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,,llama-server --model Qwen3.5-9B-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q3_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf,-1,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,2,Qwen/Qwen2.5-7B-Instruct-GGUF,Q3_K_M,Qwen/Qwen2.5-7B-Instruct-GGUF,qwen2.5-7b-instruct-q3_k_m.gguf,-1,llama-server --model Qwen2.5-7B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,Jaull,3,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,llama-server --model Qwen3.5-9B-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q3_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf,-1,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,2,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,Q3_K_M,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,qwen2.5-coder-7b-instruct-q3_k_m.gguf,-1,llama-server --model Qwen2.5-Coder-7B-Instruct-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N2,Jaull,3,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,llama-server --model Qwen3.5-9B-GGUF.Q3_K_M.gguf --ctx-size 4096 --n-gpu-layers -1
+N1,llmfit,1,mlx-community/Qwen2.5-14B-Instruct-1M-bf16,Q2_K,bartowski/Qwen2.5-14B-Instruct-1M-GGUF,Qwen2.5-14B-Instruct-1M-Q2_K.gguf,-1,pesos MLX en bfloat16; es fa servir el GGUF de bartowski del mateix model
+N1,llmfit,2,nico248000000000/Qwen2.5-14B-Instruct-cyber,Q2_K,,,,sense GGUF Q2_K: l'únic GGUF públic del model només té BF16 i Q4_K_M (8.4 GiB)
+N1,llmfit,3,mlx-community/Qwen2.5-14B-Instruct-4bit,Q2_K,bartowski/Qwen2.5-14B-Instruct-GGUF,Qwen2.5-14B-Instruct-Q2_K.gguf,-1,pesos MLX de 4 bits; es fa servir el GGUF de bartowski del mateix model
+N2,llmfit,1,Qwen/Qwen2.5-Coder-3B-Instruct,Q8_0,unsloth/Qwen2.5-Coder-3B-Instruct-GGUF,Qwen2.5-Coder-3B-Instruct-Q8_0.gguf,-1,repositori de l'ordre que dona el mateix llmfit (-ngl all)
+N2,llmfit,2,unsloth/Qwen2.5-Coder-3B-bnb-4bit,Q8_0,bartowski/Qwen2.5-Coder-3B-GGUF,Qwen2.5-Coder-3B-Q8_0.gguf,-1,"quantització bnb-4bit del model base (no instruct); unsloth no en té GGUF, es fa servir el de bartowski"
+N2,llmfit,3,ryzdfm/qwen2.5-coder-3b-claude_opus_4.6-distilled,Q8_0,,,,sense GGUF: només safetensors
+N1,R1,1,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,el de més paràmetres que hi cap sense offload; empat a 9B (IQ2_M) resolt pel fitxer més gran
+N1,R2,1,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,4.35 GiB x 1.2 = 5.22 <= 6.35 GiB lliures; l'Ornith-9B Q5_K_M (7.42) ja no hi passa
+N2,R1,1,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,el de més paràmetres que hi cap sense offload; empat a 9B (IQ2_M) resolt pel fitxer més gran
+N2,R2,1,unsloth/Qwen3.5-9B-GGUF,Q3_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q3_K_M.gguf,-1,4.35 GiB x 1.2 = 5.22 <= 6.35 GiB lliures; l'Ornith-9B Q5_K_M (7.42) ja no hi passa
+N1,canirun.ai,1,Qwen 3.5 9B,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,-1,"5.1 GB a la llista, la mida d'un Q4_K_M (9B a 4.5 bits)"
+N1,canirun.ai,2,Qwen3-VL 8B,Q4_K_M,unsloth/Qwen3-VL-8B-Instruct-GGUF,Qwen3-VL-8B-Instruct-Q4_K_M.gguf,-1,"5.0 GB a la llista (Q4_K_M); la versió Instruct, en el GGUF d'unsloth"
+N1,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,-1,"repositori oficial (no n'hi ha de bartowski ni d'unsloth), com a la màquina C"
+N2,canirun.ai,1,Qwen 3.5 9B,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi
+N2,canirun.ai,2,Qwen3-VL 8B,Q4_K_M,unsloth/Qwen3-VL-8B-Instruct-GGUF,Qwen3-VL-8B-Instruct-Q4_K_M.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi
+N2,canirun.ai,3,Bonsai 27B,Q1_0,prism-ml/Bonsai-27B-gguf,Bonsai-27B-Q1_0.gguf,-1,la mateixa llista que N1: canirun.ai no separa xat i codi
