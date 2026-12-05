@@ -1,0 +1,39 @@
+{
+  "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+  "file": "qwen2.5-coder-7b-instruct-q3_k_m.gguf",
+  "ngl": 0,
+  "origins": [
+    "N2 Jaull 2"
+  ],
+  "bytes": 3808391104,
+  "sha256": "ff5c64615cf8a44651d208e9d8da1f753feefc21605e6c1ee67957aa77257c3c",
+  "available_before_mib": 20571,
+  "swap_before_mib": 126,
+  "n_params": 7615616512,
+  "works_test": {
+    "loaded": true,
+    "tokens": 107,
+    "min_available_mib": 15862,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 1,
+      "seconds": 26.6,
+      "within_limit": false
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 1004.628371,
+    "tg128": 11.127553
+  },
+  "measured_at": "2026-12-05 03:50:32"
+}

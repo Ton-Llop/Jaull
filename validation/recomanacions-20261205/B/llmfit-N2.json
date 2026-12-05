@@ -1,0 +1,233 @@
+﻿{
+  "models": [
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 32768,
+      "disk_size_gb": 3.24,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 48.5,
+      "fit_label": "Perfect",
+      "fit_level": "Perfect",
+      "gguf_sources": [
+        {
+          "provider": "unsloth",
+          "repo": "unsloth/Qwen2.5-Coder-3B-Instruct-GGUF"
+        },
+        {
+          "provider": "bartowski",
+          "repo": "bartowski/Qwen2.5-Coder-3B-Instruct-GGUF"
+        },
+        {
+          "provider": "mradermacher",
+          "repo": "mradermacher/Qwen2.5-Coder-3B-Instruct-GGUF"
+        }
+      ],
+      "installed": false,
+      "is_moe": false,
+      "license": "qwen-research",
+      "llamacpp_command": "llama-cli -hf unsloth/Qwen2.5-Coder-3B-Instruct-GGUF:Q8_0 -ngl all -c 8192 -cnv",
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 4.02,
+      "moe_offloaded_gb": null,
+      "name": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 48.5 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "3.1B",
+      "params_b": 3.09,
+      "provider": "Alibaba",
+      "release_date": "2024-11-06",
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 86.9,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 73.7,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2
+      ],
+      "total_memory_gb": 4.02,
+      "usable_context": 32768,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 50.3,
+      "verify_command": "llama-bench -m <path-to-Q8_0-gguf> -ngl 99 -p 512 -n 128"
+    },
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 32768,
+      "disk_size_gb": 3.33,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 47.1,
+      "fit_label": "Perfect",
+      "fit_level": "Perfect",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": null,
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 4.11,
+      "moe_offloaded_gb": null,
+      "name": "unsloth/Qwen2.5-Coder-3B-bnb-4bit",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 47.1 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "3.2B",
+      "params_b": 3.17,
+      "provider": "unsloth",
+      "release_date": null,
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 86.9,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 73.7,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2
+      ],
+      "total_memory_gb": 4.11,
+      "usable_context": 32768,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 51.4,
+      "verify_command": "llama-bench -m <path-to-Q8_0-gguf> -ngl 99 -p 512 -n 128"
+    },
+    {
+      "best_quant": "Q8_0",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Coding",
+      "context_length": 32768,
+      "disk_size_gb": 3.24,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 48.5,
+      "fit_label": "Perfect",
+      "fit_level": "Perfect",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": null,
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 4.02,
+      "moe_offloaded_gb": null,
+      "name": "ryzdfm/qwen2.5-coder-3b-claude_opus_4.6-distilled",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q8_0 (model default: Q4_K_M)",
+        "Baseline estimated speed: 48.5 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "3.1B",
+      "params_b": 3.09,
+      "provider": "ryzdfm",
+      "release_date": null,
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 86.9,
+      "score_components": {
+        "context": 100.0,
+        "fit": 100.0,
+        "quality": 73.7,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2
+      ],
+      "total_memory_gb": 4.02,
+      "usable_context": 32768,
+      "use_case": "Code generation and completion",
+      "utilization_pct": 50.3,
+      "verify_command": "llama-bench -m <path-to-Q8_0-gguf> -ngl 99 -p 512 -n 128"
+    }
+  ],
+  "system": {
+    "available_ram_gb": 19.25,
+    "backend": "CUDA",
+    "cpu_cores": 16,
+    "cpu_name": "AMD Ryzen 7 5800X 8-Core Processor",
+    "gpu_available_gb": null,
+    "gpu_count": 1,
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_vram_gb": 8.0,
+    "gpus": [
+      {
+        "backend": "CUDA",
+        "count": 1,
+        "memory_bandwidth_gbps": 272.0,
+        "name": "NVIDIA GeForce RTX 4060",
+        "unified_memory": false,
+        "vram_gb": 8.0
+      }
+    ],
+    "has_gpu": true,
+    "total_ram_gb": 31.93,
+    "unified_memory": false
+  }
+}

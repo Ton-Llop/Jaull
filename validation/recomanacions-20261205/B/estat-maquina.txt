@@ -1,0 +1,22 @@
+﻿# Màquina B, abans de recollir les recomanacions
+data: 2026-12-05 00:51:08
+sistema: Microsoft Windows 11 Home 10.0.26300
+cpu: AMD Ryzen 7 5800X 8-Core Processor (8 nuclis, 16 fils)
+ram_total_mib: 32694
+ram_lliure_mib: 19486
+gpu (nom, controlador, total MiB, lliure MiB): NVIDIA GeForce RTX 4060, 616.92, 8188 MiB, 6500 MiB
+JAULL_GPU_MEMORY_GIB: (no definida)
+
+processos amb més memòria (MiB):
+  PhoneExperienceHost               626
+  Discord                           411
+  claude                            407
+  explorer                          394
+  ChatGPT                           366
+  ChatGPT                           361
+  aswEngSrv                         313
+  steamwebhelper                    294
+  steam                             285
+  claude                            256
+  CrossDeviceService                253
+  Malwarebytes                      242

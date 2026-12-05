@@ -1,0 +1,223 @@
+﻿{
+  "models": [
+    {
+      "best_quant": "Q2_K",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Chat",
+      "context_length": 4096,
+      "disk_size_gb": 5.46,
+      "effective_context_length": 4096,
+      "estimate_basis": {
+        "assumed_context": 4096,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 40.5,
+      "fit_label": "Good",
+      "fit_level": "Good",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": "apache-2.0",
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 6.45,
+      "moe_offloaded_gb": null,
+      "name": "mlx-community/Qwen2.5-14B-Instruct-1M-bf16",
+      "notes": [
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q2_K (model default: Q4_K_M)",
+        "Baseline estimated speed: 40.5 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "14.8B",
+      "params_b": 14.77,
+      "provider": "mlx-community",
+      "release_date": null,
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 88.6,
+      "score_components": {
+        "context": 100.0,
+        "fit": 86.8,
+        "quality": 76.5,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "total_memory_gb": 6.45,
+      "usable_context": 4096,
+      "use_case": "Instruction following, chat",
+      "utilization_pct": 80.7,
+      "verify_command": "llama-bench -m <path-to-Q2_K-gguf> -ngl 99 -p 512 -n 128"
+    },
+    {
+      "best_quant": "Q2_K",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Chat",
+      "context_length": 4096,
+      "disk_size_gb": 5.46,
+      "effective_context_length": 4096,
+      "estimate_basis": {
+        "assumed_context": 4096,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 40.5,
+      "fit_label": "Good",
+      "fit_level": "Good",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": null,
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 6.45,
+      "moe_offloaded_gb": null,
+      "name": "nico248000000000/Qwen2.5-14B-Instruct-cyber",
+      "notes": [
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q2_K (model default: Q4_K_M)",
+        "Baseline estimated speed: 40.5 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "14.8B",
+      "params_b": 14.77,
+      "provider": "nico248000000000",
+      "release_date": null,
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 88.6,
+      "score_components": {
+        "context": 100.0,
+        "fit": 86.8,
+        "quality": 76.5,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "total_memory_gb": 6.45,
+      "usable_context": 4096,
+      "use_case": "Instruction following, chat",
+      "utilization_pct": 80.7,
+      "verify_command": "llama-bench -m <path-to-Q2_K-gguf> -ngl 99 -p 512 -n 128"
+    },
+    {
+      "best_quant": "Q2_K",
+      "capabilities": [
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "tool_use"
+      ],
+      "category": "Chat",
+      "context_length": 32768,
+      "disk_size_gb": 4.66,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 272.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimated_tps": 47.5,
+      "fit_label": "Marginal",
+      "fit_level": "Marginal",
+      "gguf_sources": [],
+      "installed": false,
+      "is_moe": false,
+      "license": "apache-2.0",
+      "measured_tps": null,
+      "memory_available_gb": 8.0,
+      "memory_required_gb": 6.66,
+      "moe_offloaded_gb": null,
+      "name": "mlx-community/Qwen2.5-14B-Instruct-4bit",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 32768; use --max-context to override)",
+        "GPU: model loaded into VRAM",
+        "Best quantization for hardware: Q2_K (model default: Q4_K_M)",
+        "Baseline estimated speed: 47.5 tok/s"
+      ],
+      "ollama_name": null,
+      "parameter_count": "12.6B",
+      "params_b": 12.61,
+      "provider": "mlx-community",
+      "release_date": null,
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 87.6,
+      "score_components": {
+        "context": 100.0,
+        "fit": 80.0,
+        "quality": 76.5,
+        "speed": 100.0
+      },
+      "supports_tp": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "total_memory_gb": 6.66,
+      "usable_context": 15464,
+      "use_case": "Instruction following, chat",
+      "utilization_pct": 83.3,
+      "verify_command": "llama-bench -m <path-to-Q2_K-gguf> -ngl 99 -p 512 -n 128"
+    }
+  ],
+  "system": {
+    "available_ram_gb": 19.22,
+    "backend": "CUDA",
+    "cpu_cores": 16,
+    "cpu_name": "AMD Ryzen 7 5800X 8-Core Processor",
+    "gpu_available_gb": null,
+    "gpu_count": 1,
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_vram_gb": 8.0,
+    "gpus": [
+      {
+        "backend": "CUDA",
+        "count": 1,
+        "memory_bandwidth_gbps": 272.0,
+        "name": "NVIDIA GeForce RTX 4060",
+        "unified_memory": false,
+        "vram_gb": 8.0
+      }
+    ],
+    "has_gpu": true,
+    "total_ram_gb": 31.93,
+    "unified_memory": false
+  }
+}

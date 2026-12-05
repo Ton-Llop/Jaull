@@ -1,0 +1,96 @@
+local-chat-completions ({'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}), gen_kwargs: ({'temperature': 0, 'max_gen_toks': 512}), limit: 50.0, num_fewshot: None, batch_size: 1
+2026-12-05:03:03:35 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:03:03:35 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:03:03:57 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-05:03:03:57 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-05:03:03:57 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-05:03:03:57 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-05:03:03:57 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-05:03:03:57 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-05:03:03:57 INFO     [models.api_models:197] Using tokenizer None
+2026-12-05:03:03:57 INFO     [evaluator:278] Using cache at validation\recomanacions-20261205\B\mesures\Qwen3.5-9B-Q3_K_M\quality-N1\cache_rank0.db
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-05:03:04:01 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-05:03:04:01 INFO     [evaluator_utils:506] Task: ifeval (ifeval\ifeval.yaml)
+2026-12-05:03:04:01 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0, 'max_gen_toks': 512}
+2026-12-05:03:04:01 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+
+  0%|          | 0/50 [00:00<?, ?it/s]
+100%|##########| 50/50 [00:00<?, ?it/s]
+2026-12-05:03:04:01 INFO     [evaluator:589] Running generate_until requests
+2026-12-05:03:04:01 INFO     [api.model:305] Loading 'generate_until' responses from cache 'validation\recomanacions-20261205\B\mesures\Qwen3.5-9B-Q3_K_M\quality-N1\cache_rank0.db' where possible...
+
+Checking cached requests:   0%|          | 0/50 [00:00<?, ?it/s]
+Checking cached requests: 100%|##########| 50/50 [00:00<00:00, 1049.68it/s]
+2026-12-05:03:04:01 INFO     [api.model:329] Cached requests: 0, Requests remaining: 50
+2026-12-05:03:04:01 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+
+Requesting API:   0%|          | 0/50 [00:00<?, ?it/s]2026-12-05:03:04:01 WARNING  [models.api_models:375] Cannot determine EOS string to pass to stop sequence. Manually set by passing `eos_string` to model_args.
+
+Requesting API:   2%|2         | 1/50 [01:13<1:00:03, 73.54s/it]
+Requesting API:   4%|4         | 2/50 [01:28<31:20, 39.18s/it]  
+Requesting API:   6%|6         | 3/50 [02:42<43:00, 54.91s/it]
+Requesting API:   8%|8         | 4/50 [03:09<33:38, 43.88s/it]
+Requesting API:  10%|#         | 5/50 [03:11<21:33, 28.75s/it]
+Requesting API:  12%|#2        | 6/50 [03:23<16:54, 23.05s/it]
+Requesting API:  14%|#4        | 7/50 [04:07<21:26, 29.93s/it]
+Requesting API:  16%|#6        | 8/50 [04:29<19:13, 27.46s/it]
+Requesting API:  18%|#8        | 9/50 [04:42<15:41, 22.97s/it]
+Requesting API:  20%|##        | 10/50 [05:56<25:50, 38.76s/it]
+Requesting API:  22%|##2       | 11/50 [07:11<32:22, 49.80s/it]
+Requesting API:  24%|##4       | 12/50 [07:42<27:58, 44.16s/it]
+Requesting API:  26%|##6       | 13/50 [08:26<27:14, 44.18s/it]
+Requesting API:  28%|##8       | 14/50 [09:40<31:53, 53.16s/it]
+Requesting API:  30%|###       | 15/50 [10:23<29:09, 49.99s/it]
+Requesting API:  32%|###2      | 16/50 [10:36<21:57, 38.75s/it]
+Requesting API:  34%|###4      | 17/50 [10:38<15:13, 27.67s/it]
+Requesting API:  36%|###6      | 18/50 [10:42<11:05, 20.79s/it]
+Requesting API:  38%|###8      | 19/50 [10:48<08:19, 16.11s/it]
+Requesting API:  40%|####      | 20/50 [10:50<06:04, 12.15s/it]
+Requesting API:  42%|####2     | 21/50 [11:17<08:01, 16.60s/it]
+Requesting API:  44%|####4     | 22/50 [11:28<06:57, 14.91s/it]
+Requesting API:  46%|####6     | 23/50 [11:49<07:27, 16.57s/it]
+Requesting API:  48%|####8     | 24/50 [11:56<05:57, 13.76s/it]
+Requesting API:  50%|#####     | 25/50 [13:11<13:20, 32.01s/it]
+Requesting API:  52%|#####2    | 26/50 [13:42<12:46, 31.95s/it]
+Requesting API:  54%|#####4    | 27/50 [13:55<10:03, 26.22s/it]
+Requesting API:  56%|#####6    | 28/50 [14:08<08:09, 22.27s/it]
+Requesting API:  58%|#####8    | 29/50 [14:20<06:38, 18.97s/it]
+Requesting API:  60%|######    | 30/50 [14:32<05:37, 16.85s/it]
+Requesting API:  62%|######2   | 31/50 [14:43<04:51, 15.32s/it]
+Requesting API:  64%|######4   | 32/50 [15:57<09:52, 32.93s/it]
+Requesting API:  66%|######6   | 33/50 [16:03<07:03, 24.91s/it]
+Requesting API:  68%|######8   | 34/50 [16:15<05:34, 20.91s/it]
+Requesting API:  70%|#######   | 35/50 [16:47<06:02, 24.18s/it]
+Requesting API:  72%|#######2  | 36/50 [16:52<04:17, 18.37s/it]
+Requesting API:  74%|#######4  | 37/50 [17:37<05:44, 26.51s/it]
+Requesting API:  76%|#######6  | 38/50 [18:51<08:08, 40.74s/it]
+Requesting API:  78%|#######8  | 39/50 [19:10<06:16, 34.26s/it]
+Requesting API:  80%|########  | 40/50 [20:24<07:41, 46.14s/it]
+Requesting API:  82%|########2 | 41/50 [21:13<07:02, 46.97s/it]
+Requesting API:  84%|########4 | 42/50 [21:49<05:50, 43.80s/it]
+Requesting API:  86%|########6 | 43/50 [22:11<04:19, 37.04s/it]
+Requesting API:  88%|########8 | 44/50 [22:53<03:52, 38.68s/it]
+Requesting API:  90%|######### | 45/50 [23:32<03:12, 38.59s/it]
+Requesting API:  92%|#########2| 46/50 [23:38<01:55, 28.83s/it]
+Requesting API:  94%|#########3| 47/50 [24:03<01:23, 27.73s/it]
+Requesting API:  96%|#########6| 48/50 [25:17<01:23, 41.63s/it]
+Requesting API:  98%|#########8| 49/50 [26:31<00:51, 51.35s/it]
+Requesting API: 100%|##########| 50/50 [27:45<00:00, 58.17s/it]
+Requesting API: 100%|##########| 50/50 [27:45<00:00, 33.31s/it]
+2026-12-05:03:31:47 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-12-05:03:31:47 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to validation\recomanacions-20261205\B\mesures\Qwen3.5-9B-Q3_K_M\quality-N1\candidate/*.jsonl
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\rec-venv\Scripts\lm_eval.exe\__main__.py", line 10, in <module>
+  File "C:\rec-venv\Lib\site-packages\lm_eval\__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\harness.py", line 60, in execute
+    args.func(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\run.py", line 489, in _execute
+    print(make_table(results))
+  File "C:\Users\PC\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2191' in position 210: character maps to <undefined>
