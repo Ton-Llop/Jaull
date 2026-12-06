@@ -1,0 +1,58 @@
+{
+  "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+  "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 canirun.ai 2",
+    "N2 canirun.ai 2"
+  ],
+  "bytes": 532517120,
+  "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+  "available_before_mib": 9300,
+  "swap_before_mib": 341,
+  "n_params": 752393024,
+  "works_test": {
+    "loaded": true,
+    "tokens": 98,
+    "min_available_mib": 8563,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 463.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 8263,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 166.6,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 8394,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 304.552572,
+    "tg128": 38.942283
+  },
+  "measured_at": "2026-12-05 15:27:51"
+}

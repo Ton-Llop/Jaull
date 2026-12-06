@@ -1,0 +1,24 @@
+{
+  "repo": "bartowski/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+  "file": "Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 canirun.ai 1",
+    "N2 canirun.ai 1"
+  ],
+  "bytes": 8819358432,
+  "sha256": "7adfc5bc1f8bf180db6e94c9d207600aadbe7b9368314b8533d6c4df1d7b8fea",
+  "available_before_mib": 9327,
+  "swap_before_mib": 341,
+  "works_test": {
+    "loaded": false,
+    "tokens": 0,
+    "min_available_mib": 930,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": true,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": false,
+  "measured_at": "2026-12-05 15:15:15"
+}

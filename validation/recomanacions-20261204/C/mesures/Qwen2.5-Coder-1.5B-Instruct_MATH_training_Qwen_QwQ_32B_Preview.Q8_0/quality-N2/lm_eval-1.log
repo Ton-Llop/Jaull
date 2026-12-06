@@ -1,0 +1,76 @@
+local-chat-completions ({'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}), gen_kwargs: ({'temperature': 0, 'max_gen_toks': 512}), limit: 40.0, num_fewshot: None, batch_size: 1
+|        Tasks         |Version|  Filter   |n-shot|Metric|   |Value|   |Stderr|
+|----------------------|------:|-----------|-----:|------|---|----:|---|-----:|
+|humaneval_instruct_win|      4|create_test|     0|pass@1|↑  | 0.85|±  |0.0572|
+
+2026-12-05:20:23:56 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:20:23:56 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:20:24:14 INFO     [_cli.run:391] Including path: C:\Users\<user>\Desktop\Jaull\scripts\tfg\lm_eval_tasks
+2026-12-05:20:24:14 INFO     [_cli.run:392] Selected Tasks: ['humaneval_instruct_win']
+2026-12-05:20:24:14 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-05:20:24:14 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-05:20:24:14 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-05:20:24:14 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-05:20:24:14 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-05:20:24:14 INFO     [models.api_models:197] Using tokenizer None
+2026-12-05:20:24:14 INFO     [evaluator:278] Using cache at validation\recomanacions-20261204\C\mesures\Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview.Q8_0\quality-N2\cache_rank0.db
+2026-12-05:20:24:17 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-05:20:24:17 INFO     [evaluator_utils:506] Task: humaneval_instruct_win (C:\Users\<user>\Desktop\Jaull\scripts\tfg\lm_eval_tasks\humaneval_instruct_win.yaml)
+2026-12-05:20:24:17 INFO     [evaluator:314] humaneval_instruct_win: Using gen_kwargs: {'until': ['\nclass', '\ndef', '\n#', '\nif', '\nprint'], 'max_gen_toks': 512, 'do_sample': False, 'temperature': 0}
+2026-12-05:20:24:17 INFO     [api.task:312] Building contexts for humaneval_instruct_win on rank 0...
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+100%|██████████| 40/40 [00:00<00:00, 976.32it/s]
+2026-12-05:20:24:17 INFO     [evaluator:589] Running generate_until requests
+2026-12-05:20:24:17 INFO     [api.model:305] Loading 'generate_until' responses from cache 'validation\recomanacions-20261204\C\mesures\Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview.Q8_0\quality-N2\cache_rank0.db' where possible...
+
+Checking cached requests:   0%|          | 0/40 [00:00<?, ?it/s]
+Checking cached requests: 100%|██████████| 40/40 [00:00<00:00, 3184.74it/s]
+2026-12-05:20:24:17 INFO     [api.model:329] Cached requests: 0, Requests remaining: 40
+2026-12-05:20:24:17 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+
+Requesting API:   0%|          | 0/40 [00:00<?, ?it/s]2026-12-05:20:24:17 WARNING  [models.api_models:375] Cannot determine EOS string to pass to stop sequence. Manually set by passing `eos_string` to model_args.
+
+Requesting API:   2%|▎         | 1/40 [00:15<09:59, 15.38s/it]
+Requesting API:   5%|▌         | 2/40 [00:28<08:46, 13.86s/it]
+Requesting API:   8%|▊         | 3/40 [00:34<06:30, 10.56s/it]
+Requesting API:  10%|█         | 4/40 [00:47<06:57, 11.59s/it]
+Requesting API:  12%|█▎        | 5/40 [01:05<07:58, 13.67s/it]
+Requesting API:  15%|█▌        | 6/40 [01:28<09:31, 16.80s/it]
+Requesting API:  18%|█▊        | 7/40 [01:55<11:06, 20.21s/it]
+Requesting API:  20%|██        | 8/40 [02:07<09:26, 17.69s/it]
+Requesting API:  22%|██▎       | 9/40 [02:19<08:15, 15.99s/it]
+Requesting API:  25%|██▌       | 10/40 [02:34<07:48, 15.62s/it]
+Requesting API:  28%|██▊       | 11/40 [02:42<06:20, 13.11s/it]
+Requesting API:  30%|███       | 12/40 [03:09<08:07, 17.40s/it]
+Requesting API:  32%|███▎      | 13/40 [03:36<09:07, 20.29s/it]
+Requesting API:  35%|███▌      | 14/40 [03:50<07:58, 18.40s/it]
+Requesting API:  38%|███▊      | 15/40 [03:59<06:30, 15.62s/it]
+Requesting API:  40%|████      | 16/40 [04:19<06:48, 17.02s/it]
+Requesting API:  42%|████▎     | 17/40 [04:45<07:32, 19.69s/it]
+Requesting API:  45%|████▌     | 18/40 [05:14<08:14, 22.46s/it]
+Requesting API:  48%|████▊     | 19/40 [05:41<08:17, 23.71s/it]
+Requesting API:  50%|█████     | 20/40 [05:59<07:23, 22.18s/it]
+Requesting API:  52%|█████▎    | 21/40 [06:28<07:38, 24.13s/it]
+Requesting API:  55%|█████▌    | 22/40 [06:56<07:33, 25.18s/it]
+Requesting API:  57%|█████▊    | 23/40 [07:07<05:54, 20.87s/it]
+Requesting API:  60%|██████    | 24/40 [07:21<05:00, 18.81s/it]
+Requesting API:  62%|██████▎   | 25/40 [07:46<05:14, 20.96s/it]
+Requesting API:  65%|██████▌   | 26/40 [08:00<04:22, 18.72s/it]
+Requesting API:  68%|██████▊   | 27/40 [08:27<04:34, 21.08s/it]
+Requesting API:  70%|███████   | 28/40 [08:40<03:44, 18.68s/it]
+Requesting API:  72%|███████▎  | 29/40 [08:47<02:47, 15.22s/it]
+Requesting API:  75%|███████▌  | 30/40 [08:59<02:24, 14.44s/it]
+Requesting API:  78%|███████▊  | 31/40 [09:11<02:02, 13.63s/it]
+Requesting API:  80%|████████  | 32/40 [09:32<02:07, 15.89s/it]
+Requesting API:  82%|████████▎ | 33/40 [10:03<02:23, 20.43s/it]
+Requesting API:  85%|████████▌ | 34/40 [10:12<01:42, 17.02s/it]
+Requesting API:  88%|████████▊ | 35/40 [10:22<01:13, 14.78s/it]
+Requesting API:  90%|█████████ | 36/40 [10:44<01:07, 16.90s/it]
+Requesting API:  92%|█████████▎| 37/40 [11:10<00:59, 19.83s/it]
+Requesting API:  95%|█████████▌| 38/40 [11:25<00:36, 18.10s/it]
+Requesting API:  98%|█████████▊| 39/40 [11:53<00:21, 21.21s/it]
+Requesting API: 100%|██████████| 40/40 [12:16<00:00, 21.82s/it]
+Requesting API: 100%|██████████| 40/40 [12:16<00:00, 18.42s/it]
+2026-12-05:20:36:37 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-12-05:20:36:37 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to validation\recomanacions-20261204\C\mesures\Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview.Q8_0\quality-N2\candidate/*.jsonl

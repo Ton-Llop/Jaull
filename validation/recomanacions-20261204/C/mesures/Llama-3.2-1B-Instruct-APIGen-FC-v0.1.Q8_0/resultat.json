@@ -1,0 +1,44 @@
+{
+  "repo": "mradermacher/Llama-3.2-1B-Instruct-APIGen-FC-v0.1-GGUF",
+  "file": "Llama-3.2-1B-Instruct-APIGen-FC-v0.1.Q8_0.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 llmfit 3"
+  ],
+  "bytes": 1321083776,
+  "sha256": "7aefeaa4717d0a9a6e35ab98a69feb0a2aafa461c4fcab7fc496588928c8f014",
+  "available_before_mib": 9234,
+  "swap_before_mib": 341,
+  "n_params": 1235814432,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 7657,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 554.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 7434,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 109.90618,
+    "tg128": 26.590032
+  },
+  "measured_at": "2026-12-05 14:15:28"
+}

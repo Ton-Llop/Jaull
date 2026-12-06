@@ -201,6 +201,9 @@ def quality(lm_eval: Path, need: str, out: Path, code_task: str,
     previous one stopped. `restart` returns the dead server's exit code, or None if it was alive.
     """
     out.mkdir(parents=True, exist_ok=True)
+    # A cache left by an interrupted run is not this test's: start empty (attempts below reuse it).
+    for stale in out.glob("cache*.db"):
+        stale.unlink()
     task, limit = TASKS[need]
     task = code_task if need == "N2" else task
     command = [str(lm_eval), "--model", "local-chat-completions", "--model_args",

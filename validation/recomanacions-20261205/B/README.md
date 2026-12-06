@@ -3,7 +3,7 @@
 Màquina B del [preregistre](../../../docs/TFG/preregistre-recomanacions.md): AMD Ryzen 7 5800X, 32 GiB de RAM, NVIDIA
 RTX 4060 de 8 GiB, Windows 11 natiu, llama.cpp b11889 CUDA. Estat de la màquina a `estat-maquina.txt`.
 
-Els fitxers, la manera de generar-los i els aclariments 1 a 6 són els mateixos que a la
+Els fitxers, la manera de generar-los i els aclariments 1 a 7 són els mateixos que a la
 [màquina A](../A/README.md). Les mesures de la primera nit també es van fer a la CPU per l'error del `-1` i són a
 `mesures-invalides/cpu-per-error-ngl/`.
 

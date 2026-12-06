@@ -65,7 +65,9 @@ def outcome(folder: Path, row: dict[str, str], need: str) -> Outcome:
     total = test.get("limit")
     hits = round(score * total) if score is not None and total else None
     works_test = result["works_test"]
-    margin = (works_test.get("projected") or {}).get("margin_mib")
+    # Without llama.cpp's projection (only logged with -lv 4), the measured minimum free VRAM.
+    margin = (works_test.get("projected") or {}).get("margin_mib",
+                                                     works_test.get("min_vram_free_mib"))
     reason = ("funciona" if result["works"] else
               "aturat per RAM" if works_test["stopped_for_ram"] else
               "no carrega" if not works_test["loaded"] else

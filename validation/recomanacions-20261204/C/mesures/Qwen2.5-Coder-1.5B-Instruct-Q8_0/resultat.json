@@ -1,0 +1,44 @@
+{
+  "repo": "unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+  "file": "Qwen2.5-Coder-1.5B-Instruct-Q8_0.gguf",
+  "ngl": 0,
+  "origins": [
+    "N2 llmfit 3"
+  ],
+  "bytes": 1646572576,
+  "sha256": "322f449212604f6355dcf84ead7f4262d1180bb6b644486694df81915314eec1",
+  "available_before_mib": 10067,
+  "swap_before_mib": 326,
+  "n_params": 1543714304,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 8205,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 345.7,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 8077,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 79.180705,
+    "tg128": 21.091515
+  },
+  "measured_at": "2026-12-05 20:49:09"
+}

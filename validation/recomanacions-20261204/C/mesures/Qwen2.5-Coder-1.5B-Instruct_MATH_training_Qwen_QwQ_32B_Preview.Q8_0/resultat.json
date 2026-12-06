@@ -1,0 +1,44 @@
+{
+  "repo": "RichardErkhov/cutelemonlili_-_Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview-gguf",
+  "file": "Qwen2.5-Coder-1.5B-Instruct_MATH_training_Qwen_QwQ_32B_Preview.Q8_0.gguf",
+  "ngl": 0,
+  "origins": [
+    "N2 llmfit 2"
+  ],
+  "bytes": 1646572992,
+  "sha256": "7e71b912c5e81930c5fd7c463518e4e51247bd53377da51e7a9db050ff94b7fa",
+  "available_before_mib": 10163,
+  "swap_before_mib": 326,
+  "n_params": 1543714304,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 8296,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 761.8,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 8097,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 75.838479,
+    "tg128": 21.0199
+  },
+  "measured_at": "2026-12-05 20:37:24"
+}

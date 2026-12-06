@@ -39,6 +39,16 @@ Ho genera `scripts/tfg/nit.ps1 -Machine A`. Els tres primers de Jaull els escriu
    fins a 8 GiB de RAM per a converses anteriors, i durant la prova de qualitat només s'omple de prompts que no es
    tornen a fer servir.
 
+7. **Marge de VRAM mesurat, no previst.** El preregistre deia que el marge d'1 GiB es miraria a la línia `projected`
+   de llama.cpp, però aquesta línia només s'escriu amb el registre detallat (`-lv 4`), que l'script no demanava. El
+   criteri aplicat és el mínim de VRAM lliure que dona `nvidia-smi` durant la prova de funcionament
+   (`works_test.min_vram_free_mib`). No canvia cap veredicte: els candidats que no funcionen per VRAM es queden entre 50
+   i 219 MiB lliures, i els que funcionen més justos es queden a 1.150 MiB (A) i 1.266 MiB (B). La VRAM lliure real sol
+   ser menor que la que preveu llama.cpp, perquè inclou el context de CUDA i el que fa servir Windows.
+8. **Memòria cau corrompuda al Yi.** La prova IFEval del Yi-1.5-6B va fallar als 91 s amb `database disk image is
+   malformed`: la base de dades de la memòria cau de lm-eval venia d'un intent anterior interromput. És a
+   `mesures-invalides/` i es torna a mesurar. Des d'aleshores, cada prova de qualitat comença amb la memòria cau buida.
+
 ## canirun.ai
 
 Captures `canirun-llista.png` (la llista que es puntua, «Chat, code and reasoning») i `canirun-tiny.png` (una categoria

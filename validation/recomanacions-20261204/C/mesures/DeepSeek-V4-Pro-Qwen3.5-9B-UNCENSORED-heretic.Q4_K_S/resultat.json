@@ -1,0 +1,58 @@
+{
+  "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+  "file": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_S.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 2",
+    "N2 R2 1"
+  ],
+  "bytes": 5488555872,
+  "sha256": "c11a17c15fa15300955139c3acdfd7eccc8b3192e33986299fe78dfb9de2032c",
+  "available_before_mib": 9455,
+  "swap_before_mib": 350,
+  "n_params": 9197093888,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 3897,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "within_limit": false,
+      "timed_out": true,
+      "seconds": 1800.0,
+      "ram": {
+        "min_available_mib": 3467,
+        "swap_growth_mib": 23,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 1097.8,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 2945,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 30.184051,
+    "tg128": 6.310844
+  },
+  "measured_at": "2026-12-05 12:56:25"
+}
