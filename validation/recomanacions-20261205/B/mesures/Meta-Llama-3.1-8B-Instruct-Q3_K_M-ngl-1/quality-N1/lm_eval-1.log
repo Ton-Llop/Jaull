@@ -1,0 +1,90 @@
+local-chat-completions ({'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}), gen_kwargs: ({'temperature': 0, 'max_gen_toks': 512}), limit: 50.0, num_fewshot: None, batch_size: 1
+|Tasks |Version|Filter|n-shot|        Metric         |   |Value |   |Stderr|
+|------|------:|------|-----:|-----------------------|---|-----:|---|------|
+|ifeval|      4|none  |     0|inst_level_loose_acc   |↑  |0.8289|±  |   N/A|
+|      |       |none  |     0|inst_level_strict_acc  |↑  |0.8026|±  |   N/A|
+|      |       |none  |     0|prompt_level_loose_acc |↑  |0.7600|±  |0.0610|
+|      |       |none  |     0|prompt_level_strict_acc|↑  |0.7200|±  |0.0641|
+
+2026-12-05:11:19:43 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:11:19:43 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:11:20:16 INFO     [_cli.run:391] Including path: C:\Users\<user>\OneDrive\Desktop\Jaull\scripts\tfg\lm_eval_tasks
+2026-12-05:11:20:16 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-05:11:20:16 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-05:11:20:16 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-05:11:20:16 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-05:11:20:16 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-05:11:20:16 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-05:11:20:16 INFO     [models.api_models:197] Using tokenizer None
+2026-12-05:11:20:16 INFO     [evaluator:278] Using cache at validation\recomanacions-20261205\B\mesures\Meta-Llama-3.1-8B-Instruct-Q3_K_M-ngl-1\quality-N1\cache_rank0.db
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-05:11:20:25 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-05:11:20:25 INFO     [evaluator_utils:506] Task: ifeval (ifeval\ifeval.yaml)
+2026-12-05:11:20:25 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0, 'max_gen_toks': 512}
+2026-12-05:11:20:25 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+
+  0%|          | 0/50 [00:00<?, ?it/s]
+100%|██████████| 50/50 [00:00<00:00, 50039.42it/s]
+2026-12-05:11:20:25 INFO     [evaluator:589] Running generate_until requests
+2026-12-05:11:20:25 INFO     [api.model:305] Loading 'generate_until' responses from cache 'validation\recomanacions-20261205\B\mesures\Meta-Llama-3.1-8B-Instruct-Q3_K_M-ngl-1\quality-N1\cache_rank0.db' where possible...
+
+Checking cached requests:   0%|          | 0/50 [00:00<?, ?it/s]
+Checking cached requests: 100%|██████████| 50/50 [00:00<00:00, 808.26it/s]
+2026-12-05:11:20:25 INFO     [api.model:329] Cached requests: 0, Requests remaining: 50
+2026-12-05:11:20:25 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+
+Requesting API:   0%|          | 0/50 [00:00<?, ?it/s]2026-12-05:11:20:25 WARNING  [models.api_models:375] Cannot determine EOS string to pass to stop sequence. Manually set by passing `eos_string` to model_args.
+
+Requesting API:   2%|▏         | 1/50 [00:07<05:49,  7.14s/it]
+Requesting API:   4%|▍         | 2/50 [00:15<06:06,  7.64s/it]
+Requesting API:   6%|▌         | 3/50 [00:23<06:12,  7.92s/it]
+Requesting API:   8%|▊         | 4/50 [00:26<04:45,  6.20s/it]
+Requesting API:  10%|█         | 5/50 [00:27<03:04,  4.09s/it]
+Requesting API:  12%|█▏        | 6/50 [00:33<03:34,  4.87s/it]
+Requesting API:  14%|█▍        | 7/50 [00:39<03:42,  5.16s/it]
+Requesting API:  16%|█▌        | 8/50 [00:46<03:56,  5.64s/it]
+Requesting API:  18%|█▊        | 9/50 [00:49<03:20,  4.88s/it]
+Requesting API:  20%|██        | 10/50 [00:58<04:13,  6.33s/it]
+Requesting API:  22%|██▏       | 11/50 [01:08<04:45,  7.32s/it]
+Requesting API:  24%|██▍       | 12/50 [01:17<05:00,  7.91s/it]
+Requesting API:  26%|██▌       | 13/50 [01:23<04:25,  7.17s/it]
+Requesting API:  28%|██▊       | 14/50 [01:32<04:44,  7.90s/it]
+Requesting API:  30%|███       | 15/50 [01:38<04:11,  7.19s/it]
+Requesting API:  32%|███▏      | 16/50 [01:41<03:21,  5.92s/it]
+Requesting API:  34%|███▍      | 17/50 [01:41<02:20,  4.26s/it]
+Requesting API:  36%|███▌      | 18/50 [01:42<01:42,  3.19s/it]
+Requesting API:  38%|███▊      | 19/50 [01:45<01:38,  3.17s/it]
+Requesting API:  40%|████      | 20/50 [01:46<01:14,  2.49s/it]
+Requesting API:  42%|████▏     | 21/50 [01:50<01:28,  3.04s/it]
+Requesting API:  44%|████▍     | 22/50 [01:52<01:10,  2.53s/it]
+Requesting API:  46%|████▌     | 23/50 [01:55<01:16,  2.84s/it]
+Requesting API:  48%|████▊     | 24/50 [01:59<01:18,  3.02s/it]
+Requesting API:  50%|█████     | 25/50 [02:06<01:51,  4.47s/it]
+Requesting API:  52%|█████▏    | 26/50 [02:14<02:10,  5.45s/it]
+Requesting API:  54%|█████▍    | 27/50 [02:22<02:18,  6.02s/it]
+Requesting API:  56%|█████▌    | 28/50 [02:23<01:40,  4.55s/it]
+Requesting API:  58%|█████▊    | 29/50 [02:25<01:20,  3.84s/it]
+Requesting API:  60%|██████    | 30/50 [02:28<01:10,  3.54s/it]
+Requesting API:  62%|██████▏   | 31/50 [02:30<01:02,  3.29s/it]
+Requesting API:  64%|██████▍   | 32/50 [02:40<01:32,  5.16s/it]
+Requesting API:  66%|██████▌   | 33/50 [02:41<01:06,  3.91s/it]
+Requesting API:  68%|██████▊   | 34/50 [02:49<01:20,  5.03s/it]
+Requesting API:  70%|███████   | 35/50 [02:54<01:19,  5.30s/it]
+Requesting API:  72%|███████▏  | 36/50 [02:55<00:55,  3.99s/it]
+Requesting API:  74%|███████▍  | 37/50 [03:05<01:13,  5.66s/it]
+Requesting API:  76%|███████▌  | 38/50 [03:15<01:22,  6.83s/it]
+Requesting API:  78%|███████▊  | 39/50 [03:17<01:01,  5.60s/it]
+Requesting API:  80%|████████  | 40/50 [03:25<01:01,  6.15s/it]
+Requesting API:  82%|████████▏ | 41/50 [03:33<01:00,  6.72s/it]
+Requesting API:  84%|████████▍ | 42/50 [03:36<00:45,  5.70s/it]
+Requesting API:  86%|████████▌ | 43/50 [03:44<00:45,  6.48s/it]
+Requesting API:  88%|████████▊ | 44/50 [03:49<00:36,  6.05s/it]
+Requesting API:  90%|█████████ | 45/50 [03:55<00:30,  6.03s/it]
+Requesting API:  92%|█████████▏| 46/50 [03:56<00:17,  4.28s/it]
+Requesting API:  94%|█████████▍| 47/50 [03:59<00:12,  4.13s/it]
+Requesting API:  96%|█████████▌| 48/50 [04:07<00:10,  5.27s/it]
+Requesting API:  98%|█████████▊| 49/50 [04:17<00:06,  6.56s/it]
+Requesting API: 100%|██████████| 50/50 [04:26<00:00,  7.46s/it]
+Requesting API: 100%|██████████| 50/50 [04:26<00:00,  5.34s/it]
+2026-12-05:11:24:52 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-12-05:11:24:52 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to validation\recomanacions-20261205\B\mesures\Meta-Llama-3.1-8B-Instruct-Q3_K_M-ngl-1\quality-N1\candidate/*.jsonl
