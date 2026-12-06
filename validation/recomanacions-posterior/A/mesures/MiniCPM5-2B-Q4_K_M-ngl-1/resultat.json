@@ -1,0 +1,45 @@
+{
+  "repo": "openbmb/MiniCPM5-2B-GGUF",
+  "file": "MiniCPM5-2B-Q4_K_M.gguf",
+  "ngl": -1,
+  "origins": [
+    "N2 Jaull 3"
+  ],
+  "bytes": 1561318368,
+  "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "available_before_mib": 11522,
+  "swap_before_mib": 37,
+  "vram_free_before_mib": 5515,
+  "n_params": 2516756480,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 10970,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 3682
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 53.8,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 10691,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 3324.477713,
+    "tg128": 122.772917
+  },
+  "measured_at": "2026-12-05 12:04:08"
+}

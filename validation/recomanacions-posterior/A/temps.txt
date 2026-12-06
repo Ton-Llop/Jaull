@@ -1,0 +1,3 @@
+﻿commit de Jaull: fb6f086
+jaull N1: 83.2 s
+jaull N2: 15.0 s
