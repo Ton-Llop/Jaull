@@ -71,6 +71,16 @@ R1 i R2 recomanen un sol model per cas. canirun.ai no té temps (M7) perquè la 
    recomanació, contra 6–8 s de llmfit. llmfit només dona l'ordre de llama.cpp en un dels sis casos, i canirun.ai mai no
    dona el fitxer.
 
+## Comprovació posterior, fora del preregistre
+
+A A-N1, el Yi-1.5-6B i el Qwen3.5-4B empataven en tots els criteris de Jaull i els va separar la mida (6B contra 4B), tot i
+que el Yi només hi cabia en `Q3_K_M`. Després de la campanya es va afegir un desempat (D133): entre plans igual de capaços,
+4 bits o més abans que la mida. Amb aquest canvi, a la mateixa màquina, el primer de Jaull per a xat és el Qwen3.5-4B
+(43 de 50, el millor mesurat en aquest cas) i el tercer, el MiniCPM5-2B (36 de 50); els tres funcionen. La llista de
+programació no canvia. Amb aquesta versió, H3 seria 5 de 6, però el desempat es va triar després de veure el cas i només
+s'ha comprovat en aquesta màquina: no compta com a resultat preregistrat. Detall a
+[recomanacions-posterior/A](../../validation/recomanacions-posterior/A/README.md).
+
 ## Desviacions i incidències
 
 Totes estan explicades als README de cada màquina. Les que poden afectar la lectura:

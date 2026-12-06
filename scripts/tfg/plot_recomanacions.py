@@ -4,8 +4,9 @@
 
 Writes recomanacions-qualitat (English) and recomanacions-qualitat-ca, SVG and PNG, into
 docs/TFG/figures/: a grid with each tool's top three for every machine and need, whether
-each one works, why not, and its share of correct answers. Every number comes from the
-machine folders, scored as puntua_recomanacions.py does.
+each one works, why not, and its share of correct answers. Jaull's row on machine A is the one
+after the 3-bit tie-break (D133); recomanacions-qualitat-v1 keeps the first run. Every number
+comes from the machine folders, scored as puntua_recomanacions.py does.
 """
 
 from __future__ import annotations
@@ -30,6 +31,8 @@ MACHINES = {
     "B": ROOT / "validation" / "recomanacions-20261205" / "B",
     "C": ROOT / "validation" / "recomanacions-20261204" / "C",
 }
+# Jaull's top 3 again after the 3-bit tie-break (D133), on the only machine where it changes them.
+CORRECTED = {"A": ROOT / "validation" / "recomanacions-posterior" / "A"}
 NEEDS = ("N1", "N2")
 CMAP = plt.get_cmap("Blues")
 SLOW = "#e0e0e0"
@@ -93,7 +96,7 @@ def cell(ax, x: float, y: float, result: Outcome, best: Outcome | None, text: di
             fontweight=weight)
 
 
-def figure(lang: str) -> None:
+def figure(lang: str, corrected: bool) -> None:
     text = TEXT[lang]
     columns = [(m, n) for m in MACHINES for n in NEEDS]
     gap = 0.4
@@ -101,6 +104,11 @@ def figure(lang: str) -> None:
     for c, (machine, need) in enumerate(columns):
         x0 = c * (3 + gap)
         picks, best = case(MACHINES[machine], need)
+        if corrected and machine in CORRECTED:
+            redone, again = case(CORRECTED[machine], need)
+            picks["Jaull"] = redone["Jaull"]
+            if again and best and (again.hits or 0) > (best.hits or 0):
+                best = again
         for row, tool in enumerate(TOOLS):
             for k, result in enumerate(picks[tool]):
                 cell(ax, x0 + k, row, result, best, text)
@@ -126,7 +134,7 @@ def figure(lang: str) -> None:
     fig.legend([handles[k] for k, _ in text["legend"]], [v for _, v in text["legend"]],
                loc="lower center", ncol=2, frameon=False, fontsize=7.5)
     fig.tight_layout(rect=(0, 0.13, 1, 1))
-    suffix = "-ca" if lang == "ca" else ""
+    suffix = ("" if corrected else "-v1") + ("-ca" if lang == "ca" else "")
     for ext in ("svg", "png"):
         fig.savefig(OUT / f"recomanacions-qualitat{suffix}.{ext}", dpi=200)
     plt.close(fig)
@@ -134,4 +142,5 @@ def figure(lang: str) -> None:
 
 if __name__ == "__main__":
     for language in TEXT:
-        figure(language)
+        for fixed in (True, False):
+            figure(language, fixed)
