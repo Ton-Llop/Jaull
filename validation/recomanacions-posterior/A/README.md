@@ -43,3 +43,7 @@ baixa al cinquè lloc. La llista de programació no canvia.
    el que s'esperava, no que millori les recomanacions en general. A la RTX 4060, segons els criteris de l'informe
    guardat, el primer no canviaria: el Llama-3.1-8B hi és «strong» i el Qwen3.5-4B, «adequate» (D133). No s'hi ha
    tornat a executar.
+4. **Abast del canvi als sis casos.** Reordenant els cinc primers de cada informe guardat de la campanya
+   (`jaull-N*.jsonl` d'A, B i C) amb el criteri de D133, el top-3 només canvia a A-N1, i surt el mateix que en aquesta
+   repetició. A B tots els primers són Q3 «strong» i el primer Q4 o més és «adequate»; a A-N2 i a C no hi ha cap Q3.
+   La simulació no veu candidats de més avall del cinquè.
