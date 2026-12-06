@@ -1,0 +1,45 @@
+{
+  "repo": "mradermacher/llama3.2-typhoon2-3b-instruct-GGUF",
+  "file": "llama3.2-typhoon2-3b-instruct.Q8_0.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 llmfit 3"
+  ],
+  "bytes": 3421897888,
+  "sha256": "38857bd509beffacc2998717f835ac31ba3530882b6584a7729c520538f107a9",
+  "available_before_mib": 11637,
+  "swap_before_mib": 35,
+  "vram_free_before_mib": 5477,
+  "n_params": 3212749888,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 10716,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 1155
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 232.8,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 10362,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2807.500042,
+    "tg128": 72.740217
+  },
+  "measured_at": "2026-12-05 14:37:46"
+}

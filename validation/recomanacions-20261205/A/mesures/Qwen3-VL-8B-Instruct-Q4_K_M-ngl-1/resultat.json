@@ -1,0 +1,26 @@
+{
+  "repo": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+  "file": "Qwen3-VL-8B-Instruct-Q4_K_M.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 canirun.ai 2",
+    "N2 canirun.ai 2"
+  ],
+  "bytes": 5027785568,
+  "sha256": "108e7ff92b78eefd3db4741885104acba514255c11b617d3c7b197a5f46efe89",
+  "available_before_mib": 11261,
+  "swap_before_mib": 35,
+  "vram_free_before_mib": 5516,
+  "n_params": 8190735360,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 9796,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 182
+  },
+  "works": false,
+  "measured_at": "2026-12-05 16:02:49"
+}

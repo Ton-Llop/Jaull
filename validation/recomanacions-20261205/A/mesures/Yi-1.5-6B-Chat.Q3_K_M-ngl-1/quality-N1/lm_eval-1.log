@@ -1,0 +1,58 @@
+2026-12-05:11:51:57 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:11:51:57 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:11:53:26 INFO     [_cli.run:391] Including path: C:\Users\<user>\Documents\GitHub\Jaull\scripts\tfg\lm_eval_tasks
+2026-12-05:11:53:26 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-05:11:53:26 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-05:11:53:26 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-05:11:53:26 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-05:11:53:27 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-05:11:53:27 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-05:11:53:27 INFO     [models.api_models:197] Using tokenizer None
+2026-12-05:11:53:27 INFO     [evaluator:278] Using cache at validation\recomanacions-20261205\A\mesures\Yi-1.5-6B-Chat.Q3_K_M-ngl-1\quality-N1\cache_rank0.db
+Failed to execute PRAGMA statements.
+Traceback (most recent call last):
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 481, in _connect
+    conn.execute('PRAGMA journal_mode = %s' % self.journal_mode)
+sqlite3.DatabaseError: database disk image is malformed
+Exception in thread Thread-1:
+An exception occurred from a previous statement, view the logging namespace "sqlitedict" for outer stack.
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1075, in _bootstrap_inner
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\rec-venv\Scripts\lm_eval.exe\__main__.py", line 10, in <module>
+  File "C:\rec-venv\Lib\site-packages\lm_eval\__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\harness.py", line 60, in execute
+    self.run()
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 499, in run
+    conn, cursor = self._connect()
+                   ^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 481, in _connect
+    conn.execute('PRAGMA journal_mode = %s' % self.journal_mode)
+sqlite3.DatabaseError: database disk image is malformed
+    args.func(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\run.py", line 395, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\evaluator.py", line 281, in simple_evaluate
+    lm = lm_eval.api.model.CachingLM(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\api\model.py", line 289, in __init__
+    self.dbdict = SqliteDict(cache_db, autocommit=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 229, in __init__
+    self.conn.execute(MAKE_TABLE)
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 616, in execute
+    self.check_raise_error()
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 606, in check_raise_error
+    reraise(e_type, e_value, e_tb)
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 46, in reraise
+    raise value.with_traceback(tb)
+  File "C:\rec-venv\Lib\site-packages\sqlitedict.py", line 481, in _connect
+    conn.execute('PRAGMA journal_mode = %s' % self.journal_mode)
+sqlite3.DatabaseError: database disk image is malformed

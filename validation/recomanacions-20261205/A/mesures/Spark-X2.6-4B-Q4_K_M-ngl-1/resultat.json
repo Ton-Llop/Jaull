@@ -1,0 +1,45 @@
+{
+  "repo": "XHToken/Spark-X2.6-4B-GGUF",
+  "file": "Spark-X2.6-4B-Q4_K_M.gguf",
+  "ngl": -1,
+  "origins": [
+    "N2 R2 1"
+  ],
+  "bytes": 3543441312,
+  "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+  "available_before_mib": 11225,
+  "swap_before_mib": 35,
+  "vram_free_before_mib": 5477,
+  "n_params": 4447623680,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 10092,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 2157
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 160.9,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 9886,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2001.147275,
+    "tg128": 74.901383
+  },
+  "measured_at": "2026-12-05 15:25:42"
+}

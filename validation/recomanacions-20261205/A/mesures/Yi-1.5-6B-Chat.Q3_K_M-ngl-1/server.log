@@ -1,0 +1,25 @@
+0.02.765.306 I srv  llama_server: initializing ...
+0.02.765.320 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.771.669 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.02.780.984 I srv    load_model: loading model 'C:\rec-models\Yi-1.5-6B-Chat.Q3_K_M.gguf'
+0.03.065.905 W load: control-looking token:     14 '<fim_prefix>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.065.913 W load: control-looking token:     15 '<fim_middle>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.065.915 W load: control-looking token:     16 '<fim_suffix>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.065.917 W load: control-looking token:     17 '<fim_pad>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.065.920 W load: control-looking token:     31 '<reponame>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.066.915 W load: control-looking token:      7 '<|im_end|>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.130.577 W llama_context: n_ctx_seq (8192) > n_ctx_train (4096) -- possible training context overflow
+0.04.160.307 I cmn          init: llama threadpool init, n_threads = 6
+0.04.508.552 W srv    load_model: the slot context (8192) exceeds the training context of the model (4096) - capping
+0.04.537.948 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.04.538.741 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.04.554.686 I srv  server_run_i: model loaded
+0.04.554.917 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.05.126.750 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.126.782 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.258.126 I slot print_timing: id  0 | task 0 | prompt eval time =      98.17 ms /     8 tokens (   12.27 ms per token,    81.49 tokens per second)
+0.07.258.132 I slot print_timing: id  0 | task 0 |        eval time =    2032.92 ms /   128 tokens (   16.01 ms per token,    62.47 tokens per second)
+0.07.258.133 I slot print_timing: id  0 | task 0 |       total time =    2131.09 ms /   136 tokens
+0.07.258.134 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.07.258.135 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.258.152 I slot      release: id  0 | task 0 | stop processing: n_tokens = 135, truncated = 0

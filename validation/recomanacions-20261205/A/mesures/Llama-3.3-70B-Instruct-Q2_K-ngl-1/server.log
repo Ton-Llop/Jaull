@@ -1,0 +1,13 @@
+0.00.477.104 I srv  llama_server: initializing ...
+0.00.477.117 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.488.312 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.499.104 I srv    load_model: loading model 'C:\rec-models\Llama-3.3-70B-Instruct-Q2_K.gguf'
+0.01.004.895 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.05.296.183 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 24816.98 MiB on device 0: cudaMalloc failed: out of memory
+0.05.296.459 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 26022494464
+0.05.335.323 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+0.05.335.334 E llama_model_load_from_file_impl: failed to load model
+0.05.335.736 E cmn  common_init_: failed to load model 'C:\rec-models\Llama-3.3-70B-Instruct-Q2_K.gguf'
+0.05.335.742 E srv    load_model: failed to load model, 'C:\rec-models\Llama-3.3-70B-Instruct-Q2_K.gguf'
+0.05.336.231 I srv    operator(): operator(): cleaning up before exit...
+0.05.338.769 E srv  server_run_i: exiting due to model loading error

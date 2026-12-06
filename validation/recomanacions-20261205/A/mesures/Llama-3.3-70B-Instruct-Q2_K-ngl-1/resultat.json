@@ -1,0 +1,24 @@
+{
+  "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+  "file": "Llama-3.3-70B-Instruct-Q2_K.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 llmfit 1"
+  ],
+  "bytes": 26375113696,
+  "sha256": "9b2b9e9b0b0c8c2a6fc331b4df3cd837859be5634778f665e8d64765f123df25",
+  "available_before_mib": 11669,
+  "swap_before_mib": 37,
+  "vram_free_before_mib": 5472,
+  "works_test": {
+    "loaded": false,
+    "tokens": 0,
+    "min_available_mib": 9418,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 219
+  },
+  "works": false,
+  "measured_at": "2026-12-05 14:06:21"
+}

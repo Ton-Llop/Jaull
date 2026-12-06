@@ -1,0 +1,59 @@
+{
+  "repo": "prism-ml/Bonsai-27B-gguf",
+  "file": "Bonsai-27B-Q1_0.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 canirun.ai 3",
+    "N2 canirun.ai 3"
+  ],
+  "bytes": 3803452480,
+  "sha256": "17ef842e47450caeb8eaa3ebfbbab5d2f2278b62b79be107985fb69a2f819aa0",
+  "available_before_mib": 11244,
+  "swap_before_mib": 35,
+  "vram_free_before_mib": 5516,
+  "n_params": 26895998464,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 10268,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 1150
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 630.4,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 9997,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 146.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 10077,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 432.754721,
+    "tg128": 25.589018
+  },
+  "measured_at": "2026-12-05 16:27:05"
+}
