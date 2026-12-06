@@ -1,0 +1,45 @@
+{
+  "repo": "bartowski/Qwen2.5-Coder-3B-GGUF",
+  "file": "Qwen2.5-Coder-3B-Q8_0.gguf",
+  "ngl": -1,
+  "origins": [
+    "N2 llmfit 2"
+  ],
+  "bytes": 3285476448,
+  "sha256": "d35ed6c8ac245e6979b34568afa69c5e3e14120435300160e9de5e511cf1dcf7",
+  "available_before_mib": 18714,
+  "swap_before_mib": 94,
+  "vram_free_before_mib": 7168,
+  "n_params": 3085938688,
+  "works_test": {
+    "loaded": true,
+    "tokens": 99,
+    "min_available_mib": 17888,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 3560
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 140.6,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 17482,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 5194.92487,
+    "tg128": 64.951053
+  },
+  "measured_at": "2026-12-05 12:41:02"
+}

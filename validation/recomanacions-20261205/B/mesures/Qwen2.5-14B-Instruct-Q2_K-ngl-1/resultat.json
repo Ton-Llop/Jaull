@@ -1,0 +1,25 @@
+{
+  "repo": "bartowski/Qwen2.5-14B-Instruct-GGUF",
+  "file": "Qwen2.5-14B-Instruct-Q2_K.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 llmfit 3"
+  ],
+  "bytes": 5770498176,
+  "sha256": "df5b544a4b6f7cc0a891ce3531271e930a9b508969d27f411fedb0170f4931a2",
+  "available_before_mib": 18377,
+  "swap_before_mib": 94,
+  "vram_free_before_mib": 6926,
+  "n_params": 14770033664,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 17398,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 52
+  },
+  "works": false,
+  "measured_at": "2026-12-05 12:08:50"
+}

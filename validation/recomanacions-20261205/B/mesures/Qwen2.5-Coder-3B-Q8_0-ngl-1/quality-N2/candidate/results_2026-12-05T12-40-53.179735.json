@@ -1,0 +1,145 @@
+{
+  "results": {
+    "humaneval_instruct_win": {
+      "name": "humaneval_instruct_win",
+      "alias": "humaneval_instruct_win",
+      "sample_len": 40,
+      "pass@1,create_test": 0.85,
+      "pass@1_stderr,create_test": 0.05717718748968655
+    }
+  },
+  "group_subtasks": {},
+  "configs": {
+    "humaneval_instruct_win": {
+      "task": "humaneval_instruct_win",
+      "dataset_path": "openai/openai_humaneval",
+      "test_split": "test",
+      "doc_to_text": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n{{ prompt }}\n```\n",
+      "doc_to_target": "{{test}}\ncheck({{entry_point}})",
+      "unsafe_code": true,
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n{{ prompt }}\n```\n",
+        "doc_to_choice": null,
+        "doc_to_target": "{{test}}\ncheck({{entry_point}})",
+        "gen_prefix": "Here is the completed function:\n```python\n{{ prompt }}\n",
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "def pass_at_k(references: list[str], predictions: list[list[str]],\n              k: list[int] | None = None) -> dict[str, float]:\n    \"\"\"With one sample per problem, pass@1 is the share of problems whose first sample passes.\"\"\"\n    solved = [passes(f\"{candidates[0]}\\n{test}\") for test, candidates in\n              zip(references, predictions, strict=True)]\n    return {\"pass@1\": sum(solved) / len(solved)}\n",
+          "aggregation": "mean",
+          "higher_is_better": true,
+          "k": [
+            1
+          ]
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "until": [
+          "\nclass",
+          "\ndef",
+          "\n#",
+          "\nif",
+          "\nprint"
+        ],
+        "max_gen_toks": 512,
+        "do_sample": false,
+        "temperature": 0
+      },
+      "repeats": 1,
+      "filter_list": [
+        {
+          "name": "create_test",
+          "filter": [
+            {
+              "function": "custom",
+              "filter_fn": "<function build_predictions_chat at 0x000001D973DEDF80>"
+            }
+          ]
+        }
+      ],
+      "should_decontaminate": false,
+      "gen_prefix": "Here is the completed function:\n```python\n{{ prompt }}\n",
+      "metadata": {
+        "version": 4.0,
+        "model": "candidate",
+        "base_url": "http://127.0.0.1:8091/v1/chat/completions",
+        "num_concurrent": 1,
+        "max_retries": 3,
+        "tokenized_requests": false,
+        "config_source": "C:\\Users\\<user>\\OneDrive\\Desktop\\Jaull\\scripts\\tfg\\lm_eval_tasks\\humaneval_instruct_win.yaml"
+      }
+    }
+  },
+  "versions": {
+    "humaneval_instruct_win": 4.0
+  },
+  "n-shot": {
+    "humaneval_instruct_win": 0
+  },
+  "higher_is_better": {
+    "humaneval_instruct_win": {
+      "pass_at_k": true,
+      "pass@1": true
+    }
+  },
+  "n-samples": {
+    "humaneval_instruct_win": {
+      "original": 164,
+      "effective": 40
+    }
+  },
+  "config": {
+    "model": "local-chat-completions",
+    "model_args": {
+      "model": "candidate",
+      "base_url": "http://127.0.0.1:8091/v1/chat/completions",
+      "num_concurrent": 1,
+      "max_retries": 3,
+      "tokenized_requests": false
+    },
+    "batch_size": 1,
+    "batch_sizes": [],
+    "device": "cuda:0",
+    "use_cache": "validation\\recomanacions-20261205\\B\\mesures\\Qwen2.5-Coder-3B-Q8_0-ngl-1\\quality-N2\\cache",
+    "limit": 40.0,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {
+      "temperature": 0,
+      "max_gen_toks": 512
+    },
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "2f4caff",
+  "date": 1796470735.3999722,
+  "pretty_env_info": "N/A (torch not installed)",
+  "transformers_version": "N/A",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "task_hashes": {
+    "humaneval_instruct_win": "4bf1b702266d05d45a97135ac6e3d3029299359de89980df68f414b2ae68ab20"
+  },
+  "model_source": "local-chat-completions",
+  "model_name": "candidate",
+  "model_name_sanitized": "candidate",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": true,
+  "chat_template": "",
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "137.88779859999977"
+}
