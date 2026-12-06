@@ -48,6 +48,14 @@ Ho genera `scripts/tfg/nit.ps1 -Machine A`. Els tres primers de Jaull els escriu
 8. **Memòria cau corrompuda al Yi.** La prova IFEval del Yi-1.5-6B va fallar als 91 s amb `database disk image is
    malformed`: la base de dades de la memòria cau de lm-eval venia d'un intent anterior interromput. És a
    `mesures-invalides/` i es torna a mesurar. Des d'aleshores, cada prova de qualitat comença amb la memòria cau buida.
+9. **Servidor penjat al Yi.** A la repetició del 6 de desembre, les 41 primeres respostes van sortir en uns 3,5 minuts,
+   i a la 42 `llama-server` va deixar de generar: cap error, cap tancament i res més al registre. lm-eval va esperar
+   300 s tres vegades i va acabar amb `ReadTimeout` als 20 minuts. La RAM (mínim 9,6 GiB lliures) i la VRAM estaven
+   bé. Com que el servidor seguia viu, l'script no el va reiniciar. Abans de tornar-ho a provar es va fixar la regla:
+   si el tercer intent acabava, es puntuaria aquest; si es tornava a penjar, comptaria com a prova fallada i no es
+   repetiria més. El tercer intent va acabar en 5 minuts (17 de 50) i és el que es puntua. L'intent penjat és a
+   `mesures-invalides/Yi-1.5-6B-Chat.Q3_K_M-ngl-1-servidor-penjat/`. No se sap per què es va penjar; el reinici del
+   wifi de la màquina no n'hauria de ser la causa, perquè el trànsit és tot a `127.0.0.1`.
 
 ## canirun.ai
 
