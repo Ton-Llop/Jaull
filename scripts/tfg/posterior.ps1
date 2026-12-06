@@ -29,12 +29,19 @@ $frozen += Get-ChildItem $folder -File | Where-Object Name -match '^jaull-N\d' |
     ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
 $frozen | Out-File -Encoding utf8 "$folder\llistes.sha256"
 
+# Only a model measured in the campaign for every need it has here: the measurement script skips a
+# folder with resultat.json, so a partial copy would leave a need unmeasured.
+$rows = Import-Csv "$folder\candidats.csv" | Where-Object fitxer
 $copied = @()
-foreach ($row in Import-Csv "$folder\candidats.csv") {
-    if (-not $row.fitxer) { continue }
-    $name = [IO.Path]::GetFileNameWithoutExtension($row.fitxer) + $(if ($row.ngl) { "-ngl$($row.ngl)" } else { "" })
+foreach ($group in $rows | Group-Object { [IO.Path]::GetFileNameWithoutExtension($_.fitxer) + $(if ($_.ngl) { "-ngl$($_.ngl)" } else { "" }) }) {
+    $name = $group.Name
     $old = "$campaign\mesures\$name"
-    if ((Test-Path "$old\resultat.json") -and -not (Test-Path "$folder\mesures\$name")) {
+    $measured = $false
+    if (Test-Path "$old\resultat.json") {
+        $quality = (Get-Content -Raw "$old\resultat.json" | ConvertFrom-Json).quality
+        $measured = @($group.Group.necessitat | Where-Object { -not $quality.$_ }).Count -eq 0
+    }
+    if ($measured -and -not (Test-Path "$folder\mesures\$name")) {
         New-Item -ItemType Directory -Force "$folder\mesures" | Out-Null
         Copy-Item -Recurse $old "$folder\mesures\$name"
         $copied += $name
