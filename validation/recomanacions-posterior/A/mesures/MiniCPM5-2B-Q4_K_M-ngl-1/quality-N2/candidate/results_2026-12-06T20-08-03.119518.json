@@ -4,8 +4,8 @@
       "name": "humaneval_instruct_win",
       "alias": "humaneval_instruct_win",
       "sample_len": 40,
-      "pass@1,create_test": 0.95,
-      "pass@1_stderr,create_test": 0.03489912202260564
+      "pass@1,create_test": 0.925,
+      "pass@1_stderr,create_test": 0.04217636961434867
     }
   },
   "group_subtasks": {},
@@ -64,7 +64,7 @@
           "filter": [
             {
               "function": "custom",
-              "filter_fn": "<function build_predictions_chat at 0x0000025052269800>"
+              "filter_fn": "<function build_predictions_chat at 0x0000021C89539800>"
             }
           ]
         }
@@ -112,7 +112,7 @@
     "batch_size": 1,
     "batch_sizes": [],
     "device": "cuda:0",
-    "use_cache": "validation\\recomanacions-20261205\\A\\mesures\\MiniCPM5-2B-Q4_K_M-ngl-1\\quality-N2\\cache",
+    "use_cache": "validation\\recomanacions-posterior\\A\\mesures\\MiniCPM5-2B-Q4_K_M-ngl-1\\quality-N2\\cache",
     "limit": 40.0,
     "bootstrap_iters": 100000,
     "gen_kwargs": {
@@ -124,8 +124,8 @@
     "torch_seed": 1234,
     "fewshot_seed": 1234
   },
-  "git_hash": "2f4caff",
-  "date": 1796468603.091749,
+  "git_hash": "1658673",
+  "date": 1796584043.6860557,
   "pretty_env_info": "N/A (torch not installed)",
   "transformers_version": "N/A",
   "lm_eval_version": "0.4.13",
@@ -141,5 +141,5 @@
   "fewshot_as_multiturn": true,
   "chat_template": "",
   "chat_template_sha": null,
-  "total_evaluation_time_seconds": "51.87680349999982"
+  "total_evaluation_time_seconds": "51.45892040000035"
 }
