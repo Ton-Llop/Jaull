@@ -1209,6 +1209,7 @@ def ranking_tie_key(
             _LEVEL_RANK[assessment.capability],
             # Runs-from-the-GPU before a better quantization: offloading is far slower.
             _runnability_rank(assessment),
+            _low_bit_quantization_rank(item.plan),
             # Declared size is a quality heuristic, not proof of superiority.
             _model_size_rank(item, priority),
             _quantization_quality_rank(item.plan),
@@ -1235,6 +1236,7 @@ def ranking_tie_key(
             _aggressive_quantization_rank(item.plan),
             _runnability_rank(assessment),
             _LEVEL_RANK[assessment.capability],
+            _low_bit_quantization_rank(item.plan),
             # No separate execution_fitness axis: runnability already is that level with
             # strong and adequate grouped, and Balanced must not tell them apart.
             _LEVEL_RANK[assessment.executability],
@@ -1282,6 +1284,21 @@ def _aggressive_quantization_rank(plan: ExecutionPlan) -> int:
     if plan.artifact.format is not ArtifactVariantFormat.GGUF or not quantization:
         return 0
     return 1 if quantization.upper() in policies.AGGRESSIVE_QUANTIZATIONS else 0
+
+
+def _low_bit_quantization_rank(plan: ExecutionPlan) -> int:
+    """1 for a 3-bit quantization above the aggressive line, else 0.
+
+    Between plans that tie on capability and runnability, one that fits at 4 bits or more goes
+    first, before model size: a 6B that only fits at Q3_K_M behind a 4B at Q5_K_M. A heuristic,
+    since a much larger model at 3 bits can still beat a smaller one at 4.
+    """
+    quantization = plan.artifact.quantization
+    if plan.artifact.format is not ArtifactVariantFormat.GGUF or not quantization:
+        return 0
+    from jaull.estimator import policies
+
+    return 1 if quantization.upper() in policies.LOW_BIT_QUANTIZATIONS else 0
 
 
 def _ladder_rank(plan: ExecutionPlan, priority: RecommendationPriority) -> int:
@@ -1447,6 +1464,12 @@ def ranking_criteria(
                 _runnability_rank(assessment),
             ),
             (
+                "low_bit_quantization",
+                (item.plan.artifact.quantization or "n/a")
+                + (" (3-bit)" if _low_bit_quantization_rank(item.plan) else ""),
+                _low_bit_quantization_rank(item.plan),
+            ),
+            (
                 "model_size",
                 _size_label(item.plan.model_identity.parameter_count),
                 _model_size_rank(item, priority),
@@ -1514,6 +1537,12 @@ def ranking_criteria(
                 _runnability_rank(assessment),
             ),
             ("capability", assessment.capability.value, _LEVEL_RANK[assessment.capability]),
+            (
+                "low_bit_quantization",
+                (item.plan.artifact.quantization or "n/a")
+                + (" (3-bit)" if _low_bit_quantization_rank(item.plan) else ""),
+                _low_bit_quantization_rank(item.plan),
+            ),
             (
                 "executability",
                 assessment.executability.value,

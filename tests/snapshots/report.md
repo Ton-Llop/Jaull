@@ -43,12 +43,13 @@ Generated: <redacted>
 5. aggressive quantization: n/a
 6. runnability: strong
 7. capability: adequate
-8. executability: strong
-9. memory headroom: comfortable
-10. plan evidence confidence: medium
-11. model size: 7B
-12. quantization preference: n/a
-13. popularity: 10,000 downloads
+8. low bit quantization: n/a
+9. executability: strong
+10. memory headroom: comfortable
+11. plan evidence confidence: medium
+12. model size: 7B
+13. quantization preference: n/a
+14. popularity: 10,000 downloads
 
 **Balanced selection** (before measured evidence):
 - A plan without known strong/adequate capability goes behind every capable plan that is at least as viable as it (confirmed memory fit, rejection state, runnability); capable plans keep their order. Comparable measured evidence is applied afterwards.

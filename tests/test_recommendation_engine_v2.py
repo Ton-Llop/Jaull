@@ -2371,6 +2371,33 @@ def test_a_tie_goes_to_the_larger_model_before_the_more_downloaded_one(
     assert ranked[0].evaluated.repo_id == expected.repo_id
 
 
+@pytest.mark.parametrize(
+    "priority", [RecommendationPriority.BALANCED, RecommendationPriority.QUALITY],
+)
+def test_a_tie_goes_to_four_bits_before_the_larger_model_at_three(
+    priority: RecommendationPriority,
+) -> None:
+    """Found on an RTX 2060: a 6B that only fit at `Q3_K_M` ranked above a 4B at `Q5_K_M`
+    because every axis tied and size decided; the 4B scored 43/50 on IFEval and the 6B 17/50."""
+
+    def sized(repo_id: str, label: str, quantization: str) -> EvaluatedCandidate:
+        item = _evaluated_gguf(repo_id, priority=priority, quantizations=(quantization,))
+        assert item.analysis is not None
+        return item.model_copy(update={
+            "analysis": item.analysis.model_copy(update={"declared_size_label": label}),
+        })
+
+    larger_q3 = sized("org/Larger-6B-GGUF", "6B", "Q3_K_M")
+    smaller_q5 = sized("org/Smaller-4B-GGUF", "4B", "Q5_K_M")
+
+    ranked = rank_execution_plans(
+        [larger_q3, smaller_q5], _requirements(priority), context=_ready_llama_context(),
+    )
+
+    assert ranked[0].assessment.capability is ranked[-1].assessment.capability
+    assert ranked[0].evaluated.repo_id == smaller_q5.repo_id
+
+
 def test_quality_prefers_the_larger_model_at_a_good_quantization_to_a_smaller_one_at_q8() -> None:
     """Found on a B60 box: two 9B models at `Q8_0` ranked above a 27B at `Q4_K_M` on Quality,
     because the quantization was compared before the size of the model. A larger model at a

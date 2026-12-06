@@ -224,6 +224,7 @@ def test_published_criteria_are_the_axes_that_ordered() -> None:
         "suitability",
         "capability",
         "runnability",
+        "low_bit_quantization",
         "model_size",
         "quantization_quality",
         "execution_fitness",

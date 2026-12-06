@@ -135,6 +135,12 @@ AGGRESSIVE_QUANTIZATIONS: frozenset[str] = frozenset(
     }
 )
 
+# The 3-bit quantizations above that line. Quality and Balanced use them as a tie-break before
+# model size: among equally capable and runnable plans, one at 4 bits or more goes first.
+LOW_BIT_QUANTIZATIONS: frozenset[str] = frozenset(
+    {"Q3_K_M", "Q3_K_L", "Q3_K_XL", "IQ3_S", "IQ3_M"}
+)
+
 # dtype ladder for Transformers repositories. int8/int4 are theoretical: no
 # quantized artifact is confirmed to exist, so picking them lowers confidence.
 TRANSFORMERS_DTYPE_LADDER: tuple[WeightPrecision, ...] = (

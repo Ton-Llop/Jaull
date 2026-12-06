@@ -3724,6 +3724,28 @@ comprovat.
 
 **Fonts:** captura de l'aplicació amb 96 GiB (2026-12-04), `jaull estimate` del 122B en Q3_K_XL, Q4_K_XL i Q5_K_XL.
 
+### D133. Entre plans igual de capaços, 4 bits o més abans que la mida
+
+**Data i necessitat:** 2026-12-06. A la comparació de recomanacions (RTX 2060, xat), Jaull va posar primer el Yi-1.5-6B en
+`Q3_K_M` (17 de 50 a IFEval) i segon el Qwen3.5-4B en `Q5_K_M` (43 de 50). Les `Q4` del Yi quedaven «tight» i per això el pla
+va baixar a `Q3_K_M`.
+
+**Causa:** els dos plans empataven en tots els eixos de Balanced (capacitat «adequate» tots dos, «compatible», confiança
+baixa) i el desempat el va fer la mida, 6B contra 4B. La quantització només comptava després de la mida.
+
+**Decisió (de l'autor):** un eix nou, `low_bit_quantization`, just després de la capacitat a Balanced i de l'aptitud
+d'execució a Quality: entre plans que empaten fins allà, un que hi cap a 4 bits o més va abans que un que només hi cap a 3
+bits (`Q3_K_M`, `Q3_K_L`, `Q3_K_XL`, `IQ3_S`, `IQ3_M`; les de sota ja eren agressives). No passa per davant de la capacitat ni
+de l'execució a la GPU: a la RTX 4060, el Llama-3.1-8B en `Q3_K_M` («strong») continua per davant del Qwen3.5-4B en `Q5_K_M`
+(«adequate»).
+
+**Estat:** IMPLEMENTED (`recommendation/engine_v2.py`, `estimator/policies.py`; prova a `test_recommendation_engine_v2.py`).
+És una heurística triada després de veure un sol cas, fora del preregistre: un model molt més gran en 3 bits encara pot
+guanyar-ne un de més petit en 4. La comparació preregistrada es va fer amb la regla anterior i no es toca; la comprovació
+posterior és a `validation/recomanacions-posterior/`.
+
+**Fonts:** `validation/recomanacions-20261205/A/jaull-N1.jsonl` (criteris dels dos plans), [resultats](resultats-recomanacions.md).
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |

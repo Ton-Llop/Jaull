@@ -280,6 +280,10 @@
             "value": "adequate"
           },
           {
+            "axis": "low_bit_quantization",
+            "value": "n/a"
+          },
+          {
             "axis": "executability",
             "value": "strong"
           },
