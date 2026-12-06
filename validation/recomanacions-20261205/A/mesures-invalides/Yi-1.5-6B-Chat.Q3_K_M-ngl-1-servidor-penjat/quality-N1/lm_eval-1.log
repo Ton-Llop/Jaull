@@ -1,0 +1,185 @@
+2026-12-06:13:10:04 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-06:13:10:04 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-06:13:11:34 INFO     [_cli.run:391] Including path: C:\Users\<user>\Documents\GitHub\Jaull\scripts\tfg\lm_eval_tasks
+2026-12-06:13:11:34 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-06:13:11:34 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-06:13:11:34 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-12-06:13:11:34 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'candidate', 'base_url': 'http://127.0.0.1:8091/v1/chat/completions', 'num_concurrent': 1, 'max_retries': 3, 'tokenized_requests': False}
+2026-12-06:13:11:34 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-06:13:11:34 INFO     [models.api_models:179] Concurrent requests are disabled. To enable concurrent requests, set `num_concurrent` > 1.
+2026-12-06:13:11:34 INFO     [models.api_models:197] Using tokenizer None
+2026-12-06:13:11:34 INFO     [evaluator:278] Using cache at validation\recomanacions-20261205\A\mesures\Yi-1.5-6B-Chat.Q3_K_M-ngl-1\quality-N1\cache_rank0.db
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06:13:11:42 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-06:13:11:42 INFO     [evaluator_utils:506] Task: ifeval (ifeval\ifeval.yaml)
+2026-12-06:13:11:42 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0, 'max_gen_toks': 512}
+2026-12-06:13:11:42 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+
+  0%|          | 0/50 [00:00<?, ?it/s]
+100%|██████████| 50/50 [00:00<?, ?it/s]
+2026-12-06:13:11:42 INFO     [evaluator:589] Running generate_until requests
+2026-12-06:13:11:42 INFO     [api.model:305] Loading 'generate_until' responses from cache 'validation\recomanacions-20261205\A\mesures\Yi-1.5-6B-Chat.Q3_K_M-ngl-1\quality-N1\cache_rank0.db' where possible...
+
+Checking cached requests:   0%|          | 0/50 [00:00<?, ?it/s]
+Checking cached requests: 100%|██████████| 50/50 [00:00<?, ?it/s]
+2026-12-06:13:11:42 INFO     [api.model:329] Cached requests: 0, Requests remaining: 50
+2026-12-06:13:11:42 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+
+Requesting API:   0%|          | 0/50 [00:00<?, ?it/s]2026-12-06:13:11:42 WARNING  [models.api_models:375] Cannot determine EOS string to pass to stop sequence. Manually set by passing `eos_string` to model_args.
+
+Requesting API:   2%|▏         | 1/50 [00:08<07:00,  8.58s/it]
+Requesting API:   4%|▍         | 2/50 [00:15<06:15,  7.83s/it]
+Requesting API:   6%|▌         | 3/50 [00:23<06:13,  7.95s/it]
+Requesting API:   8%|▊         | 4/50 [00:27<04:44,  6.18s/it]
+Requesting API:  10%|█         | 5/50 [00:27<03:03,  4.07s/it]
+Requesting API:  12%|█▏        | 6/50 [00:31<02:56,  4.01s/it]
+Requesting API:  14%|█▍        | 7/50 [00:36<02:59,  4.17s/it]
+Requesting API:  16%|█▌        | 8/50 [00:44<03:48,  5.44s/it]
+Requesting API:  18%|█▊        | 9/50 [00:48<03:24,  5.00s/it]
+Requesting API:  20%|██        | 10/50 [00:56<03:59,  5.98s/it]
+Requesting API:  22%|██▏       | 11/50 [01:04<04:20,  6.68s/it]
+Requesting API:  24%|██▍       | 12/50 [01:10<04:07,  6.50s/it]
+Requesting API:  26%|██▌       | 13/50 [01:14<03:33,  5.76s/it]
+Requesting API:  28%|██▊       | 14/50 [01:23<03:55,  6.54s/it]
+Requesting API:  30%|███       | 15/50 [01:30<03:58,  6.82s/it]
+Requesting API:  32%|███▏      | 16/50 [01:31<02:53,  5.10s/it]
+Requesting API:  34%|███▍      | 17/50 [01:32<02:03,  3.75s/it]
+Requesting API:  36%|███▌      | 18/50 [01:35<01:49,  3.42s/it]
+Requesting API:  38%|███▊      | 19/50 [01:43<02:32,  4.91s/it]
+Requesting API:  40%|████      | 20/50 [01:44<01:50,  3.68s/it]
+Requesting API:  42%|████▏     | 21/50 [01:49<01:56,  4.02s/it]
+Requesting API:  44%|████▍     | 22/50 [01:50<01:29,  3.21s/it]
+Requesting API:  46%|████▌     | 23/50 [01:54<01:37,  3.61s/it]
+Requesting API:  48%|████▊     | 24/50 [02:01<01:56,  4.49s/it]
+Requesting API:  50%|█████     | 25/50 [02:09<02:21,  5.68s/it]
+Requesting API:  52%|█████▏    | 26/50 [02:18<02:36,  6.51s/it]
+Requesting API:  54%|█████▍    | 27/50 [02:22<02:13,  5.79s/it]
+Requesting API:  56%|█████▌    | 28/50 [02:23<01:36,  4.41s/it]
+Requesting API:  58%|█████▊    | 29/50 [02:25<01:18,  3.72s/it]
+Requesting API:  60%|██████    | 30/50 [02:28<01:05,  3.26s/it]
+Requesting API:  62%|██████▏   | 31/50 [02:36<01:31,  4.81s/it]
+Requesting API:  64%|██████▍   | 32/50 [02:45<01:47,  5.97s/it]
+Requesting API:  66%|██████▌   | 33/50 [02:47<01:21,  4.77s/it]
+Requesting API:  68%|██████▊   | 34/50 [02:49<01:03,  3.96s/it]
+Requesting API:  70%|███████   | 35/50 [02:54<01:06,  4.43s/it]
+Requesting API:  72%|███████▏  | 36/50 [02:55<00:48,  3.47s/it]
+Requesting API:  74%|███████▍  | 37/50 [03:04<01:04,  4.97s/it]
+Requesting API:  76%|███████▌  | 38/50 [03:12<01:12,  6.02s/it]
+Requesting API:  78%|███████▊  | 39/50 [03:16<00:57,  5.20s/it]
+Requesting API:  80%|████████  | 40/50 [03:18<00:43,  4.39s/it]
+Requesting API:  82%|████████▏ | 41/50 [03:27<00:50,  5.61s/it]Traceback (most recent call last):
+  File "C:\rec-venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\rec-venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\rec-venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\urllib3\connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "C:\rec-venv\Lib\site-packages\urllib3\connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8091): Read timed out. (read timeout=300)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\rec-venv\Scripts\lm_eval.exe\__main__.py", line 10, in <module>
+  File "C:\rec-venv\Lib\site-packages\lm_eval\__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\harness.py", line 60, in execute
+    args.func(args)
+  File "C:\rec-venv\Lib\site-packages\lm_eval\_cli\run.py", line 395, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\evaluator.py", line 363, in simple_evaluate
+    results = evaluate(
+              ^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\evaluator.py", line 600, in evaluate
+    resps = getattr(lm, reqtype)(cloned_reqs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\api\model.py", line 333, in _fn
+    rem_res = getattr(self.lm, attr)(remaining_reqs) if remaining_reqs else []
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\models\api_models.py", line 775, in generate_until
+    outputs = retry(
+              ^^^^^^
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\rec-venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\lm_eval\models\api_models.py", line 464, in model_call
+    response = requests.post(
+               ^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\rec-venv\Lib\site-packages\requests\adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8091): Read timed out. (read timeout=300)
+
+Requesting API:  82%|████████▏ | 41/50 [18:29<04:03, 27.06s/it]
