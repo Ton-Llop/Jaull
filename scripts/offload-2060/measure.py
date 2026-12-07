@@ -71,7 +71,10 @@ def gpu_free_mib() -> int:
 
 
 def anonymize(text: str) -> str:
-    return text.replace(os.environ["USERPROFILE"], r"C:\Users\<user>")
+    # llama-bench's JSON escapes the backslashes, so the profile path appears in both forms.
+    profile = os.environ["USERPROFILE"]
+    text = text.replace(profile.replace("\\", "\\\\"), r"C:\\Users\\<user>")
+    return text.replace(profile, r"C:\Users\<user>")
 
 
 if args.mode == "bench":

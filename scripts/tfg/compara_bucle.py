@@ -2,6 +2,7 @@
 
     python scripts/tfg/compara_bucle.py <folder>          # Markdown comparison
     python scripts/tfg/compara_bucle.py <folder> --top3   # "repo quant" of each top 3, once
+    python scripts/tfg/compara_bucle.py <folder> --despres despres2   # against another "after"
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ def speed(measured: dict | None) -> str:
 
 def main() -> None:
     folder = Path(sys.argv[1])
+    after_name = sys.argv[sys.argv.index("--despres") + 1] if "--despres" in sys.argv else "despres"
     if "--top3" in sys.argv:
         seen: list[str] = []
         for priority in PRIORITIES:
@@ -59,7 +61,7 @@ def main() -> None:
         return
     for priority in PRIORITIES:
         before = plans(report(folder / f"abans-{priority}.jsonl"))
-        after = plans(report(folder / f"despres-{priority}.jsonl"))
+        after = plans(report(folder / f"{after_name}-{priority}.jsonl"))
         print(f"## {priority}\n")
         print("| Lloc | Abans | Després | Velocitat que veu la política (després) "
               "| Pool base → mesurat |")
