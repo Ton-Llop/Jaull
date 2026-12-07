@@ -29,7 +29,7 @@ def test_auto_uses_the_precomputed_launch_policy_number() -> None:
         hardware=qwen_hardware(),
         overrides=ExecutionOverrides(),
     )
-    assert _flag(rec, "--n-gpu-layers") == "23"
+    assert _flag(rec, "--n-gpu-layers") == "26"
     assert _flag(rec, "--ctx-size") == "4096"
     assert _source(rec, "--n-gpu-layers") is not RuntimeFlagSource.USER_INPUT
 
@@ -41,7 +41,7 @@ def test_auto_recomputes_when_the_estimate_has_no_recommendation() -> None:
         hardware=qwen_hardware(),
         overrides=ExecutionOverrides(),
     )
-    assert _flag(rec, "--n-gpu-layers") == "23"
+    assert _flag(rec, "--n-gpu-layers") == "26"
 
 
 def test_no_estimate_and_no_layer_override_raises_not_cpu() -> None:
@@ -386,7 +386,7 @@ def test_prepare_execution_plan_routes_through_the_planner(
     assert prepared.plan.runtime == launched[0]
     assert (
         next(f.value for f in prepared.plan.runtime.flags if f.name == "--n-gpu-layers")
-        == ("4" if local_tensors else "23")
+        == ("4" if local_tensors else "26")
     )
     assert estimate.model_dump_json() == original_prediction
     prediction = prepared.plan.memory_prediction
@@ -420,7 +420,7 @@ def test_cli_run_hands_the_planner_built_runtime_to_the_runner() -> None:
     assert exit_code == 0
     _, _, runtime = advisor.runs[0]
     assert runtime is advisor.last_plan.runtime  # not rebuilt inline
-    assert next(f.value for f in runtime.flags if f.name == "--n-gpu-layers") == "23"
+    assert next(f.value for f in runtime.flags if f.name == "--n-gpu-layers") == "26"
 
 
 def test_cli_and_tui_planner_inputs_yield_identical_llama_cpp_flags() -> None:
@@ -468,5 +468,5 @@ def test_cli_and_tui_planner_inputs_yield_identical_llama_cpp_flags() -> None:
     ]
     assert (
         next(f.value for f in cli_plan.runtime.flags if f.name == "--n-gpu-layers")
-        == "23"
+        == "26"
     )

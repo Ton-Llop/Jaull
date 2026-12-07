@@ -180,13 +180,15 @@ def test_auto_cpu_fallback_uses_its_own_reserve_and_margin() -> None:
 
 
 @pytest.mark.parametrize("target", [TargetDevice.AUTO, TargetDevice.GPU])
-def test_gpu_policy_still_has_one_gib_floor_and_ignores_cpu_reserve(target) -> None:
+def test_gpu_policy_keeps_the_card_headroom_and_ignores_cpu_reserve(target) -> None:
     hardware = _hardware(ram=16 * GIB, vram=16 * GIB)
     estimate = _estimate(hardware, target, device_reserve_bytes=0, ram_reserve_bytes=8 * GIB)
     assert estimate.assessment.effective_device is TargetDevice.GPU
-    assert estimate.device_reserve.bytes == GIB
+    assert estimate.device_reserve.bytes == 512 * MIB  # D134: 3 % of 16 GiB is less
     assert estimate.device_reserve.name == "Device reserve"
-    assert estimate.total_bytes == estimate.weights.component.bytes + 224 * MIB + 256 * MIB + GIB
+    assert estimate.total_bytes == (
+        estimate.weights.component.bytes + 224 * MIB + 256 * MIB + 512 * MIB
+    )
 
 
 def test_summary_puts_total_and_available_ram_together() -> None:

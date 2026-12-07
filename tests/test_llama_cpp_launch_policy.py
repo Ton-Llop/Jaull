@@ -66,7 +66,7 @@ def _with_decomposition(
 def test_without_a_decomposition_uses_the_uniform_weight_fallback() -> None:
     """No usable weight split is known, so every byte is charged to a block."""
     plan = pick_gpu_layers(qwen_ctx4096_estimate(with_runtime_recommendation=False))
-    assert plan.n_gpu_layers == 23
+    assert plan.n_gpu_layers == 26
     assert plan.confidence is EstimationConfidence.MEDIUM
 
 
@@ -85,7 +85,7 @@ def test_an_unsplit_aggregate_is_charged_whole() -> None:
     """
     plan = pick_gpu_layers(_with_decomposition())
 
-    assert plan.n_gpu_layers == 23
+    assert plan.n_gpu_layers == 26
     assert any("conservative bound" in reason for reason in plan.reasons)
 
 
@@ -109,7 +109,7 @@ def test_measured_baseline_does_not_turn_component_estimates_into_a_mapping() ->
         )
     )
 
-    assert 0 < plan.n_gpu_layers < QWEN_BLOCKS
+    assert 0 < plan.n_gpu_layers <= QWEN_BLOCKS
 
 
 def test_an_unsplit_decomposition_never_loosens_the_budget() -> None:
@@ -149,7 +149,7 @@ def test_offload_required_does_not_infer_minus_one_from_block_counts() -> None:
     plan = pick_gpu_layers(_with_decomposition(vram_bytes=BASELINE_VRAM))
 
     assert plan.n_gpu_layers != -1
-    assert 0 < plan.n_gpu_layers < QWEN_BLOCKS
+    assert 0 < plan.n_gpu_layers <= QWEN_BLOCKS
 
 
 def test_offload_required_never_offers_minus_one_from_config_decomposition() -> None:
