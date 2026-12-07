@@ -1,0 +1,18 @@
+﻿fecha=2026-12-07T02:04:49
+windows=Microsoft Windows 11 Pro build 26300
+cpu=AMD Ryzen 5 3600 6-Core Processor
+ram_total_mib=16295
+ram_free_mib=8449
+dimm=8 GB 2133 MT/s
+dimm=8 GB 2133 MT/s
+pagefile=C:\pagefile.sys tam=6656 MiB
+plan_energia=GUID de plan de energ├¡a: 9935e61f-1661-40c5-ae2f-8495027d5d5d  (AMD RyzenÔäó High Performance)
+gpu(name, driver, total MiB, used MiB, free MiB)=NVIDIA GeForce RTX 2060, 621.14, 6144, 478, 5468
+cuda_umd=13.5
+llama_server=version: 0.7.0-dev (build 11889, commit d854d98ba) | built with Clang 20.1.8 for Windows x86_64
+llama_server_path=C:\Users\<user>\AppData\Local\jaull\runtimes\llama.cpp\b11889-windows-x86_64-cuda
+gpu_apps_at_rest=CrossDeviceResume.exe, explorer.exe, LockApp.exe, msedgewebview2.exe, Overwolf.exe, OverwolfBrowser.exe, PhoneExperienceHost.exe, SearchHost.exe, ShellExperienceHost.exe, ShellHost.exe, Spotify.exe, StartMenuExperienceHost.exe, TextInputHost.exe, vgtray.exe, WindowsTerminal.exe
+--- sha256 (hash, bytes, fichero)
+e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008  8988110976  Qwen2.5-14B-Instruct-Q4_K_M.gguf
+65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423  4683074240  Qwen2.5-7B-Instruct-Q4_K_M.gguf
+626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  2104932768  qwen2.5-3b-instruct-q4_k_m.gguf
