@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
+from jaull.domain.enums import RepositoryType
 from jaull.domain.estimation import EstimationConfidence, MemoryEstimate
 from jaull.domain.hardware import HardwareProfile
 from jaull.domain.inference import WeightPrecision
@@ -15,6 +16,7 @@ from jaull.domain.runtime import (
 )
 from jaull.runtime.llama_cpp_launch_policy import pick_gpu_layers
 from jaull.runtime.llama_cpp_tensor_policy import LlamaCppTensorContext
+from jaull.runtime.policies import MiB
 
 
 def build(
@@ -68,6 +70,20 @@ def build(
         f"llama-server --model {file_hint} --ctx-size {cfg.context_length} "
         f"--n-gpu-layers {n_gpu_layers}"
     )
+    fit_target_mib = _fit_target_mib(estimate, n_gpu_layers)
+    if fit_target_mib is not None:
+        flags.append(
+            RuntimeFlag(
+                name="--fit-target",
+                value=str(fit_target_mib),
+                source=RuntimeFlagSource.POLICY,
+                explanation=(
+                    "VRAM llama.cpp leaves free when it fits all layers: the estimate's "
+                    "reserve (D134) instead of llama.cpp's default 1024 MiB."
+                ),
+            )
+        )
+        command += f" --fit-target {fit_target_mib}"
 
     return RuntimeRecommendation(
         runtime=RuntimeName.LLAMA_CPP,
@@ -81,6 +97,14 @@ def build(
         warnings=warnings,
         confidence=confidence,
     )
+
+
+def _fit_target_mib(estimate: MemoryEstimate, n_gpu_layers: int) -> int | None:
+    """llama.cpp refits ``-1`` with its own 1 GiB target; pass the plan's reserve instead."""
+    reserve = estimate.device_reserve.bytes
+    if n_gpu_layers != -1 or estimate.repository_type is not RepositoryType.GGUF or not reserve:
+        return None
+    return reserve // MiB
 
 
 def _first_gguf_filename(estimate: MemoryEstimate) -> str | None:

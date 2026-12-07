@@ -144,6 +144,11 @@ def test_full_gpu_recommends_all_layers() -> None:
     flag = next(f for f in rec.flags if f.name == "--n-gpu-layers")
     assert flag.value == "-1"
     assert rec.confidence is EstimationConfidence.HIGH
+    # llama.cpp refits -1 with its own 1 GiB; the plan's reserve is passed instead.
+    fit = next(f for f in rec.flags if f.name == "--fit-target")
+    assert fit.value == "512"
+    assert rec.command_preview is not None
+    assert rec.command_preview.endswith("--fit-target 512")
 
 
 def test_offloading_with_block_count_splits_layers() -> None:
@@ -163,6 +168,7 @@ def test_offloading_with_block_count_splits_layers() -> None:
     # => ≈ 8 layers fit. Allow a small tolerance around the heuristic.
     assert 5 <= layers <= 10
     assert rec.confidence is EstimationConfidence.MEDIUM
+    assert all(f.name != "--fit-target" for f in rec.flags)
 
 
 def test_offloading_without_block_count_uses_fallback() -> None:
