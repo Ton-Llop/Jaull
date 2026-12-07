@@ -1,0 +1,160 @@
+﻿Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-1.5B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-1.5b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 113.9 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 32.8 tok/s
+Prompt: 113.9 tok/s (┬▒ 26.4, 512 tokens)
+Generation: 32.8 tok/s (┬▒ 2.4, 128 tokens)
+Saved as bench-f597b41d-56fc-4d1e-adeb-09d21573a061.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-3B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-3b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 71.7 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 20.5 tok/s
+Prompt: 71.7 tok/s (┬▒ 0.4, 512 tokens)
+Generation: 20.5 tok/s (┬▒ 0.1, 128 tokens)
+Saved as bench-617875e9-d9cc-4bcd-a67b-f4839118168a.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Ornith-1.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 28.2 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 4.8 tok/s
+Prompt: 28.2 tok/s (┬▒ 1.5, 512 tokens)
+Generation: 4.8 tok/s (┬▒ 0.3, 128 tokens)
+Saved as bench-e75c2521-6978-4fd3-b8c4-69f4fd9f10d3.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Qwen3.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 31.4 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 5.1 tok/s
+Prompt: 31.4 tok/s (┬▒ 0.3, 512 tokens)
+Generation: 5.1 tok/s (┬▒ 0.1, 128 tokens)
+Saved as bench-673e96cf-c991-4677-9ec2-ba5651968016.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF
+Estimating selected execution path
+Resolve artifact for mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF (Q4_K_M)
+Reuse local artifact DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 31.9 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 5.1 tok/s
+Prompt: 31.9 tok/s (┬▒ 0.1, 512 tokens)
+Generation: 5.1 tok/s (┬▒ 0.0, 128 tokens)
+Saved as bench-1a4955fe-3da1-4820-a5a0-47137d692cd8.

@@ -2,3 +2,5 @@
 jaull abans balanced: 21.5 s
 jaull despres speed: 41.2 s
 jaull despres balanced: 19.3 s
+jaull despres2 speed: 25.9 s
+jaull despres2 balanced: 21.7 s
