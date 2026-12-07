@@ -144,10 +144,15 @@ def test_gguf_overhead_base_covers_the_measured_compute_buffer_with_slack() -> N
     assert est.base_bytes == 256 * 1024 * 1024
 
 
-def test_llama_cpp_headroom_is_its_own_one_gib_threshold() -> None:
+def test_gguf_headroom_grows_with_the_card_and_falls_back_to_one_gib() -> None:
+    """D134: the RTX 2060 needed 256 to 512 MiB, the B60 more than 668 MiB."""
     from jaull.estimator import policies
 
-    assert policies.GGUF_DEVICE_HEADROOM_BYTES == 1024 * 1024 * 1024
+    mib = 1024 * 1024
+    assert policies.gguf_device_headroom_bytes(6 * GIB) == 512 * mib
+    assert policies.gguf_device_headroom_bytes(24 * GIB) == int(0.03 * 24 * GIB)
+    assert 668 * mib < policies.gguf_device_headroom_bytes(24 * GIB) < GIB
+    assert policies.gguf_device_headroom_bytes(None) == GIB
 
 
 def test_default_overhead_keeps_the_weight_fraction() -> None:

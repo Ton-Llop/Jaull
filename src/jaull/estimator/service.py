@@ -15,7 +15,11 @@ from jaull.domain.estimation import (
     MemoryEstimate,
     WeightEstimate,
 )
-from jaull.domain.hardware import HardwareProfile, available_accelerator_memory_bytes
+from jaull.domain.hardware import (
+    HardwareProfile,
+    available_accelerator_memory_bytes,
+    planning_accelerator_memory_bytes,
+)
 from jaull.domain.inference import InferenceConfiguration, TargetDevice
 from jaull.domain.model import GgufVariant, ModelAnalysis, ModelConfig
 from jaull.domain.runtime import RuntimeRecommendation  # noqa: F401 (rebuild)
@@ -118,7 +122,10 @@ def estimate_memory(
     if margin_percent is None:
         margin_percent = policies.SAFETY_MARGIN_DEFAULT_PERCENT
     if is_gguf:
-        gpu_reserve_bytes = max(gpu_reserve_bytes, policies.GGUF_DEVICE_HEADROOM_BYTES)
+        gpu_reserve_bytes = max(
+            gpu_reserve_bytes,
+            policies.gguf_device_headroom_bytes(planning_accelerator_memory_bytes(hardware)),
+        )
         if inference_cfg.safety_margin_percent is None:
             margin_percent = 0.0
     cpu_only = inference_cfg.target_device is TargetDevice.CPU or (

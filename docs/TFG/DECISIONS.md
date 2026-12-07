@@ -3746,6 +3746,25 @@ posterior és a `validation/recomanacions-posterior/`.
 
 **Fonts:** `validation/recomanacions-20261205/A/jaull-N1.jsonl` (criteris dels dos plans), [resultats](resultats-recomanacions.md).
 
+### D134. La reserva de VRAM dels GGUF depèn de la targeta
+
+**Data i necessitat:** 2026-12-07. A la RTX 2060, la campanya de reserves va mostrar que amb 512 MiB funcionaven els quatre
+contextos del Qwen2.5-7B amb el context ple, i que amb 1 GiB el model anava fins a 2,4 vegades més lent. A la B60, en
+canvi, per rebutjar l'únic cas que no hi cabia (P3) calia una reserva de més de 668 MiB.
+
+**Decisió (de l'autor):** per als GGUF a la GPU, la reserva és el valor més gran entre 512 MiB i el 3 % de la VRAM total
+(512 MiB a 6 i 8 GiB, 737 MiB a 24 GiB). Si no se sap la VRAM total, es manté 1 GiB. Una reserva més gran de l'usuari
+continua manant. El llançament de llama.cpp baixa la seva reserva en la mateixa quantitat que l'estimació, que és la
+parella que es va mesurar a la campanya de reserves.
+
+**Estat:** IMPLEMENTED (`estimator/policies.py`, `estimator/service.py`, `runtime/policies.py` i les dues polítiques de
+llançament). La regla és retrospectiva: surt de dades ja vistes. La validació és el
+[preregistre](preregistre-reserva-d134.md), amb models nous a la RTX 2060, la RTX 4060 i, si es pot, la B60. Pendent: quan
+el model hi cap sencer, Jaull escriu `--n-gpu-layers -1`, i llama.cpp b11889 ho llegeix com «ajusta-ho tu» amb el seu
+propi marge d'1 GiB.
+
+**Fonts:** [resultats de reserves](resultats-marges-2060.md), `scripts/tfg/analisi_estimador.py` (marges de la B60).
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |

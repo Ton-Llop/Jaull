@@ -17,6 +17,8 @@ VLLM_SUPPORTED_ARCHITECTURES: frozenset[str] = frozenset(
 # llama.cpp heuristics for --n-gpu-layers.
 # --------------------------------------------------------------------------
 LLAMA_CPP_HEADROOM_BYTES = 256 * MiB  # kernel workspaces + KV growth
+# What llama.cpp's own fit leaves free when it picks the layers (--fit-target, default 1024).
+LLAMA_CPP_FIT_TARGET_BYTES = 1024 * MiB
 LLAMA_CPP_DEFAULT_LAYERS_WHEN_UNKNOWN = 20  # conservative fallback with warning
 
 # Context length assumed when a launch plan is built without a memory estimate
@@ -111,3 +113,17 @@ LLAMA_SERVER_CERTIFICATE_BACKDATE_HOURS = 24
 # counts and sampling settings), so it may be enabled for the server monitor. Checked
 # on b11889 (2026-11-16) with a marker in the prompt. Any other build keeps --no-slots.
 LLAMA_SERVER_SLOTS_VERIFIED_BUILDS = frozenset({"b11889"})
+
+
+def llama_cpp_launch_reserve_bytes(
+    configured_bytes: int, effective_bytes: int, *, is_gguf: bool,
+) -> int:
+    """VRAM the llama.cpp launch keeps besides ``LLAMA_CPP_HEADROOM_BYTES``.
+
+    Until D134 a GGUF estimate left 1 GiB while the launch kept the configured reserve (512 MiB by
+    default); the reserve campaign measured that pair with smaller GGUF headrooms. A headroom
+    below 1 GiB lowers the launch reserve by the same amount; at 1 GiB or more it is unchanged.
+    """
+    if not is_gguf or effective_bytes >= LLAMA_CPP_FIT_TARGET_BYTES:
+        return configured_bytes
+    return max(0, configured_bytes - (LLAMA_CPP_FIT_TARGET_BYTES - effective_bytes))

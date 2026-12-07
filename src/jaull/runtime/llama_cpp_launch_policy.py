@@ -35,6 +35,7 @@ from jaull.domain.inference import TargetDevice
 from jaull.runtime.llama_cpp_tensor_policy import (
     VERIFIED_BUILD,
     LlamaCppTensorContext,
+    launch_reserve_bytes,
     select_tensor_budget,
 )
 from jaull.runtime.policies import (
@@ -118,7 +119,7 @@ def _pick_aggregate_gpu_layers(estimate: MemoryEstimate) -> LlamaCppLayerPlan:
     split = _weight_split(estimate)
     if split is not None:
         vram = assessment.available_vram_bytes or 0
-        reserve = estimate.inference_configuration.device_reserve_bytes
+        reserve = launch_reserve_bytes(estimate)
         kv_bytes = estimate.kv_cache.component.bytes or 0
         # The device reserve, llama.cpp's own headroom and the non-block weight
         # aggregate are fixed costs, paid before the first block. The aggregate

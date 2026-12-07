@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 from jaull.domain.artifacts import ModelArtifact
 from jaull.domain.benchmarks import LlamaBenchBinaryStatus, LlamaBenchCapability
+from jaull.domain.enums import RepositoryType
 from jaull.domain.estimation import MemoryEstimate
 from jaull.domain.gguf import GgufTensorIndex
 from jaull.domain.hardware import ComputeBackend, HardwareProfile
@@ -23,7 +24,7 @@ from jaull.domain.runtime import (
 )
 from jaull.exceptions import GgufHeaderIncompleteError, GgufHeaderInvalidError
 from jaull.metadata.gguf_reader import read_local_tensor_index
-from jaull.runtime.policies import LLAMA_CPP_HEADROOM_BYTES
+from jaull.runtime.policies import LLAMA_CPP_HEADROOM_BYTES, llama_cpp_launch_reserve_bytes
 
 #: Kept as a local name for the readers of this module; the value is shared with
 #: the comparison layer so the two cannot disagree about which build was read.
@@ -192,7 +193,7 @@ def select_tensor_budget(
             gpu_output_bytes=output_bytes,
             host_input_bytes=input_bytes,
             gpu_kv_bytes=(kv * n + total - 1) // total,
-            reserve_bytes=estimate.inference_configuration.device_reserve_bytes,
+            reserve_bytes=launch_reserve_bytes(estimate),
             headroom_bytes=LLAMA_CPP_HEADROOM_BYTES,
             available_vram_bytes=vram,
         )
@@ -209,4 +210,13 @@ def select_tensor_budget(
         reserve_bytes=0,
         headroom_bytes=0,
         available_vram_bytes=vram,
+    )
+
+
+def launch_reserve_bytes(estimate: MemoryEstimate) -> int:
+    """The estimate's VRAM reserve as the llama.cpp launch budget charges it (D134)."""
+    configured = estimate.inference_configuration.device_reserve_bytes
+    return llama_cpp_launch_reserve_bytes(
+        configured, estimate.device_reserve.bytes or configured,
+        is_gguf=estimate.repository_type is RepositoryType.GGUF,
     )

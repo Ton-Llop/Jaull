@@ -69,12 +69,25 @@ CPU_COMPUTE_ALLOWANCE_BYTES = 256 * MiB
 # --------------------------------------------------------------------------
 DEVICE_RESERVE_DEFAULT_BYTES = 512 * MiB
 RAM_RESERVE_DEFAULT_BYTES = 512 * MiB
-# llama.cpp's own fit accepts a layout that leaves at least 1024 MiB free
-# ("will leave N >= 1024 MiB of free device memory"). For GGUF that threshold is the
-# whole GPU headroom: it is the floor of the VRAM reserve and replaces the percentage
-# margin below (D123). CPU execution uses RAM_RESERVE_DEFAULT_BYTES instead.
+# llama.cpp's own fit leaves 1024 MiB free, and that was Jaull's GGUF headroom until D134. It is
+# now the larger of 512 MiB and 3 % of the card: the 6 GiB RTX 2060 needed between 256 and 512 MiB
+# with the context full, and the 24 GiB B60 more than 668 MiB to reject its one case that did not
+# fit (docs/TFG/resultats-marges-2060.md). It replaces the percentage margin below (D123), and
+# 1024 MiB stays when the card's capacity is unknown. CPU execution uses the RAM headroom instead.
 GGUF_DEVICE_HEADROOM_BYTES = 1024 * MiB
-# The same 1 GiB is left free in RAM when a GGUF runs on the CPU. It also covers the KV that
+GGUF_DEVICE_HEADROOM_MIN_BYTES = 512 * MiB
+GGUF_DEVICE_HEADROOM_FRACTION = 0.03
+
+
+def gguf_device_headroom_bytes(vram_total_bytes: int | None) -> int:
+    """VRAM a GGUF plan leaves free on a card of this capacity (D134)."""
+    if not vram_total_bytes:
+        return GGUF_DEVICE_HEADROOM_BYTES
+    share = int(GGUF_DEVICE_HEADROOM_FRACTION * vram_total_bytes)
+    return max(GGUF_DEVICE_HEADROOM_MIN_BYTES, share)
+
+
+# 1 GiB is left free in RAM when a GGUF runs on the CPU. It also covers the KV that
 # Jaull still underestimates (sliding-window models), now that the overhead is the measured one.
 GGUF_RAM_HEADROOM_BYTES = 1024 * MiB
 

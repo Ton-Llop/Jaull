@@ -54,13 +54,21 @@ parser.add_argument("--fill", action="store_true")
 parser.add_argument("--extra", nargs=argparse.REMAINDER, default=[],
                     help="extra llama-server arguments, taken verbatim (must be last)")
 parser.add_argument("--load-timeout", type=int, default=600)
+parser.add_argument("--cases", default="scripts/offload-2060/cases.csv")
 args = parser.parse_args()
 
 cases = {row["id"]: row for row in csv.DictReader(
-    Path("scripts/offload-2060/cases.csv").read_text(encoding="utf-8").splitlines())}
+    Path(args.cases).read_text(encoding="utf-8").splitlines())}
 case = cases[args.case]
 ctx = int(case["ctx"])
-model = MODELS / FILES[case["repo"]]
+if case["repo"] in FILES:
+    model = MODELS / FILES[case["repo"]]
+else:  # the one GGUF of that quantization Jaull downloaded for the repository
+    found = [f for f in (MODELS / case["repo"]).glob("*.gguf")
+             if case["quant"].lower() in f.name.lower() and "mmproj" not in f.name.lower()]
+    if len(found) != 1:
+        raise SystemExit(f"{case['repo']} {case['quant']}: {len(found)} GGUF files")
+    model = found[0]
 
 
 def gpu_free_mib() -> int:
