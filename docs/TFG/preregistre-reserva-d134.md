@@ -15,12 +15,17 @@ amb models i contextos que no s'havien fet servir per triar-la, com es va fer am
 - **A, RTX 2060 de 6 GiB** (`scripts/reserva-d134/casos-A.csv`): Llama-3.1-8B Q4_K_M a 4.096, 8.192 i 16.384 tokens;
   Mistral-7B-v0.3 Q4_K_M als mateixos contextos; Qwen3.5-4B Q8_0 a 8.192 i 32.768. Cap d'aquests models no es va fer
   servir a la campanya de reserves.
-- **B, RTX 4060 de 8 GiB**: els casos es fixen a `casos-B.csv` i es comitegen abans de mesurar, amb el mateix criteri:
-  models i contextos no fets servir abans per a aquesta pregunta, on D134 i la reserva d'1 GiB triïn coses diferents.
-- **B60 de 24 GiB a Biosfer**, si es pot: igual, a `casos-B60.csv`. Aquest PC el fa servir una persona de l'empresa, i
-  la prova **no l'ha d'afectar**: només es fa quan no l'està fent servir i amb el seu permís, el seu servidor l'atura i
-  el torna a arrencar ella o l'autor amb ella al cas, i s'atura si la RAM disponible baixa d'1 GiB. Si no es pot fer així,
-  no es fa, i la validació queda en dues GPU.
+- **B, RTX 4060 de 8 GiB** (`casos-B.csv`): Qwen3.5-9B Q4_K_M a 8.192, 16.384 i 32.768 tokens; Llama-3.1-8B Q5_K_M a
+  8.192 i 16.384; Mistral-7B-v0.3 Q6_K a 8.192 i 16.384. Es mesura igual que a la RTX 2060.
+- **B60 de 24 GiB a Biosfer**, si es pot (`b60-d134.sh`, prediccions a `prediccions-B60.csv`): els models de la campanya
+  de context del 24 de novembre, que ja hi són, a contextos que no s'hi van mesurar: Coder 30B a 50.176 i 52.224 tokens,
+  Qwen2.5-32B a 13.824 i 14.848, i Qwen3.8-27B a 106.496 i 122.880. Com a l'ablació, la predicció fa servir la VRAM
+  lliure d'aquella campanya (23.613 MiB) i el veredicte surt de la línia `projected` de llama.cpp: si hi cap, carrega el
+  model i en genera 512 tokens; si no, s'atura abans de reservar el KV. Aquest PC el fa servir una persona de l'empresa, i
+  la prova **no l'ha d'afectar**: només es fa quan no l'està fent servir i amb el seu permís; l'script no arrenca si hi ha
+  cap `llama-server.exe` en marxa, i atura el seu servidor si la RAM disponible baixa de 3 GiB. El servidor de l'usuari
+  l'atura i el torna a arrencar l'autor amb el seu acord. Si no es pot fer així, no es fa, i la validació queda en dues
+  GPU.
 
 ## Procediment
 
