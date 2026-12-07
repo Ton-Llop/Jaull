@@ -1,0 +1,1868 @@
+﻿Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-1.5B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q2_K)
+Downloading artifact
+uv : +--------------------- Traceback (most recent call last) ---------------------+
+En C:\Users\Antoni\Desktop\Jaull\scripts\tfg\bucle.ps1: 38 Carácter: 9
++         uv run jaull benchmark $repo -q $quant --download 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (+--------------...--------------+:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:91 in              |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    88                            "downloads it, then measures).")           |
+|    89         progress("Planning how to run it on this PC")                 |
+|    90         plan = plan_builder(resolved, repo_id, artifact)              |
+| >  91         prepared = resolved.prepare_execution_plan(plan,              |
+|       on_progress=progress, for_benchmark=True)                             |
+|    92         # The plan's preparation downloads a missing file (with       |
+|       progress) when allowed.                                               |
+|    93         result = resolved.benchmark_plan_speed(prepared.plan,         |
+|       allow_download=allow_download,                                        |
+|    94                                                on_progress=progress,  |
+|       on_bench_line=bench_line)                                             |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2283 in          |
+| prepare_execution_plan                                                      |
+|                                                                             |
+|   2280         )                                                            |
+|   2281         # Artifact preparation needs only the runtime family.        |
+|        Resolve the final                                                    |
+|   2282         # launch after the local file and runtime capability are     |
+|        available.                                                           |
+| > 2283         artifact = self._prepare_plan_artifact(plan, plan.runtime,   |
+|        report)                                                              |
+|   2284         report("Selecting compute backend")                          |
+|   2285         selection = self.select_runtime_backend(hw)                  |
+|   2286         if plan.backend_selection is not None:                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2391 in          |
+| _prepare_plan_artifact                                                      |
+|                                                                             |
+|   2388             artifact = self.download_artifact(artifact,              |
+|        DownloadProgressReporter(report_step))                               |
+|   2389         else:                                                        |
+|   2390             report_step(f"Reuse local artifact {artifact.filename}") |
+| > 2391         report_step("Verifying artifact")                            |
+|   2392         artifact = self.verify_artifact(artifact, full=True)         |
+|   2393         try:                                                         |
+|   2394             check_selected_artifact(artifact, plan.artifact)         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2264 in report   |
+|                                                                             |
+|   2261     ) -> PreparedExecutionPlan:                                      |
+|   2262         def report(message: str) -> None:                            |
+|   2263             if on_progress is not None:                              |
+| > 2264                 on_progress(message)                                 |
+|   2265                                                                      |
+|   2266         hw = hardware                                                |
+|   2267         if hw is None:                                               |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:61 in progress     |
+|                                                                             |
+|    58         if as_json:                                                   |
+|    59             emit("progress", message=message)                         |
+|    60         else:                                                         |
+| >  61             console.print(message, highlight=False, markup=False)     |
+|    62                                                                       |
+|    63     reader = LlamaBenchProgress(FASTEST_REPETITIONS)                  |
+|    64                                                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\app.py:394 in benchmark_command |
+|                                                                             |
+|   391             code=run_benchmark_history(reference,                     |
+|       quantization=quantization, as_json=as_json)                           |
+|   392         )                                                             |
+|   393     raise typer.Exit(                                                 |
+| > 394         code=run_benchmark_speed(                                     |
+|   395             reference, quantization=quantization, as_json=as_json,    |
+|       allow_download=download                                               |
+|   396         )                                                             |
+|   397     )                                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:102 in             |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    99     except ArtifactError as exc:                                      |
+|   100         return fail(4, str(exc))                                      |
+|   101     except (ExecutionPlanningError, JaullError, OSError, ValueError)  |
+|       as exc:                                                               |
+| > 102         return fail(6, str(exc))                                      |
+|   103                                                                       |
+|   104     observation = result.record.observation                           |
+|   105     if not observation.success:                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:79 in fail         |
+|                                                                             |
+|    76         if as_json:                                                   |
+|    77             emit("error", message=message, code=code)                 |
+|    78         else:                                                         |
+| >  79             console.print(f"Error: {message}", style="red",           |
+|       highlight=False, markup=False)                                        |
+|    80         return code                                                   |
+|    81                                                                       |
+|    82     resolved = advisor or AdvisorService.default()                    |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-1.5B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-1.5b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 153.9 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 43.4 tok/s
+Prompt: 153.9 tok/s (▒ 4.2, 512 tokens)
+Generation: 43.4 tok/s (▒ 0.2, 128 tokens)
+Saved as bench-98f602b3-861e-46d1-b32b-9351edd7166d.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-1.5B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-1.5B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-1.5b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 155.3 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 43.3 tok/s
+Prompt: 155.2 tok/s (▒ 2.6, 512 tokens)
+Generation: 43.3 tok/s (▒ 0.3, 128 tokens)
+Saved as bench-074d80f6-e85a-4b96-a8bf-568d6b9fa278.
+Error: Repository 'Qwen/Qwen2.5-0.5B-Instruct' is not a GGUF repository. Only GGUF is supported in this phase.
+Error: Repository 'Qwen/Qwen2.5-0.5B-Instruct' is not a GGUF repository. Only GGUF is supported in this phase.
+Error: Repository 'Qwen/Qwen2.5-0.5B-Instruct' is not a GGUF repository. Only GGUF is supported in this phase.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-3B-Instruct-GGUF (Q2_K)
+Downloading artifact
+uv : +--------------------- Traceback (most recent call last) ---------------------+
+En C:\Users\Antoni\Desktop\Jaull\scripts\tfg\bucle.ps1: 38 Carácter: 9
++         uv run jaull benchmark $repo -q $quant --download 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (+--------------...--------------+:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:91 in              |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    88                            "downloads it, then measures).")           |
+|    89         progress("Planning how to run it on this PC")                 |
+|    90         plan = plan_builder(resolved, repo_id, artifact)              |
+| >  91         prepared = resolved.prepare_execution_plan(plan,              |
+|       on_progress=progress, for_benchmark=True)                             |
+|    92         # The plan's preparation downloads a missing file (with       |
+|       progress) when allowed.                                               |
+|    93         result = resolved.benchmark_plan_speed(prepared.plan,         |
+|       allow_download=allow_download,                                        |
+|    94                                                on_progress=progress,  |
+|       on_bench_line=bench_line)                                             |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2283 in          |
+| prepare_execution_plan                                                      |
+|                                                                             |
+|   2280         )                                                            |
+|   2281         # Artifact preparation needs only the runtime family.        |
+|        Resolve the final                                                    |
+|   2282         # launch after the local file and runtime capability are     |
+|        available.                                                           |
+| > 2283         artifact = self._prepare_plan_artifact(plan, plan.runtime,   |
+|        report)                                                              |
+|   2284         report("Selecting compute backend")                          |
+|   2285         selection = self.select_runtime_backend(hw)                  |
+|   2286         if plan.backend_selection is not None:                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2391 in          |
+| _prepare_plan_artifact                                                      |
+|                                                                             |
+|   2388             artifact = self.download_artifact(artifact,              |
+|        DownloadProgressReporter(report_step))                               |
+|   2389         else:                                                        |
+|   2390             report_step(f"Reuse local artifact {artifact.filename}") |
+| > 2391         report_step("Verifying artifact")                            |
+|   2392         artifact = self.verify_artifact(artifact, full=True)         |
+|   2393         try:                                                         |
+|   2394             check_selected_artifact(artifact, plan.artifact)         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2264 in report   |
+|                                                                             |
+|   2261     ) -> PreparedExecutionPlan:                                      |
+|   2262         def report(message: str) -> None:                            |
+|   2263             if on_progress is not None:                              |
+| > 2264                 on_progress(message)                                 |
+|   2265                                                                      |
+|   2266         hw = hardware                                                |
+|   2267         if hw is None:                                               |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:61 in progress     |
+|                                                                             |
+|    58         if as_json:                                                   |
+|    59             emit("progress", message=message)                         |
+|    60         else:                                                         |
+| >  61             console.print(message, highlight=False, markup=False)     |
+|    62                                                                       |
+|    63     reader = LlamaBenchProgress(FASTEST_REPETITIONS)                  |
+|    64                                                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\app.py:394 in benchmark_command |
+|                                                                             |
+|   391             code=run_benchmark_history(reference,                     |
+|       quantization=quantization, as_json=as_json)                           |
+|   392         )                                                             |
+|   393     raise typer.Exit(                                                 |
+| > 394         code=run_benchmark_speed(                                     |
+|   395             reference, quantization=quantization, as_json=as_json,    |
+|       allow_download=download                                               |
+|   396         )                                                             |
+|   397     )                                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:102 in             |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    99     except ArtifactError as exc:                                      |
+|   100         return fail(4, str(exc))                                      |
+|   101     except (ExecutionPlanningError, JaullError, OSError, ValueError)  |
+|       as exc:                                                               |
+| > 102         return fail(6, str(exc))                                      |
+|   103                                                                       |
+|   104     observation = result.record.observation                           |
+|   105     if not observation.success:                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:79 in fail         |
+|                                                                             |
+|    76         if as_json:                                                   |
+|    77             emit("error", message=message, code=code)                 |
+|    78         else:                                                         |
+| >  79             console.print(f"Error: {message}", style="red",           |
+|       highlight=False, markup=False)                                        |
+|    80         return code                                                   |
+|    81                                                                       |
+|    82     resolved = advisor or AdvisorService.default()                    |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-3B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-3b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 76.3 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 24.3 tok/s
+Prompt: 76.3 tok/s (▒ 0.8, 512 tokens)
+Generation: 24.3 tok/s (▒ 0.1, 128 tokens)
+Saved as bench-15e7eb68-b55b-4753-abe3-58ad970adf97.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-3B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-3b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 75.4 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 24.4 tok/s
+Prompt: 75.4 tok/s (▒ 0.1, 512 tokens)
+Generation: 24.4 tok/s (▒ 0.1, 128 tokens)
+Saved as bench-8f7f6f47-77f1-4499-9ed2-d90284374cb5.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q4_K_M)
+Downloading artifact
+uv : +--------------------- Traceback (most recent call last) ---------------------+
+En C:\Users\Antoni\Desktop\Jaull\scripts\tfg\bucle.ps1: 38 Carácter: 9
++         uv run jaull benchmark $repo -q $quant --download 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (+--------------...--------------+:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:91 in              |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    88                            "downloads it, then measures).")           |
+|    89         progress("Planning how to run it on this PC")                 |
+|    90         plan = plan_builder(resolved, repo_id, artifact)              |
+| >  91         prepared = resolved.prepare_execution_plan(plan,              |
+|       on_progress=progress, for_benchmark=True)                             |
+|    92         # The plan's preparation downloads a missing file (with       |
+|       progress) when allowed.                                               |
+|    93         result = resolved.benchmark_plan_speed(prepared.plan,         |
+|       allow_download=allow_download,                                        |
+|    94                                                on_progress=progress,  |
+|       on_bench_line=bench_line)                                             |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2283 in          |
+| prepare_execution_plan                                                      |
+|                                                                             |
+|   2280         )                                                            |
+|   2281         # Artifact preparation needs only the runtime family.        |
+|        Resolve the final                                                    |
+|   2282         # launch after the local file and runtime capability are     |
+|        available.                                                           |
+| > 2283         artifact = self._prepare_plan_artifact(plan, plan.runtime,   |
+|        report)                                                              |
+|   2284         report("Selecting compute backend")                          |
+|   2285         selection = self.select_runtime_backend(hw)                  |
+|   2286         if plan.backend_selection is not None:                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2391 in          |
+| _prepare_plan_artifact                                                      |
+|                                                                             |
+|   2388             artifact = self.download_artifact(artifact,              |
+|        DownloadProgressReporter(report_step))                               |
+|   2389         else:                                                        |
+|   2390             report_step(f"Reuse local artifact {artifact.filename}") |
+| > 2391         report_step("Verifying artifact")                            |
+|   2392         artifact = self.verify_artifact(artifact, full=True)         |
+|   2393         try:                                                         |
+|   2394             check_selected_artifact(artifact, plan.artifact)         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2264 in report   |
+|                                                                             |
+|   2261     ) -> PreparedExecutionPlan:                                      |
+|   2262         def report(message: str) -> None:                            |
+|   2263             if on_progress is not None:                              |
+| > 2264                 on_progress(message)                                 |
+|   2265                                                                      |
+|   2266         hw = hardware                                                |
+|   2267         if hw is None:                                               |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:61 in progress     |
+|                                                                             |
+|    58         if as_json:                                                   |
+|    59             emit("progress", message=message)                         |
+|    60         else:                                                         |
+| >  61             console.print(message, highlight=False, markup=False)     |
+|    62                                                                       |
+|    63     reader = LlamaBenchProgress(FASTEST_REPETITIONS)                  |
+|    64                                                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\app.py:394 in benchmark_command |
+|                                                                             |
+|   391             code=run_benchmark_history(reference,                     |
+|       quantization=quantization, as_json=as_json)                           |
+|   392         )                                                             |
+|   393     raise typer.Exit(                                                 |
+| > 394         code=run_benchmark_speed(                                     |
+|   395             reference, quantization=quantization, as_json=as_json,    |
+|       allow_download=download                                               |
+|   396         )                                                             |
+|   397     )                                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:102 in             |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    99     except ArtifactError as exc:                                      |
+|   100         return fail(4, str(exc))                                      |
+|   101     except (ExecutionPlanningError, JaullError, OSError, ValueError)  |
+|       as exc:                                                               |
+| > 102         return fail(6, str(exc))                                      |
+|   103                                                                       |
+|   104     observation = result.record.observation                           |
+|   105     if not observation.success:                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:79 in fail         |
+|                                                                             |
+|    76         if as_json:                                                   |
+|    77             emit("error", message=message, code=code)                 |
+|    78         else:                                                         |
+| >  79             console.print(f"Error: {message}", style="red",           |
+|       highlight=False, markup=False)                                        |
+|    80         return code                                                   |
+|    81                                                                       |
+|    82     resolved = advisor or AdvisorService.default()                    |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Ornith-1.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 32.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 6.0 tok/s
+Prompt: 32.1 tok/s (▒ 0.7, 512 tokens)
+Generation: 6.0 tok/s (▒ 0.0, 128 tokens)
+Saved as bench-29dce46a-cae3-4e5c-84a5-42b98d1317a1.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Ornith-1.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 30.9 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 6.1 tok/s
+Prompt: 30.9 tok/s (▒ 1.2, 512 tokens)
+Generation: 6.0 tok/s (▒ 0.0, 128 tokens)
+Saved as bench-661c068f-e5a3-4fe8-b840-330157c310f8.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q4_K_M)
+Downloading artifact
+uv : +--------------------- Traceback (most recent call last) ---------------------+
+En C:\Users\Antoni\Desktop\Jaull\scripts\tfg\bucle.ps1: 38 Carácter: 9
++         uv run jaull benchmark $repo -q $quant --download 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (+--------------...--------------+:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:91 in              |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    88                            "downloads it, then measures).")           |
+|    89         progress("Planning how to run it on this PC")                 |
+|    90         plan = plan_builder(resolved, repo_id, artifact)              |
+| >  91         prepared = resolved.prepare_execution_plan(plan,              |
+|       on_progress=progress, for_benchmark=True)                             |
+|    92         # The plan's preparation downloads a missing file (with       |
+|       progress) when allowed.                                               |
+|    93         result = resolved.benchmark_plan_speed(prepared.plan,         |
+|       allow_download=allow_download,                                        |
+|    94                                                on_progress=progress,  |
+|       on_bench_line=bench_line)                                             |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2283 in          |
+| prepare_execution_plan                                                      |
+|                                                                             |
+|   2280         )                                                            |
+|   2281         # Artifact preparation needs only the runtime family.        |
+|        Resolve the final                                                    |
+|   2282         # launch after the local file and runtime capability are     |
+|        available.                                                           |
+| > 2283         artifact = self._prepare_plan_artifact(plan, plan.runtime,   |
+|        report)                                                              |
+|   2284         report("Selecting compute backend")                          |
+|   2285         selection = self.select_runtime_backend(hw)                  |
+|   2286         if plan.backend_selection is not None:                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2391 in          |
+| _prepare_plan_artifact                                                      |
+|                                                                             |
+|   2388             artifact = self.download_artifact(artifact,              |
+|        DownloadProgressReporter(report_step))                               |
+|   2389         else:                                                        |
+|   2390             report_step(f"Reuse local artifact {artifact.filename}") |
+| > 2391         report_step("Verifying artifact")                            |
+|   2392         artifact = self.verify_artifact(artifact, full=True)         |
+|   2393         try:                                                         |
+|   2394             check_selected_artifact(artifact, plan.artifact)         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2264 in report   |
+|                                                                             |
+|   2261     ) -> PreparedExecutionPlan:                                      |
+|   2262         def report(message: str) -> None:                            |
+|   2263             if on_progress is not None:                              |
+| > 2264                 on_progress(message)                                 |
+|   2265                                                                      |
+|   2266         hw = hardware                                                |
+|   2267         if hw is None:                                               |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:61 in progress     |
+|                                                                             |
+|    58         if as_json:                                                   |
+|    59             emit("progress", message=message)                         |
+|    60         else:                                                         |
+| >  61             console.print(message, highlight=False, markup=False)     |
+|    62                                                                       |
+|    63     reader = LlamaBenchProgress(FASTEST_REPETITIONS)                  |
+|    64                                                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\app.py:394 in benchmark_command |
+|                                                                             |
+|   391             code=run_benchmark_history(reference,                     |
+|       quantization=quantization, as_json=as_json)                           |
+|   392         )                                                             |
+|   393     raise typer.Exit(                                                 |
+| > 394         code=run_benchmark_speed(                                     |
+|   395             reference, quantization=quantization, as_json=as_json,    |
+|       allow_download=download                                               |
+|   396         )                                                             |
+|   397     )                                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:102 in             |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    99     except ArtifactError as exc:                                      |
+|   100         return fail(4, str(exc))                                      |
+|   101     except (ExecutionPlanningError, JaullError, OSError, ValueError)  |
+|       as exc:                                                               |
+| > 102         return fail(6, str(exc))                                      |
+|   103                                                                       |
+|   104     observation = result.record.observation                           |
+|   105     if not observation.success:                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:79 in fail         |
+|                                                                             |
+|    76         if as_json:                                                   |
+|    77             emit("error", message=message, code=code)                 |
+|    78         else:                                                         |
+| >  79             console.print(f"Error: {message}", style="red",           |
+|       highlight=False, markup=False)                                        |
+|    80         return code                                                   |
+|    81                                                                       |
+|    82     resolved = advisor or AdvisorService.default()                    |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Qwen3.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 34.8 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 6.0 tok/s
+Prompt: 34.8 tok/s (▒ 0.2, 512 tokens)
+Generation: 6.0 tok/s (▒ 0.0, 128 tokens)
+Saved as bench-a915af1c-192e-4b16-badb-6b57da565a34.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q4_K_M)
+Reuse local artifact Qwen3.5-9B-Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 31.8 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 5.9 tok/s
+Prompt: 31.8 tok/s (▒ 0.1, 512 tokens)
+Generation: 5.9 tok/s (▒ 0.3, 128 tokens)
+Saved as bench-8860019d-23dd-4fa5-ba1e-5cf76ec5cbc2.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF
+Estimating selected execution path
+Resolve artifact for mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF (Q4_K_M)
+Downloading artifact
+uv : +--------------------- Traceback (most recent call last) ---------------------+
+En C:\Users\Antoni\Desktop\Jaull\scripts\tfg\bucle.ps1: 38 Carácter: 9
++         uv run jaull benchmark $repo -q $quant --download 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (+--------------...--------------+:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:91 in              |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    88                            "downloads it, then measures).")           |
+|    89         progress("Planning how to run it on this PC")                 |
+|    90         plan = plan_builder(resolved, repo_id, artifact)              |
+| >  91         prepared = resolved.prepare_execution_plan(plan,              |
+|       on_progress=progress, for_benchmark=True)                             |
+|    92         # The plan's preparation downloads a missing file (with       |
+|       progress) when allowed.                                               |
+|    93         result = resolved.benchmark_plan_speed(prepared.plan,         |
+|       allow_download=allow_download,                                        |
+|    94                                                on_progress=progress,  |
+|       on_bench_line=bench_line)                                             |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2283 in          |
+| prepare_execution_plan                                                      |
+|                                                                             |
+|   2280         )                                                            |
+|   2281         # Artifact preparation needs only the runtime family.        |
+|        Resolve the final                                                    |
+|   2282         # launch after the local file and runtime capability are     |
+|        available.                                                           |
+| > 2283         artifact = self._prepare_plan_artifact(plan, plan.runtime,   |
+|        report)                                                              |
+|   2284         report("Selecting compute backend")                          |
+|   2285         selection = self.select_runtime_backend(hw)                  |
+|   2286         if plan.backend_selection is not None:                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2391 in          |
+| _prepare_plan_artifact                                                      |
+|                                                                             |
+|   2388             artifact = self.download_artifact(artifact,              |
+|        DownloadProgressReporter(report_step))                               |
+|   2389         else:                                                        |
+|   2390             report_step(f"Reuse local artifact {artifact.filename}") |
+| > 2391         report_step("Verifying artifact")                            |
+|   2392         artifact = self.verify_artifact(artifact, full=True)         |
+|   2393         try:                                                         |
+|   2394             check_selected_artifact(artifact, plan.artifact)         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\advisor\service.py:2264 in report   |
+|                                                                             |
+|   2261     ) -> PreparedExecutionPlan:                                      |
+|   2262         def report(message: str) -> None:                            |
+|   2263             if on_progress is not None:                              |
+| > 2264                 on_progress(message)                                 |
+|   2265                                                                      |
+|   2266         hw = hardware                                                |
+|   2267         if hw is None:                                               |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:61 in progress     |
+|                                                                             |
+|    58         if as_json:                                                   |
+|    59             emit("progress", message=message)                         |
+|    60         else:                                                         |
+| >  61             console.print(message, highlight=False, markup=False)     |
+|    62                                                                       |
+|    63     reader = LlamaBenchProgress(FASTEST_REPETITIONS)                  |
+|    64                                                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\app.py:394 in benchmark_command |
+|                                                                             |
+|   391             code=run_benchmark_history(reference,                     |
+|       quantization=quantization, as_json=as_json)                           |
+|   392         )                                                             |
+|   393     raise typer.Exit(                                                 |
+| > 394         code=run_benchmark_speed(                                     |
+|   395             reference, quantization=quantization, as_json=as_json,    |
+|       allow_download=download                                               |
+|   396         )                                                             |
+|   397     )                                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:102 in             |
+| run_benchmark_speed                                                         |
+|                                                                             |
+|    99     except ArtifactError as exc:                                      |
+|   100         return fail(4, str(exc))                                      |
+|   101     except (ExecutionPlanningError, JaullError, OSError, ValueError)  |
+|       as exc:                                                               |
+| > 102         return fail(6, str(exc))                                      |
+|   103                                                                       |
+|   104     observation = result.record.observation                           |
+|   105     if not observation.success:                                       |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\src\jaull\cli\benchmark.py:79 in fail         |
+|                                                                             |
+|    76         if as_json:                                                   |
+|    77             emit("error", message=message, code=code)                 |
+|    78         else:                                                         |
+| >  79             console.print(f"Error: {message}", style="red",           |
+|       highlight=False, markup=False)                                        |
+|    80         return code                                                   |
+|    81                                                                       |
+|    82     resolved = advisor or AdvisorService.default()                    |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:1704  |
+| in print                                                                    |
+|                                                                             |
+|   1701                 overflow = "ignore"                                  |
+|   1702             crop = False                                             |
+|   1703         render_hooks = self._render_hooks[:]                         |
+| > 1704         with self:                                                   |
+|   1705             renderables = self._collect_renderables(                 |
+|   1706                 objects,                                             |
+|   1707                 sep,                                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:864   |
+| in __exit__                                                                 |
+|                                                                             |
+|    861                                                                      |
+|    862     def __exit__(self, exc_type: Any, exc_value: Any, traceback:     |
+|        Any) -> None:                                                        |
+|    863         """Exit buffer context."""                                   |
+| >  864         self._exit_buffer()                                          |
+|    865                                                                      |
+|    866     def begin_capture(self) -> None:                                 |
+|    867         """Begin capturing console output. Call :meth:`end_capture`  |
+|        to exit capture mode and return output."""                           |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:820   |
+| in _exit_buffer                                                             |
+|                                                                             |
+|    817     def _exit_buffer(self) -> None:                                  |
+|    818         """Leave buffer context, and render content if required."""  |
+|    819         self._buffer_index -= 1                                      |
+| >  820         self._check_buffer()                                         |
+|    821                                                                      |
+|    822     def set_live(self, live: "Live") -> bool:                        |
+|    823         """Set Live instance. Used by Live context manager (no need  |
+|        to call directly).                                                   |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2055  |
+| in _check_buffer                                                            |
+|                                                                             |
+|   2052             return                                                   |
+|   2053                                                                      |
+|   2054         try:                                                         |
+| > 2055             self._write_buffer()                                     |
+|   2056         except BrokenPipeError:                                      |
+|   2057             self.on_broken_pipe()                                    |
+|   2058                                                                      |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\console.py:2091  |
+| in _write_buffer                                                            |
+|                                                                             |
+|   2088                             if self.no_color and self._color_system: |
+|   2089                                 buffer =                             |
+|        list(Segment.remove_color(buffer))                                   |
+|   2090                                                                      |
+| > 2091                             legacy_windows_render(buffer,            |
+|        LegacyWindowsTerm(self.file))                                        |
+|   2092                         else:                                        |
+|   2093                             # Either a non-std stream on legacy      |
+|        Windows, or modern Windows.                                          |
+|   2094                             text =                                   |
+|        self._render_buffer(self._buffer[:])                                 |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_windows_rendere |
+| r.py:19 in legacy_windows_render                                            |
+|                                                                             |
+|   16             if style:                                                  |
+|   17                 term.write_styled(text, style)                         |
+|   18             else:                                                      |
+| > 19                 term.write_text(text)                                  |
+|   20         else:                                                          |
+|   21             control_codes: Sequence[ControlCode] = control             |
+|   22             for control_code in control_codes:                         |
+|                                                                             |
+| C:\Users\Antoni\Desktop\Jaull\.venv\Lib\site-packages\rich\_win32_console.p |
+| y:402 in write_text                                                         |
+|                                                                             |
+|   399         Args:                                                         |
+|   400             text (str): The text to write to the console              |
+|   401         """                                                           |
+| > 402         self.write(text)                                              |
+|   403         self.flush()                                                  |
+|   404                                                                       |
+|   405     def write_styled(self, text: str, style: Style) -> None:          |
+|                                                                             |
+| C:\Users\Antoni\AppData\Local\Programs\Python\Python312\Lib\encodings\cp125 |
+| 2.py:19 in encode                                                           |
+|                                                                             |
+|    16                                                                       |
+|    17 class IncrementalEncoder(codecs.IncrementalEncoder):                  |
+|    18     def encode(self, input, final=False):                             |
+| >  19         return                                                        |
+|       codecs.charmap_encode(input,self.errors,encoding_table)[0]            |
+|    20                                                                       |
+|    21 class IncrementalDecoder(codecs.IncrementalDecoder):                  |
+|    22     def decode(self, input, final=False):                             |
++-----------------------------------------------------------------------------+
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 21-40: 
+character maps to <undefined>
+Planning how to run it on this PC
+Scanning hardware
+Inspecting mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF
+Estimating selected execution path
+Resolve artifact for mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF (Q4_K_M)
+Reuse local artifact DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 32.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 6.0 tok/s
+Prompt: 32.1 tok/s (▒ 0.7, 512 tokens)
+Generation: 6.0 tok/s (▒ 0.1, 128 tokens)
+Saved as bench-45c6fda3-aa8e-47d7-9c37-07a0445b63b7.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF
+Estimating selected execution path
+Resolve artifact for mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF (Q4_K_M)
+Reuse local artifact DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 30.7 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 6.0 tok/s
+Prompt: 30.7 tok/s (▒ 0.7, 512 tokens)
+Generation: 6.0 tok/s (▒ 0.0, 128 tokens)
+Saved as bench-efcde613-5e4c-4b64-a0f6-4eadafed1d36.
