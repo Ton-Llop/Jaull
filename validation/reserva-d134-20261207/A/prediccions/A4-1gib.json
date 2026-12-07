@@ -1,0 +1,231 @@
+{
+  "schema_version": 3,
+  "model": {
+    "repo_id": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+    "repository_type": "gguf",
+    "author": "bartowski",
+    "pipeline_tag": "text-generation",
+    "library_name": null,
+    "license": "apache-2.0",
+    "gated": false
+  },
+  "inference_configuration": {
+    "context_length": 4096,
+    "batch_size": 1,
+    "target_device": "auto",
+    "precision": null,
+    "quantization": "Q4_K_M",
+    "kv_cache_dtype": "float16",
+    "safety_margin_percent": null,
+    "device_reserve_bytes": 1073741824,
+    "ram_reserve_bytes": null
+  },
+  "memory": {
+    "weights_bytes": 4372812000,
+    "kv_cache_bytes": 536870912,
+    "runtime_overhead_bytes": 268435456,
+    "device_reserve_bytes": 1073741824,
+    "safety_margin_bytes": 0,
+    "total_bytes": 6251860192,
+    "components": [
+      {
+        "name": "Weights",
+        "bytes": 4372812000,
+        "source": "exact",
+        "confidence": "high",
+        "explanation": "Exact remote file size of the Q4_K_M variant."
+      },
+      {
+        "name": "KV cache",
+        "bytes": 536870912,
+        "source": "derived",
+        "confidence": "high",
+        "explanation": "32 layers x 8 KV heads x 128 head_dim x 4096 tokens x batch 1 x 2 bytes x 1 sessions x 2."
+      },
+      {
+        "name": "Runtime overhead",
+        "bytes": 268435456,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "Base 0.25 GiB, not scaled with the weights (llama.cpp compute buffers measured at 0.1-0.2 GiB)."
+      },
+      {
+        "name": "Device reserve",
+        "bytes": 1073741824,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "Configured VRAM reserve of 1.00 GiB."
+      }
+    ]
+  },
+  "weights": {
+    "num_parameters": null,
+    "bits_per_parameter": null,
+    "precision": null,
+    "gguf_variant": "Q4_K_M",
+    "transformer_block_decomposition": {
+      "total_weight_bytes": 4372812000,
+      "estimated_transformer_block_weight_bytes": 4372812000,
+      "estimated_non_block_weight_bytes": 0,
+      "estimated_bytes_per_transformer_block": 136650375,
+      "total_transformer_blocks": 32,
+      "method": "uniform_weight_fallback"
+    }
+  },
+  "kv_cache": {
+    "layers": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "context_length": 4096,
+    "batch_size": 1,
+    "dtype_bytes": 2,
+    "formula": "kv_bytes = 2 * num_layers * num_kv_heads * head_dim * context * batch * concurrent_users * bytes_per_kv_element",
+    "notes": [
+      "Grouped-Query Attention: 8 KV heads for 32 attention heads."
+    ]
+  },
+  "hardware": {
+    "available_vram_bytes": 5448671232,
+    "available_ram_bytes": 11120513024
+  },
+  "assessment": {
+    "status": "offloading_required",
+    "confidence": "low",
+    "target_device": "auto",
+    "effective_device": "gpu",
+    "utilisation_ratio": 0.9989186290107951,
+    "reasons": [
+      "Model does not fit fully in VRAM, but a valid GPU/RAM weight placement fits without treating RAM and VRAM as one pool."
+    ],
+    "warnings": []
+  },
+  "hardware_fit": {
+    "mode": "gpu_offload",
+    "memory_topology": "discrete_memory",
+    "placement_method": "transformer_blocks",
+    "gpu_transformer_blocks": 27,
+    "total_transformer_blocks": 32,
+    "offload_diagnostics": {
+      "search_ceiling_transformer_blocks": 28,
+      "selected": {
+        "gpu_transformer_blocks": 27,
+        "gpu_required_bytes": 5442779197,
+        "ram_required_bytes": 809080995,
+        "available_vram_bytes": 5448671232,
+        "excess_bytes": 0,
+        "headroom_bytes": 5892035,
+        "gpu_weight_bytes": 3689560125,
+        "ram_weight_bytes": 683251875,
+        "kv_cache_bytes": 536870912,
+        "gpu_kv_cache_bytes": 452984832,
+        "ram_kv_cache_bytes": 83886080,
+        "device_reserve_bytes": 1073741824,
+        "gpu_overhead_bytes": 226492416,
+        "gpu_safety_margin_bytes": 0,
+        "ram_overhead_bytes": 41943040,
+        "ram_safety_margin_bytes": 0
+      },
+      "first_rejected_higher": {
+        "gpu_transformer_blocks": 28,
+        "gpu_required_bytes": 5604595396,
+        "ram_required_bytes": 647264796,
+        "available_vram_bytes": 5448671232,
+        "excess_bytes": 155924164,
+        "headroom_bytes": 0,
+        "gpu_weight_bytes": 3826210500,
+        "ram_weight_bytes": 546601500,
+        "kv_cache_bytes": 536870912,
+        "gpu_kv_cache_bytes": 469762048,
+        "ram_kv_cache_bytes": 67108864,
+        "device_reserve_bytes": 1073741824,
+        "gpu_overhead_bytes": 234881024,
+        "gpu_safety_margin_bytes": 0,
+        "ram_overhead_bytes": 33554432,
+        "ram_safety_margin_bytes": 0
+      }
+    },
+    "gpu_required_bytes": 5442779197,
+    "gpu_physical_bytes": 4369037373,
+    "gpu_weight_bytes": 3689560125,
+    "gpu_kv_cache_bytes": 452984832,
+    "gpu_overhead_bytes": 226492416,
+    "gpu_safety_margin_bytes": 0,
+    "ram_required_bytes": 809080995,
+    "ram_physical_bytes": 809080995,
+    "ram_weight_bytes": 683251875,
+    "ram_kv_cache_bytes": 83886080,
+    "ram_overhead_bytes": 41943040,
+    "ram_safety_margin_bytes": 0,
+    "device_reserve_bytes": 1073741824,
+    "available_vram_bytes": 5448671232,
+    "available_ram_bytes": 11120513024,
+    "reason": "Model does not fit fully in VRAM, but a valid GPU/RAM weight placement fits without treating RAM and VRAM as one pool.",
+    "warnings": []
+  },
+  "assumptions": [
+    "Selected explicitly by user: Q4_K_M.",
+    "KV cache dtype assumed to be float16.",
+    "GGUF GPU headroom: at least 1 GiB of VRAM.",
+    "No automatic percentage margin is added to GGUF headroom."
+  ],
+  "warnings": [
+    "Repository contains 23 GGUF artifact representations (F32, IQ1_M, IQ1_S, IQ2_M, IQ2_S, IQ2_XS, IQ2_XXS, IQ3_M, IQ3_S, IQ3_XS, IQ3_XXS, IQ4_NL, IQ4_XS, Q2_K, Q3_K_L, Q3_K_M, Q3_K_S, Q4_K_M, Q4_K_S, Q5_K_M, Q5_K_S, Q6_K, Q8_0); only one is loaded at a time.",
+    "GGUF header read up to its tokenizer; every key the memory estimate reads was present, the rest was not fetched.",
+    "Base model could not be resolved from model card, GGUF header or URLs.",
+    "Grouped-Query Attention: 8 KV heads for 32 attention heads."
+  ],
+  "base_model_resolution": {
+    "repo_id": null,
+    "source": "unresolved",
+    "confidence": "low",
+    "evidence": [
+      "Repository name suggests conversion of 'bartowski/Mistral-7B-Instruct-v0.3' but this is only a hint."
+    ],
+    "warnings": [
+      "Base model could not be resolved from model card, GGUF header or URLs."
+    ],
+    "candidates": []
+  },
+  "configuration_sources": {
+    "architectures": "gguf_header",
+    "model_type": "gguf_header",
+    "max_position_embeddings": "gguf_header",
+    "hidden_size": "gguf_header",
+    "num_hidden_layers": "gguf_header",
+    "num_attention_heads": "gguf_header",
+    "num_key_value_heads": "gguf_header"
+  },
+  "architecture": "llama",
+  "runtime_recommendation": {
+    "runtime": "llama.cpp",
+    "command_preview": "llama-server --model Mistral-7B-Instruct-v0.3-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 26",
+    "python_snippet": null,
+    "flags": [
+      {
+        "name": "--model",
+        "value": "Mistral-7B-Instruct-v0.3-GGUF.Q4_K_M.gguf",
+        "source": "user_input",
+        "explanation": "Path to the .gguf file. Download it first with `huggingface-cli download` and pass the resulting local path."
+      },
+      {
+        "name": "--ctx-size",
+        "value": "4096",
+        "source": "estimate",
+        "explanation": "Context length used for the memory estimate."
+      },
+      {
+        "name": "--n-gpu-layers",
+        "value": "26",
+        "source": "hardware",
+        "explanation": "llama.cpp offload units requested by the launch policy. -1 means all."
+      }
+    ],
+    "reasons": [
+      "Offloading required: requesting 26 llama.cpp GPU units from a conservative 32-transformer-block budget (0.13 GiB/block).",
+      "Prompt-token batching uses the llama.cpp runtime default. The estimate's sequence batch size is not a --batch-size token limit."
+    ],
+    "warnings": [],
+    "confidence": "medium",
+    "alternatives": []
+  }
+}

@@ -1,0 +1,9 @@
+id,repo,quant,ctx,file,free_vram_mib,d134_reserve_mib,d134_mode,d134_ngl,1gib_reserve_mib,1gib_mode,1gib_ngl
+A1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_M,4096,Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf,5205,512,gpu_offload,30,1024,gpu_offload,24
+A2,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_M,8192,Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf,5205,512,gpu_offload,27,1024,gpu_offload,21
+A3,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_M,16384,Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf,5205,512,gpu_offload,23,1024,gpu_offload,18
+A4,bartowski/Mistral-7B-Instruct-v0.3-GGUF,Q4_K_M,4096,Mistral-7B-Instruct-v0.3-Q4_K_M.gguf,5197,512,gpu_offload,32,1024,gpu_offload,26
+A5,bartowski/Mistral-7B-Instruct-v0.3-GGUF,Q4_K_M,8192,Mistral-7B-Instruct-v0.3-Q4_K_M.gguf,5197,512,gpu_offload,30,1024,gpu_offload,24
+A6,bartowski/Mistral-7B-Instruct-v0.3-GGUF,Q4_K_M,16384,Mistral-7B-Instruct-v0.3-Q4_K_M.gguf,5197,512,gpu_offload,25,1024,gpu_offload,20
+A7,unsloth/Qwen3.5-4B-GGUF,Q8_0,8192,Qwen3.5-4B-Q8_0.gguf,5197,512,gpu_offload,32,1024,gpu_offload,27
+A8,unsloth/Qwen3.5-4B-GGUF,Q8_0,32768,Qwen3.5-4B-Q8_0.gguf,5197,512,gpu_offload,28,1024,gpu_offload,23
