@@ -3762,9 +3762,12 @@ llançament). La regla és retrospectiva: surt de dades ja vistes. La validació
 [preregistre](preregistre-reserva-d134.md), amb models nous a la RTX 2060, la RTX 4060 i, si es pot, la B60. Quan el
 model hi cap sencer, Jaull escriu `--n-gpu-layers -1`, que llama.cpp b11889 llegeix com «ajusta-ho tu» amb el seu propi
 marge d'1 GiB. Per això el pla hi afegeix `--fit-target` amb la reserva de l'estimació (`runtime/llama_cpp.py`), i
-`jaull run` i `jaull serve` el passen a llama.cpp. `jaull benchmark` (llama-bench) no el rep.
+`jaull run` i `jaull serve` el passen a llama.cpp. `jaull benchmark` (llama-bench) no el rep. A la RTX 2060 (7 de
+desembre) es compleixen H1 i H2: les vuit configuracions de D134 funcionen, amb 5 o 6 capes més a la GPU i una generació
+entre 1,44 i 2,90 vegades més ràpida amb el context ple. Falten la RTX 4060 i la B60.
 
-**Fonts:** [resultats de reserves](resultats-marges-2060.md), `scripts/tfg/analisi_estimador.py` (marges de la B60).
+**Fonts:** [resultats de reserves](resultats-marges-2060.md), [resultats de D134](resultats-reserva-d134.md),
+`scripts/tfg/analisi_estimador.py` (marges de la B60).
 
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
