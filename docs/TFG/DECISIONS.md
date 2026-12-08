@@ -3759,9 +3759,10 @@ parella que es va mesurar a la campanya de reserves.
 
 **Estat:** IMPLEMENTED (`estimator/policies.py`, `estimator/service.py`, `runtime/policies.py` i les dues polítiques de
 llançament). La regla és retrospectiva: surt de dades ja vistes. La validació és el
-[preregistre](preregistre-reserva-d134.md), amb models nous a la RTX 2060, la RTX 4060 i, si es pot, la B60. Pendent: quan
-el model hi cap sencer, Jaull escriu `--n-gpu-layers -1`, i llama.cpp b11889 ho llegeix com «ajusta-ho tu» amb el seu
-propi marge d'1 GiB.
+[preregistre](preregistre-reserva-d134.md), amb models nous a la RTX 2060, la RTX 4060 i, si es pot, la B60. Quan el
+model hi cap sencer, Jaull escriu `--n-gpu-layers -1`, que llama.cpp b11889 llegeix com «ajusta-ho tu» amb el seu propi
+marge d'1 GiB. Per això el pla hi afegeix `--fit-target` amb la reserva de l'estimació (`runtime/llama_cpp.py`), i
+`jaull run` i `jaull serve` el passen a llama.cpp. `jaull benchmark` (llama-bench) no el rep.
 
 **Fonts:** [resultats de reserves](resultats-marges-2060.md), `scripts/tfg/analisi_estimador.py` (marges de la B60).
 

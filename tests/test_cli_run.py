@@ -377,7 +377,7 @@ def test_run_without_flags_plans_automatically_and_is_not_cpu_only(capsys: Any) 
     assert advisor.planned[-1]["estimate"] is not None
     assert advisor.planned[-1]["overrides"].n_gpu_layers is None
     _, _, runtime = advisor.runs[0]
-    assert _flag(runtime, "--n-gpu-layers") == "23"  # AUTO, not "0"
+    assert _flag(runtime, "--n-gpu-layers") == "26"  # AUTO, not "0"
 
 
 def test_run_with_zero_is_explicit_cpu_and_skips_estimation(capsys: Any) -> None:

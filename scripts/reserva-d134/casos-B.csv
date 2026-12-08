@@ -1,0 +1,8 @@
+id,repo,quant,ctx
+B1,unsloth/Qwen3.5-9B-GGUF,Q4_K_M,8192
+B2,unsloth/Qwen3.5-9B-GGUF,Q4_K_M,16384
+B3,unsloth/Qwen3.5-9B-GGUF,Q4_K_M,32768
+B4,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q5_K_M,8192
+B5,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q5_K_M,16384
+B6,bartowski/Mistral-7B-Instruct-v0.3-GGUF,Q6_K,8192
+B7,bartowski/Mistral-7B-Instruct-v0.3-GGUF,Q6_K,16384

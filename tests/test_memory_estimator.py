@@ -189,22 +189,24 @@ def _coder_like_gguf(target: TargetDevice = TargetDevice.GPU, **knobs):
     )
 
 
-def test_gguf_total_is_weights_plus_kv_plus_compute_slack_plus_one_gib() -> None:
-    """D123: llama.cpp accepts a load that leaves >= 1 GiB free, so that is the whole headroom."""
+def test_gguf_total_is_weights_plus_kv_plus_compute_slack_plus_the_card_headroom() -> None:
+    """D134: the headroom is the larger of 512 MiB and 3 % of the card, the whole margin (D123)."""
     est = _coder_like_gguf(device_reserve_bytes=512 * MIB)
+    headroom = est.device_reserve.bytes
 
     assert est.runtime_overhead.component.bytes == 256 * MIB
-    assert est.device_reserve.bytes == 1 * GIB
+    assert 512 * MIB < headroom < 1 * GIB  # 3 % of this 24 GB card
     assert est.safety_margin is None
     weights = est.weights.component.bytes
     kv = est.kv_cache.component.bytes
     assert kv == 3072 * MIB  # what llama.cpp measured at 32768 tokens
-    assert est.total_bytes == weights + kv + 256 * MIB + 1 * GIB
+    assert est.total_bytes == weights + kv + 256 * MIB + headroom
 
 
-def test_gguf_reserve_is_never_below_one_gib() -> None:
-    assert _coder_like_gguf(device_reserve_bytes=0).device_reserve.bytes == 1 * GIB
-    assert _coder_like_gguf(device_reserve_bytes=256 * MIB).device_reserve.bytes == 1 * GIB
+def test_gguf_reserve_is_never_below_the_card_headroom() -> None:
+    headroom = _coder_like_gguf(device_reserve_bytes=512 * MIB).device_reserve.bytes
+    assert _coder_like_gguf(device_reserve_bytes=0).device_reserve.bytes == headroom
+    assert _coder_like_gguf(device_reserve_bytes=256 * MIB).device_reserve.bytes == headroom
 
 
 def test_gguf_reserve_above_one_gib_is_kept() -> None:

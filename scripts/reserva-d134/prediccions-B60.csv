@@ -1,0 +1,7 @@
+id,context,weights_mib,kv_mib,left_without_reserve_mib,d134_reserve_mib,d134_fits,1gib_fits
+D1,50176,17697,4704,956,737,True,False
+D2,52224,17697,4896,764,737,True,False
+D3,13824,18932,3456,969,737,True,False
+D4,14848,18932,3712,713,737,False,False
+D5,106496,15702,6809,846,737,True,False
+D6,122880,15702,7833,-178,737,False,False

@@ -267,6 +267,26 @@ def test_runner_passes_confirmed_runtime_device_to_llama_cpp(
     assert command[command.index("--device") + 1] == "Vulkan0"
 
 
+def test_runner_passes_the_planned_fit_target(tmp_path: Path) -> None:
+    model_path = tmp_path / "model.gguf"
+    model_path.write_bytes(b"gguf")
+    backend = _FakeExecutionBackend()
+    runner = LlamaCppRunner(backend=backend, llama_cli_path=_executable(tmp_path))
+    runtime = _runtime(n_gpu_layers=-1)
+    runtime = runtime.model_copy(update={"flags": [
+        *runtime.flags,
+        RuntimeFlag(
+            name="--fit-target", value="512",
+            source=RuntimeFlagSource.POLICY, explanation="D134 reserve",
+        ),
+    ]})
+
+    runner.run(artifact=_artifact(model_path), prompt="Hello", runtime=runtime)
+
+    command = backend.requests[0].command
+    assert command[command.index("--fit-target") + 1] == "512"
+
+
 @pytest.mark.parametrize("flash_attention", ["on", "off", "auto", "invalid"])
 def test_runner_honors_structured_flash_attention_setting(
     tmp_path: Path, flash_attention: str,
