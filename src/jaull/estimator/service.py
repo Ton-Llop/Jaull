@@ -197,9 +197,10 @@ def estimate_memory(
     if is_gguf:
         assumptions.append(
             f"GGUF CPU headroom: {ram_reserve_bytes / policies.MiB:g} MiB of RAM "
-            "(1 GiB by default, as on the GPU)."
+            "(1 GiB by default)."
             if uses_cpu else
-            "GGUF GPU headroom: at least 1 GiB of VRAM."
+            "GGUF GPU headroom: the larger of 512 MiB and 3 % of the VRAM "
+            "(1 GiB if the total is unknown)."
         )
         assumptions.append(
             "No automatic percentage margin is added to GGUF headroom."

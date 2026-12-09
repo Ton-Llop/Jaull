@@ -1,7 +1,11 @@
 # Resultats: reserva de VRAM segons la targeta (D134)
 
-Validació del [preregistre](preregistre-reserva-d134.md). Hi ha la màquina A i la B60. La RTX 4060 (B) s'afegirà aquí
-quan es mesuri. La B60 es presenta a part perquè el preregistre hi fixa un criteri diferent: no s'omple el context.
+Validació del [preregistre](preregistre-reserva-d134.md) a les tres màquines: la RTX 2060 (A), la RTX 4060 (B) i la
+B60. La B60 es presenta a part perquè el preregistre hi fixa un criteri diferent: no s'omple el context.
+
+**H1 i H2 es compleixen a totes les màquines on s'han mesurat.** Les 19 configuracions que tria Jaull amb D134 funcionen
+(8 a la RTX 2060, 7 a la RTX 4060 i 4 a la B60), i a les dues RTX D134 posa més capes a la GPU i genera més de pressa
+en tots els casos (15 de 15).
 
 ## Màquina A, RTX 2060 de 6 GiB
 
@@ -56,6 +60,55 @@ cada execució.
   podria quedar curt. Durant les mesures, la GPU tenia 900 MiB ocupats en repòs per les aplicacions de l'escriptori.
 - Als casos de 16.384 tokens la millora és real però petita en valor absolut (de 2,7 a 3,9 tok/s i de 3,0 a 4,6), i
   aquestes velocitats no serveixen per a un ús interactiu.
+
+## Màquina B, RTX 4060 de 8 GiB
+
+Mesurada el 9 de desembre de 2026: Windows 11, llama.cpp b11889 CUDA. Les prediccions es van comitejar (7d7183d i
+7b81389) abans de les mesures (19228d6). Dades a `validation/reserva-d134-20261209/B/`. La taula surt de
+`scripts/reserva-d134/puntua.py` i la figura, de `scripts/reserva-d134/plot.py`.
+
+### En resum
+
+- **H1 es compleix.** Les set configuracions que tria Jaull amb D134 funcionen: arrenquen, responen amb el context ple i
+  generen els 512 tokens, sense aturar-se per RAM. llama.cpp preveu sempre menys memòria que la lliure, amb un marge
+  d'entre 960 i 1.828 MiB. La VRAM lliure més baixa durant una execució és de 713 MiB (B7, Mistral-7B Q6_K a 16.384
+  tokens).
+- **H2 es compleix, 7 de 7.** Amb D134 hi ha entre 3 i 5 capes més a la GPU. Amb el context ple, la generació va entre
+  1,46 i 2,19 vegades més de pressa, i amb `tg128`, entre 1,33 i 1,75.
+- Als dos primers casos (Qwen3.5-9B a 8.192 i 16.384 tokens), D134 hi posa el model sencer i l'1 GiB no. Són els dos casos
+  de tota la validació on la diferència és entre tenir el model sencer a la GPU o no.
+
+### Taula
+
+| Cas | Model | Context | Capes D134 / 1 GiB | Generació amb el context ple (tok/s) | `tg128` (tok/s) | VRAM lliure mínima (MiB) |
+|---|---|---:|---|---|---|---|
+| B1 | Qwen3.5-9B Q4_K_M | 8.192 | 33 / 30 | 42,3 / 27,0 | 44,6 / 29,1 | 1.590 / 1.854 |
+| B2 | Qwen3.5-9B Q4_K_M | 16.384 | 33 / 28 | 40,7 / 20,5 | 44,6 / 25,5 | 1.317 / 2.032 |
+| B3 | Qwen3.5-9B Q4_K_M | 32.768 | 31 / 26 | 30,2 / 13,8 | 34,5 / 22,4 | 1.049 / 1.751 |
+| B4 | Llama-3.1-8B Q5_K_M | 8.192 | 31 / 26 | 26,6 / 15,1 | 35,1 / 22,8 | 933 / 1.831 |
+| B5 | Llama-3.1-8B Q5_K_M | 16.384 | 27 / 23 | 12,3 / 7,9 | 24,5 / 18,4 | 813 / 1.649 |
+| B6 | Mistral-7B-v0.3 Q6_K | 8.192 | 30 / 26 | 21,8 / 13,8 | 28,6 / 20,3 | 727 / 1.535 |
+| B7 | Mistral-7B-v0.3 Q6_K | 16.384 | 26 / 22 | 9,8 / 6,7 | 20,4 / 14,0 | 713 / 1.649 |
+
+Cada casella dona primer el valor amb D134 (512 MiB en aquesta targeta) i després el valor amb `--device-reserve-gib 1`.
+Els tres models tenen 33 capes per a llama.cpp.
+
+![Generació amb el context ple a la RTX 4060, amb la reserva d'1 GiB i amb D134](figures/d134-rtx4060-ca.png)
+
+### Desviacions
+
+- **Més VRAM lliure que a les prediccions.** Les prediccions es van fer amb 6.719–6.763 MiB lliures i les mesures, amb
+  6.978–6.986 (segons `nvidia-smi`), uns 230–260 MiB més, perquè hi havia menys aplicacions obertes. Els plans són els de
+  les prediccions, de manera que durant les mesures sobrava aquesta diferència. Si es resta, la VRAM lliure més baixa
+  seria d'uns 465 MiB (B7), encara per sobre de zero.
+- **Els plans `-1` es van mesurar amb `-ngl 99`**, com fixa `mesura.ps1`. Per tant, aquí tampoc no s'ha fet servir el
+  `--fit-target` de 30a864b.
+- **Context ple al 86–87 %**, pel mateix motiu que a la RTX 2060.
+
+### Què no diu
+
+- Res fora d'aquesta targeta, aquests tres models i Windows natiu.
+- Els marges més petits (713 i 727 MiB lliures) són als dos casos del Mistral-7B en Q6_K, el fitxer més gran dels tres.
 
 ## B60 de 24 GiB a Biosfer
 

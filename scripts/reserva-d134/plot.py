@@ -26,6 +26,7 @@ NAMES = {
     "Meta-Llama-3.1-8B": "Llama-3.1-8B",
     "Mistral-7B": "Mistral-7B",
     "Qwen3.5-4B": "Qwen3.5-4B",
+    "Qwen3.5-9B": "Qwen3.5-9B",
 }
 
 TEXT = {
@@ -34,12 +35,14 @@ TEXT = {
         "d134": "D134 reserve (512 MiB)",
         "1gib": "1 GiB reserve",
         "layers": "GPU layers",
+        "all": "all",
     },
     "ca": {
         "y": "Generació amb el context ple (tok/s)",
         "d134": "Reserva D134 (512 MiB)",
         "1gib": "Reserva d'1 GiB",
         "layers": "capes a la GPU",
+        "all": "totes",
     },
 }
 
@@ -65,7 +68,8 @@ def figure(lang: str, rows: list[dict], name: str) -> None:
                 fontsize=7,
                 color=GREY,
             )
-            ax.text(i + offset, -2.6, m["ngl"], ha="center", fontsize=6.5, color=GREY)
+            layers = t["all"] if m["ngl"] in ("-1", "99") else m["ngl"]
+            ax.text(i + offset, -2.6, layers, ha="center", fontsize=6.5, color=GREY)
     ax.set_xticks(range(len(rows)), [label(r) for r in rows], fontsize=7.5)
     ax.tick_params(axis="x", pad=14)
     ax.set_ylabel(t["y"])

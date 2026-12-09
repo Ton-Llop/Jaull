@@ -299,7 +299,10 @@ def estimate_command(
         _DEFAULT_RESERVE_GIB,
         "--device-reserve-gib",
         min=0.0,
-        help="GPU reserve to leave free (GiB); GGUF keeps at least 1 GiB of VRAM.",
+        help=(
+            "GPU reserve to leave free (GiB); a GGUF keeps the larger of 512 MiB and 3 % "
+            "of the card."
+        ),
     ),
     ram_reserve_gib: float | None = typer.Option(
         None,

@@ -3766,7 +3766,9 @@ marge d'1 GiB. Per això el pla hi afegeix `--fit-target` amb la reserva de l'es
 desembre) es compleixen H1 i H2: les vuit configuracions de D134 funcionen, amb 5 o 6 capes més a la GPU i una generació
 entre 1,44 i 2,90 vegades més ràpida amb el context ple. A la B60 (9 de desembre, amb el criteri
 propi del preregistre, sense omplir el context) H1 també es compleix: les quatre configuracions que aprova D134
-funcionen, i les dues que rebutja (D4 i D6) també hi caben. Falta la RTX 4060.
+funcionen, i les dues que rebutja (D4 i D6) també hi caben. A la RTX 4060 (9 de desembre) també es
+compleixen H1 i H2: les set configuracions funcionen, amb 3 a 5 capes més a la GPU i una generació entre 1,46 i 2,19
+vegades més ràpida amb el context ple. D134 queda com a valor per defecte, tal com fixava el preregistre.
 
 **Fonts:** [resultats de reserves](resultats-marges-2060.md), [resultats de D134](resultats-reserva-d134.md),
 `scripts/tfg/analisi_estimador.py` (marges de la B60).
