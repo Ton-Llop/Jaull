@@ -1,0 +1,6 @@
+case=D1 model=Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf ctx=50176
+fit: projected=22361 MiB free=23613 MiB
+stopped at fit=no loaded=1 abort=no
+generation: tokens=512 tok/s=95.76558683315011 stop=limit
+minimum available RAM=12368 MiB (threshold 3072)
+folder: /home/<usuari>/b60-d134/D1-20261209-104726

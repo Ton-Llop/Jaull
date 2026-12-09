@@ -1,0 +1,6 @@
+case=D3 model=Qwen2.5-32B-Instruct-Q4_K_M.gguf ctx=13824
+fit: projected=22179 MiB free=23613 MiB
+stopped at fit=no loaded=1 abort=no
+generation: tokens=512 tok/s=18.079344546984874 stop=limit
+minimum available RAM=11927 MiB (threshold 3072)
+folder: /home/<usuari>/b60-d134/D3-20261209-104827

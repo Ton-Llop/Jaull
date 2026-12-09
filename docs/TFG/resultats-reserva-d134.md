@@ -1,7 +1,7 @@
 # Resultats: reserva de VRAM segons la targeta (D134)
 
-Validació del [preregistre](preregistre-reserva-d134.md). Ara mateix només hi ha la màquina A. La RTX 4060 (B) i la B60
-s'afegiran aquí quan es mesurin.
+Validació del [preregistre](preregistre-reserva-d134.md). Hi ha la màquina A i la B60. La RTX 4060 (B) s'afegirà aquí
+quan es mesuri. La B60 es presenta a part perquè el preregistre hi fixa un criteri diferent: no s'omple el context.
 
 ## Màquina A, RTX 2060 de 6 GiB
 
@@ -56,3 +56,58 @@ cada execució.
   podria quedar curt. Durant les mesures, la GPU tenia 900 MiB ocupats en repòs per les aplicacions de l'escriptori.
 - Als casos de 16.384 tokens la millora és real però petita en valor absolut (de 2,7 a 3,9 tok/s i de 3,0 a 4,6), i
   aquestes velocitats no serveixen per a un ús interactiu.
+
+## B60 de 24 GiB a Biosfer
+
+Mesurada el 9 de desembre de 2026, entre les 10:47 i les 10:52: Windows, llama.cpp b11889 Vulkan, dispositiu `Vulkan1`
+(Intel Arc Pro B60, 23.613 MiB lliures a tots els casos, la mateixa xifra que fan servir les prediccions). Les
+prediccions són a `scripts/reserva-d134/prediccions-B60.csv` (1c8ad20) i les dades, a
+`validation/reserva-d134-20261209/B60/`. La taula surt de `scripts/reserva-d134/puntua_b60.py`.
+
+Com fixa el preregistre per a aquesta màquina, una configuració funciona si la línia `projected` de llama.cpp no supera
+la VRAM lliure, el model carrega i genera 512 tokens a partir d'un prompt curt. El context no s'omple, i per això el
+veredicte d'H1 amb el context gairebé ple queda limitat a les RTX. llama.cpp reserva el KV sencer en carregar, de manera
+que la càrrega sí que comprova que hi cap. L'ordinador el feia servir una altra persona: no hi havia cap `llama-server`
+en marxa, la RAM disponible no va baixar d'11.269 MiB i les sis proves van durar cinc minuts.
+
+### En resum
+
+- **H1 es compleix a la B60.** Les quatre configuracions que Jaull aprova amb D134 (D1, D2, D3 i D5) carreguen i generen,
+  amb entre 1.058 i 1.877 MiB lliures segons llama.cpp.
+- **La reserva d'1 GiB les rebutjava totes sis, i totes sis funcionen.** D134 en recupera quatre.
+- **D4 i D6 són falsos negatius.** Jaull diu que no hi caben i sí que hi caben, amb 1.177 i 837 MiB de marge. L'error va
+  pel costat prudent.
+
+### Taula
+
+| Cas | Model | Context | Jaull D134 / 1 GiB | Previst per llama.cpp / lliure (MiB) | Hi queda (MiB) | Funciona | Generació (tok/s) | Jaull − llama.cpp (MiB) |
+|---|---|---:|---|---|---:|---|---:|---:|
+| D1 | Qwen3-Coder-30B-A3B Q4_K_M | 50.176 | sí / no | 22.361 / 23.613 | 1.252 | sí | 95,8 | 296 |
+| D2 | Qwen3-Coder-30B-A3B Q4_K_M | 52.224 | sí / no | 22.555 / 23.613 | 1.058 | sí | 95,9 | 294 |
+| D3 | Qwen2.5-32B Q4_K_M | 13.824 | sí / no | 22.179 / 23.613 | 1.434 | sí | 18,1 | 465 |
+| D4 | Qwen2.5-32B Q4_K_M | 14.848 | no / no | 22.436 / 23.613 | 1.177 | sí | 18,1 | 464 |
+| D5 | Qwen3.8-27B Q4_K_M | 106.496 | sí / no | 21.736 / 23.613 | 1.877 | sí | 15,4 | 1.031 |
+| D6 | Qwen3.8-27B Q4_K_M | 122.880 | no / no | 22.776 / 23.613 | 837 | sí | 15,4 | 1.015 |
+
+L'última columna és la memòria que Jaull preveu sense la reserva menys la que preveu llama.cpp.
+
+### D'on surt la diferència
+
+El KV coincideix: 4.704 i 4.896 MiB al Coder, 3.456 i 3.712 al Qwen2.5-32B, i al 27B el KV més l'estat recurrent
+(149,6 MiB) dona 6.805,6 i 7.829,6 MiB, a 4 MiB dels 6.809 i 7.833 de Jaull. La diferència és als pesos:
+
+- **L'embedding d'entrada es queda a la RAM.** llama.cpp el deixa a `Vulkan_Host` (167 MiB al Coder, 418 al Qwen2.5-32B
+  i 682 al 27B) i Jaull compta tot el fitxer a la GPU.
+- **El 27B porta una capa que llama.cpp no carrega.** És una capa de predicció de diversos tokens (`blk.64`,
+  `nextn_predict_layers = 1`) que el log marca com a «unused tensor -- ignoring». Són uns 346 MiB del fitxer.
+- **El buffer de còmput va de 133 a 272 MiB**, contra els 256 MiB fixos de Jaull. Al 27B a 122.880 tokens el supera en
+  16 MiB; als altres casos en queda per sota.
+
+Al 27B, l'embedding i la capa ignorada sumen uns 1.028 MiB, pràcticament tota la diferència. Comptar aquests pesos a la RAM
+quan llama.cpp els hi deixa faria que D4 i D6 sortissin com a configuracions que hi caben. No es canvia res ara: és una
+observació d'aquesta campanya i no s'ha validat amb models nous.
+
+### Què no diu
+
+- No prova el context ple a la B60, només que el model carrega amb tot el KV reservat i genera amb un prompt curt.
+- Són tres models i sis contextos, triats a prop del límit d'aquesta targeta, amb un sol build de llama.cpp.

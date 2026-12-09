@@ -1,0 +1,6 @@
+case=D6 model=Qwen3.8-27B-UD-Q4_K_M.gguf ctx=122880
+fit: projected=22776 MiB free=23613 MiB
+stopped at fit=no loaded=1 abort=no
+generation: tokens=512 tok/s=15.428567408603627 stop=limit
+minimum available RAM=11269 MiB (threshold 3072)
+folder: /home/<usuari>/b60-d134/D6-20261209-105111
