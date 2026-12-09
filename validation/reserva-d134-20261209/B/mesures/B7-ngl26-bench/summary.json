@@ -1,0 +1,29 @@
+{
+  "case": "B7",
+  "ngl": "26",
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-bench.exe -m C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\bartowski\\Mistral-7B-Instruct-v0.3-GGUF\\Mistral-7B-Instruct-v0.3-Q6_K.gguf -ngl 26 -p 512 -n 128 -r 3 -o json",
+  "exit_code": 0,
+  "free_vram_before_mib": 6978,
+  "results": [
+    {
+      "test": "pp512",
+      "avg_ts": 1546.752167,
+      "stddev_ts": 27.075393,
+      "samples_ts": [
+        1515.52,
+        1563.67,
+        1561.07
+      ]
+    },
+    {
+      "test": "tg128",
+      "avg_ts": 20.360897,
+      "stddev_ts": 0.001728,
+      "samples_ts": [
+        20.359,
+        20.3624,
+        20.3612
+      ]
+    }
+  ]
+}

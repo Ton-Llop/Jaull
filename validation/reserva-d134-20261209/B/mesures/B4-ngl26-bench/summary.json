@@ -1,0 +1,29 @@
+{
+  "case": "B4",
+  "ngl": "26",
+  "argv": "C:\\Users\\<user>\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-cuda\\llama-bench.exe -m C:\\Users\\<user>\\AppData\\Local\\jaull\\models\\bartowski\\Meta-Llama-3.1-8B-Instruct-GGUF\\Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf -ngl 26 -p 512 -n 128 -r 3 -o json",
+  "exit_code": 0,
+  "free_vram_before_mib": 6978,
+  "results": [
+    {
+      "test": "pp512",
+      "avg_ts": 1649.827711,
+      "stddev_ts": 20.996548,
+      "samples_ts": [
+        1628.04,
+        1651.51,
+        1669.93
+      ]
+    },
+    {
+      "test": "tg128",
+      "avg_ts": 22.806366,
+      "stddev_ts": 0.08567,
+      "samples_ts": [
+        22.7083,
+        22.8669,
+        22.8439
+      ]
+    }
+  ]
+}
