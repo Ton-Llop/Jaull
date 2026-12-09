@@ -1,0 +1,235 @@
+{
+  "schema_version": 3,
+  "model": {
+    "repo_id": "unsloth/Qwen3.5-9B-GGUF",
+    "repository_type": "gguf",
+    "author": "unsloth",
+    "pipeline_tag": "image-text-to-text",
+    "library_name": "transformers",
+    "license": "apache-2.0",
+    "gated": false
+  },
+  "inference_configuration": {
+    "context_length": 32768,
+    "batch_size": 1,
+    "target_device": "auto",
+    "precision": null,
+    "quantization": "Q4_K_M",
+    "kv_cache_dtype": "float16",
+    "safety_margin_percent": null,
+    "device_reserve_bytes": 536870912,
+    "ram_reserve_bytes": null
+  },
+  "memory": {
+    "weights_bytes": 5680522464,
+    "kv_cache_bytes": 1126432768,
+    "runtime_overhead_bytes": 268435456,
+    "device_reserve_bytes": 536870912,
+    "safety_margin_bytes": 0,
+    "total_bytes": 7612261600,
+    "components": [
+      {
+        "name": "Weights",
+        "bytes": 5680522464,
+        "source": "exact",
+        "confidence": "high",
+        "explanation": "Exact remote file size of the Q4_K_M variant."
+      },
+      {
+        "name": "KV cache",
+        "bytes": 1126432768,
+        "source": "derived",
+        "confidence": "medium",
+        "explanation": "8 layers x 4 KV heads x 256 head_dim x 32768 tokens x batch 1 x 2 bytes x 1 sessions x 2. Plus the recurrent state of the linear-attention layers."
+      },
+      {
+        "name": "Runtime overhead",
+        "bytes": 268435456,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "Base 0.25 GiB, not scaled with the weights (llama.cpp compute buffers measured at 0.1-0.2 GiB)."
+      },
+      {
+        "name": "Device reserve",
+        "bytes": 536870912,
+        "source": "assumed",
+        "confidence": "low",
+        "explanation": "Configured VRAM reserve of 0.50 GiB."
+      }
+    ]
+  },
+  "weights": {
+    "num_parameters": null,
+    "bits_per_parameter": null,
+    "precision": null,
+    "gguf_variant": "Q4_K_M",
+    "transformer_block_decomposition": {
+      "total_weight_bytes": 5680522464,
+      "estimated_transformer_block_weight_bytes": 5680522464,
+      "estimated_non_block_weight_bytes": 0,
+      "estimated_bytes_per_transformer_block": 177516327,
+      "total_transformer_blocks": 32,
+      "method": "uniform_weight_fallback"
+    }
+  },
+  "kv_cache": {
+    "layers": 32,
+    "kv_heads": 4,
+    "head_dim": 256,
+    "context_length": 32768,
+    "batch_size": 1,
+    "dtype_bytes": 2,
+    "formula": "kv_bytes = 2 * attention_layers * num_kv_heads * head_dim * context * batch * concurrent_users * bytes_per_kv_element + recurrent_layers * state_bytes_per_layer * batch * concurrent_users",
+    "notes": [
+      "Hybrid attention: 8 of 32 layers keep a KV cache (full attention every 4 layers); the other 24 keep a constant recurrent state of 50 MiB for 1 sequence(s), in float32 whatever the KV precision. Checked against one llama.cpp measurement (Qwen3.8-27B, D120).",
+      "Grouped-Query Attention: 4 KV heads for 16 attention heads."
+    ]
+  },
+  "hardware": {
+    "available_vram_bytes": 7045177344,
+    "available_ram_bytes": 22802907136
+  },
+  "assessment": {
+    "status": "offloading_required",
+    "confidence": "low",
+    "target_device": "auto",
+    "effective_device": "gpu",
+    "utilisation_ratio": 0.9549564809365287,
+    "reasons": [
+      "Model does not fit fully in VRAM, but a valid GPU/RAM weight placement fits without treating RAM and VRAM as one pool."
+    ],
+    "warnings": []
+  },
+  "hardware_fit": {
+    "mode": "gpu_offload",
+    "memory_topology": "discrete_memory",
+    "placement_method": "transformer_blocks",
+    "gpu_transformer_blocks": 28,
+    "total_transformer_blocks": 32,
+    "offload_diagnostics": {
+      "search_ceiling_transformer_blocks": 31,
+      "selected": {
+        "gpu_transformer_blocks": 28,
+        "gpu_required_bytes": 6727837764,
+        "ram_required_bytes": 884423836,
+        "available_vram_bytes": 7045177344,
+        "excess_bytes": 0,
+        "headroom_bytes": 317339580,
+        "gpu_weight_bytes": 4970457156,
+        "ram_weight_bytes": 710065308,
+        "kv_cache_bytes": 1126432768,
+        "gpu_kv_cache_bytes": 985628672,
+        "ram_kv_cache_bytes": 140804096,
+        "device_reserve_bytes": 536870912,
+        "gpu_overhead_bytes": 234881024,
+        "gpu_safety_margin_bytes": 0,
+        "ram_overhead_bytes": 33554432,
+        "ram_safety_margin_bytes": 0
+      },
+      "first_rejected_higher": {
+        "gpu_transformer_blocks": 29,
+        "gpu_required_bytes": 7051865197,
+        "ram_required_bytes": 560396403,
+        "available_vram_bytes": 7045177344,
+        "excess_bytes": 6687853,
+        "headroom_bytes": 0,
+        "gpu_weight_bytes": 5147973483,
+        "ram_weight_bytes": 532548981,
+        "kv_cache_bytes": 1126432768,
+        "gpu_kv_cache_bytes": 1119846400,
+        "ram_kv_cache_bytes": 6586368,
+        "device_reserve_bytes": 536870912,
+        "gpu_overhead_bytes": 247174402,
+        "gpu_safety_margin_bytes": 0,
+        "ram_overhead_bytes": 21261054,
+        "ram_safety_margin_bytes": 0
+      }
+    },
+    "gpu_required_bytes": 6727837764,
+    "gpu_physical_bytes": 6190966852,
+    "gpu_weight_bytes": 4970457156,
+    "gpu_kv_cache_bytes": 985628672,
+    "gpu_overhead_bytes": 234881024,
+    "gpu_safety_margin_bytes": 0,
+    "ram_required_bytes": 884423836,
+    "ram_physical_bytes": 884423836,
+    "ram_weight_bytes": 710065308,
+    "ram_kv_cache_bytes": 140804096,
+    "ram_overhead_bytes": 33554432,
+    "ram_safety_margin_bytes": 0,
+    "device_reserve_bytes": 536870912,
+    "available_vram_bytes": 7045177344,
+    "available_ram_bytes": 22802907136,
+    "reason": "Model does not fit fully in VRAM, but a valid GPU/RAM weight placement fits without treating RAM and VRAM as one pool.",
+    "warnings": []
+  },
+  "assumptions": [
+    "Selected explicitly by user: Q4_K_M.",
+    "Base model resolved to Qwen/Qwen3.5-9B via model_card_metadata.",
+    "KV cache dtype assumed to be float16.",
+    "GGUF GPU headroom: at least 1 GiB of VRAM.",
+    "No automatic percentage margin is added to GGUF headroom."
+  ],
+  "warnings": [
+    "Repository contains 22 GGUF artifact representations (BF16, IQ2_M, IQ2_XXS, IQ3_XXS, IQ4_NL, IQ4_XS, Q2_K_XL, Q3_K_M, Q3_K_S, Q3_K_XL, Q4_0, Q4_1, Q4_K_M, Q4_K_S, Q4_K_XL, Q5_K_M, Q5_K_S, Q5_K_XL, Q6_K, Q6_K_XL, Q8_0, Q8_K_XL); only one is loaded at a time.",
+    "GGUF header read up to its tokenizer; every key the memory estimate reads was present, the rest was not fetched.",
+    "model_type: gguf_header='qwen35' vs base_config='qwen3_5' \u2014 GGUF wins because the artifact is what will run.",
+    "Hybrid attention: 8 of 32 layers keep a KV cache (full attention every 4 layers); the other 24 keep a constant recurrent state of 50 MiB for 1 sequence(s), in float32 whatever the KV precision. Checked against one llama.cpp measurement (Qwen3.8-27B, D120).",
+    "Grouped-Query Attention: 4 KV heads for 16 attention heads."
+  ],
+  "base_model_resolution": {
+    "repo_id": "Qwen/Qwen3.5-9B",
+    "source": "model_card_metadata",
+    "confidence": "high",
+    "evidence": [
+      "Model card `base_model` list with one entry: Qwen/Qwen3.5-9B."
+    ],
+    "warnings": [],
+    "candidates": []
+  },
+  "configuration_sources": {
+    "architectures": "gguf_header",
+    "model_type": "gguf_header",
+    "max_position_embeddings": "gguf_header",
+    "hidden_size": "gguf_header",
+    "num_hidden_layers": "gguf_header",
+    "num_attention_heads": "gguf_header",
+    "num_key_value_heads": "gguf_header",
+    "head_dim": "gguf_header",
+    "tie_word_embeddings": "base_model_config",
+    "hybrid_attention": "gguf_header"
+  },
+  "architecture": "qwen35",
+  "runtime_recommendation": {
+    "runtime": "llama.cpp",
+    "command_preview": "llama-server --model Qwen3.5-9B-GGUF.Q4_K_M.gguf --ctx-size 32768 --n-gpu-layers 31",
+    "python_snippet": null,
+    "flags": [
+      {
+        "name": "--model",
+        "value": "Qwen3.5-9B-GGUF.Q4_K_M.gguf",
+        "source": "user_input",
+        "explanation": "Path to the .gguf file. Download it first with `huggingface-cli download` and pass the resulting local path."
+      },
+      {
+        "name": "--ctx-size",
+        "value": "32768",
+        "source": "estimate",
+        "explanation": "Context length used for the memory estimate."
+      },
+      {
+        "name": "--n-gpu-layers",
+        "value": "31",
+        "source": "hardware",
+        "explanation": "llama.cpp offload units requested by the launch policy. -1 means all."
+      }
+    ],
+    "reasons": [
+      "Offloading required: requesting 31 llama.cpp GPU units from a conservative 32-transformer-block budget (0.17 GiB/block).",
+      "Prompt-token batching uses the llama.cpp runtime default. The estimate's sequence batch size is not a --batch-size token limit."
+    ],
+    "warnings": [],
+    "confidence": "medium",
+    "alternatives": []
+  }
+}

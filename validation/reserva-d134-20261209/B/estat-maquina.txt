@@ -1,16 +1,16 @@
-﻿fecha=2026-12-09T07:38:37
+﻿fecha=2026-12-09T07:50:12
 windows=Microsoft Windows 11 Home build 26300
 cpu=AMD Ryzen 7 5800X 8-Core Processor
 ram_total_mib=32694
-ram_free_mib=19642
+ram_free_mib=21448
 dimm=16 GB 3600 MT/s
 dimm=16 GB 3600 MT/s
 pagefile=C:\pagefile.sys tam=11264 MiB
 plan_energia=GUID de plan de energ├¡a: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
-gpu(name, driver, total MiB, used MiB, free MiB)=NVIDIA GeForce RTX 4060, 616.92, 8188, 1219, 6739
+gpu(name, driver, total MiB, used MiB, free MiB)=NVIDIA GeForce RTX 4060, 616.92, 8188, 1195, 6763
 cuda_umd=13.4
 llama_server=version: 0.7.0-dev (build 11889, commit d854d98ba) | built with Clang 20.1.8 for Windows x86_64
 llama_server_path=C:\Users\<user>\AppData\Local\jaull\runtimes\llama.cpp\b11889-windows-x86_64-cuda
-gpu_apps_at_rest=ChatGPT.exe, claude.exe, codex-computer-use-swift.exe, CrossDeviceResume.exe, Discord.exe, explorer.exe, lghub_system_tray.exe, msedgewebview2.exe, NortonUI.exe, opera.exe, Overwolf.exe, OverwolfBrowser.exe, ProtonDrive.exe, SearchHost.exe, ShellExperienceHost.exe, ShellHost.exe, Spotify.exe, StartMenuExperienceHost.exe, steam.exe, steamwebhelper.exe, TextInputHost.exe, TranslucentTB.exe, wallpaper32.exe, WhatsApp.Root.exe, WidgetBoard.exe, WindowsTerminal.exe
+gpu_apps_at_rest=ApplicationFrameHost.exe, ChatGPT.exe, claude.exe, codex-computer-use-swift.exe, CrossDeviceResume.exe, explorer.exe, lghub_system_tray.exe, msedgewebview2.exe, NortonUI.exe, Overwolf.exe, OverwolfBrowser.exe, ProtonDrive.exe, SearchHost.exe, ShellExperienceHost.exe, ShellHost.exe, Spotify.exe, StartMenuExperienceHost.exe, steam.exe, steamwebhelper.exe, SystemSettings.exe, TextInputHost.exe, TranslucentTB.exe, wallpaper32.exe, WhatsApp.Root.exe, WidgetBoard.exe, WindowsTerminal.exe
 --- sha256 (hash, bytes, fichero)
 65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423  4683074240  Qwen2.5-7B-Instruct-Q4_K_M.gguf
