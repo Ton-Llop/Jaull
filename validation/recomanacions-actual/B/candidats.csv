@@ -1,7 +1,7 @@
 necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,nota
 N1,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf,-1,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
-N1,Jaull,2,Qwen/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,,,-1,fitxer dividit en parts: cal triar-lo a mà
+N1,Jaull,2,Qwen/Qwen2.5-7B-Instruct-GGUF,Q4_K_M,Qwen/Qwen2.5-7B-Instruct-GGUF,qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf,-1,llama-server --model Qwen2.5-7B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
 N1,Jaull,3,ornith-ai/Ornith-1.5-9B-GGUF,Q4_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q4_K_M.gguf,-1,llama-server --model Ornith-1.5-9B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
 N2,Jaull,1,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q4_K_S,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf,-1,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q4_K_S.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
-N2,Jaull,2,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,Q4_K_M,,,-1,fitxer dividit en parts: cal triar-lo a mà
+N2,Jaull,2,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,Q4_K_M,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,qwen2.5-coder-7b-instruct-q4_k_m.gguf,-1,llama-server --model Qwen2.5-Coder-7B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
 N2,Jaull,3,ornith-ai/Ornith-1.5-9B-GGUF,Q4_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q4_K_M.gguf,-1,llama-server --model Ornith-1.5-9B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
