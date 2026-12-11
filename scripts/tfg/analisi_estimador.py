@@ -49,7 +49,7 @@ def old_overhead(weights: float) -> float:
 
 # Each rule says whether a configuration fits; None means it cannot judge the case.
 RULES: dict[str, Callable[[Case], bool | None]] = {
-    "Jaull actual": lambda c: None if c.kv is None
+    "Jaull amb 1 GiB (fins a D134)": lambda c: None if c.kv is None
     else c.weights + c.kv + 256 + 1024 <= c.available,
     "Jaull sense reserva": lambda c: None if c.kv is None
     else c.weights + c.kv + 256 <= c.available,
@@ -178,7 +178,7 @@ def viability_table(campaigns: dict[str, list[Case]]) -> None:
     print("| Campanya | Aprovats per Jaull | Carreguen | Generen | Amb 1 GiB lliure | Execucions |")
     print("|---|---:|---:|---:|---:|---:|")
     for name, cases in campaigns.items():
-        approved = [c for c in cases if RULES["Jaull actual"](c)]
+        approved = [c for c in cases if RULES["Jaull amb 1 GiB (fins a D134)"](c)]
         loaded = sum(1 for c in approved if c.loaded)
         generated = sum(1 for c in approved if c.generated)
         safe = sum(1 for c in approved if c.works)
@@ -206,14 +206,16 @@ def main() -> None:
           "nova. Criteri de totes les campanyes: funciona si genera i queda almenys 1 GiB "
           "lliure (a CPU, a més, sense que la paginació creixi més de 512 MiB).\n")
     print("## 1. Ablació: cada regla contra el que va passar\n")
-    print("«Jaull actual» és la regla vigent a totes les campanyes (també a CPU 1 i 2, que es "
-          "van predir amb la regla anterior): pesos + KV + 256 MiB + 1 GiB. Les altres en treuen "
-          "o en canvien una part. FP: aprova una configuració que no funciona. FN: en rebutja una "
-          "que funciona. «No jutja»: Jaull no en pot estimar el KV (el Phi-3.5, `auto_map`).\n")
+    print("«Jaull amb 1 GiB (fins a D134)» és la regla vigent a totes les campanyes (també a "
+          "CPU 1 i 2, que es van predir amb la regla anterior): pesos + KV + 256 MiB + 1 GiB. "
+          "Les altres en treuen o en canvien una part. La reserva que depèn de la targeta (D134) "
+          "es va validar després, amb el seu propi criteri (resultats-reserva-d134.md). FP: "
+          "aprova una configuració que no funciona. FN: en rebutja una que funciona. «No jutja»: "
+          "Jaull no en pot estimar el KV (el Phi-3.5, `auto_map`).\n")
     confusion_table(campaigns)
     print("\nLes execucions d'una campanya comparteixen màquina i models: els intervals descriuen "
           "aquestes mostres, no la població de màquines.\n")
-    print("## 2. Error de memòria (regla actual, predit menys reservat per llama.cpp)\n")
+    print("## 2. Error de memòria (regla amb 1 GiB, predit menys reservat per llama.cpp)\n")
     error_table(campaigns)
     print("\n## 3. Nivells de viabilitat dels casos que Jaull aprova\n")
     viability_table(cpu)
