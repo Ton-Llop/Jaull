@@ -6,13 +6,13 @@ Millor observat: Qwen3.5-4B-Q5_K_M.gguf À 43/50 (74 a 93 %)
 
 | Eina | Pos. | Fitxer | Resultat | tg128 | Qualitat (IC 95 %) |
 |---|---:|---|---|---:|---|
-| Jaull | 1 | Yi-1.5-6B-Chat.Q4_K_M.gguf | la prova falla als 19 min | 7.4 | ù |
+| Jaull | 1 | Yi-1.5-6B-Chat.Q4_K_M.gguf | la prova falla als 20 min | 7.8 | ù |
 | Jaull | 2 | Qwen3.5-4B-Q5_K_M.gguf | funciona | 68.1 | 43/50 (74 a 93 %) |
 | Jaull | 3 | qwen2.5-3b-instruct-q5_k_m.gguf | funciona | 93.5 | 28/50 (42 a 69 %) |
 
 | Eina | M1 | M2 | M3 | M4 | M5 | M6 | M7 |
 |---|---:|---|---:|---|---|---|---:|
-| Jaull | 3 de 3 | sÝ | 7.4 | ù | no | fitxer | 83.7 s |
+| Jaull | 3 de 3 | sÝ | 7.8 | ù | no | fitxer | 83.7 s |
 
 ## N2
 

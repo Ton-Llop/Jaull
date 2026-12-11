@@ -7,18 +7,18 @@
   ],
   "bytes": 3673968512,
   "sha256": "7a0f853dbd8d38bad71ada1933fd067f45f928b2cd978aba1dfd7d5dec2953db",
-  "available_before_mib": 11137,
-  "swap_before_mib": 86,
-  "vram_free_before_mib": 5432,
+  "available_before_mib": 10795,
+  "swap_before_mib": 0,
+  "vram_free_before_mib": 5545,
   "n_params": 6061035520,
   "works_test": {
     "loaded": true,
     "tokens": 128,
-    "min_available_mib": 10506,
+    "min_available_mib": 10231,
     "swap_growth_mib": 0,
     "stopped_for_ram": false,
     "projected": null,
-    "min_vram_free_mib": 1620
+    "min_vram_free_mib": 1732
   },
   "works": true,
   "quality": {
@@ -27,19 +27,19 @@
       "limit": 50,
       "server_exit_codes": [],
       "returncode": 1,
-      "seconds": 1139.8,
+      "seconds": 1224.6,
       "within_limit": false,
       "ram": {
-        "min_available_mib": 9778,
-        "swap_growth_mib": 0,
+        "min_available_mib": 9047,
+        "swap_growth_mib": 32,
         "stopped_for_ram": false
       }
     }
   },
   "speed": {
     "returncode": 0,
-    "pp512": 41.74495,
-    "tg128": 7.436246
+    "pp512": 48.305013,
+    "tg128": 7.808008
   },
-  "measured_at": "2026-12-11 21:29:29"
+  "measured_at": "2026-12-11 22:32:35"
 }

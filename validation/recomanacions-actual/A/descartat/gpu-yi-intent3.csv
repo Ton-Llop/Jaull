@@ -1,0 +1,316 @@
+timestamp, temperature.gpu, clocks.current.sm [MHz], power.draw [W], pstate, memory.used [MiB], clocks_event_reasons.active
+2026/12/11 22:04:54.927, 37.30, 1365 MHz, 28.98 W, P0, 608 MiB, 0x0000000000000000
+2026/12/11 22:04:59.969, 35.60, 300 MHz, 12.31 W, P8, 608 MiB, 0x0000000000000001
+2026/12/11 22:05:04.997, 35.40, 300 MHz, 12.34 W, P8, 498 MiB, 0x0000000000000001
+2026/12/11 22:05:10.026, 35.30, 300 MHz, 12.29 W, P8, 498 MiB, 0x0000000000000001
+2026/12/11 22:05:15.055, 35.20, 300 MHz, 12.30 W, P8, 498 MiB, 0x0000000000000001
+2026/12/11 22:05:20.096, 35.20, 300 MHz, 12.32 W, P8, 498 MiB, 0x0000000000000001
+2026/12/11 22:05:25.125, 35.10, 300 MHz, 12.35 W, P8, 499 MiB, 0x0000000000000001
+2026/12/11 22:05:30.166, 35.80, 360 MHz, 13.31 W, P5, 416 MiB, 0x0000000000000001
+2026/12/11 22:05:35.194, 35.30, 360 MHz, 12.84 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:05:40.221, 35.20, 300 MHz, 12.27 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:05:45.252, 35.10, 300 MHz, 12.09 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:05:50.285, 35.10, 300 MHz, 12.27 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:05:55.313, 36.70, 1365 MHz, 28.35 W, P0, 395 MiB, 0x0000000000000000
+2026/12/11 22:06:00.340, 35.30, 300 MHz, 12.28 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:05.384, 35.10, 300 MHz, 12.34 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:10.418, 35.20, 300 MHz, 12.27 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:15.464, 35.10, 300 MHz, 12.18 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:20.493, 35.00, 300 MHz, 12.15 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:25.526, 34.90, 300 MHz, 12.31 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:30.560, 35.00, 300 MHz, 12.28 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:35.593, 34.90, 300 MHz, 12.17 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:40.622, 34.90, 300 MHz, 12.10 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:45.653, 34.90, 300 MHz, 12.29 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:50.693, 34.80, 300 MHz, 12.03 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:06:55.720, 34.60, 300 MHz, 12.16 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:00.749, 34.60, 300 MHz, 12.28 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:05.787, 34.80, 300 MHz, 12.17 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:10.825, 34.70, 300 MHz, 12.16 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:15.856, 34.70, 300 MHz, 12.29 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:20.889, 34.60, 300 MHz, 12.22 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:25.919, 34.70, 300 MHz, 12.36 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:30.962, 34.60, 300 MHz, 12.20 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:35.992, 34.60, 300 MHz, 12.17 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:41.041, 34.60, 300 MHz, 12.19 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:46.072, 34.60, 300 MHz, 12.29 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:51.112, 34.50, 300 MHz, 12.21 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:07:56.141, 34.60, 300 MHz, 12.08 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:01.186, 34.50, 300 MHz, 12.29 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:06.215, 34.50, 300 MHz, 12.21 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:11.258, 34.50, 300 MHz, 12.12 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:16.288, 34.40, 300 MHz, 12.32 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:21.332, 34.50, 300 MHz, 12.24 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:26.358, 34.40, 300 MHz, 12.25 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:31.402, 34.40, 300 MHz, 12.34 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:36.435, 34.40, 300 MHz, 12.17 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:41.464, 34.40, 300 MHz, 12.22 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:46.494, 34.40, 300 MHz, 12.21 W, P8, 395 MiB, 0x0000000000000001
+2026/12/11 22:08:51.537, 34.40, 300 MHz, 12.23 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:08:56.577, 34.40, 300 MHz, 12.29 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:01.605, 34.40, 300 MHz, 12.20 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:06.636, 34.30, 300 MHz, 12.15 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:11.681, 34.30, 300 MHz, 12.21 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:16.710, 34.30, 300 MHz, 12.06 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:21.741, 34.30, 300 MHz, 12.06 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:26.768, 34.30, 300 MHz, 12.28 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:31.810, 34.20, 300 MHz, 12.28 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:36.839, 34.20, 300 MHz, 12.25 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:41.878, 34.30, 300 MHz, 12.11 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:46.907, 34.20, 300 MHz, 12.15 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:51.940, 34.20, 300 MHz, 12.24 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:09:56.973, 34.20, 300 MHz, 12.12 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:02.007, 34.20, 300 MHz, 12.17 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:07.035, 34.20, 300 MHz, 12.23 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:12.068, 34.20, 300 MHz, 12.28 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:17.097, 34.10, 300 MHz, 12.19 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:22.129, 34.10, 300 MHz, 12.25 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:27.172, 34.10, 300 MHz, 12.07 W, P8, 401 MiB, 0x0000000000000001
+2026/12/11 22:10:32.208, 42.30, 1920 MHz, 101.91 W, P2, 4214 MiB, 0x0000000000000404
+2026/12/11 22:10:37.230, 37.20, 390 MHz, 24.77 W, P3, 4214 MiB, 0x0000000000000001
+2026/12/11 22:10:42.253, 35.50, 300 MHz, 12.10 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:10:47.287, 35.20, 300 MHz, 12.05 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:10:52.316, 35.20, 300 MHz, 12.06 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:10:57.358, 35.10, 300 MHz, 12.04 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:11:02.394, 35.00, 300 MHz, 12.14 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:11:07.436, 35.00, 300 MHz, 12.06 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:11:12.467, 35.00, 300 MHz, 12.09 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:11:17.497, 35.00, 300 MHz, 12.05 W, P8, 4214 MiB, 0x0000000000000001
+2026/12/11 22:11:22.539, 36.50, 1365 MHz, 28.43 W, P2, 4231 MiB, 0x0000000000000000
+2026/12/11 22:11:27.573, 35.00, 300 MHz, 12.03 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:32.615, 35.00, 300 MHz, 12.07 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:37.653, 35.00, 300 MHz, 12.04 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:42.694, 34.90, 300 MHz, 12.09 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:47.730, 34.80, 300 MHz, 12.06 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:52.770, 34.70, 300 MHz, 12.07 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:11:57.811, 34.70, 300 MHz, 12.05 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:12:02.847, 34.70, 300 MHz, 12.09 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:12:07.879, 34.80, 300 MHz, 12.06 W, P8, 4236 MiB, 0x0000000000000001
+2026/12/11 22:12:12.915, 47.80, 1905 MHz, 159.71 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:17.927, 52.80, 1875 MHz, 159.93 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:22.942, 54.90, 1860 MHz, 161.26 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:27.959, 57.00, 1875 MHz, 160.48 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:32.973, 58.60, 1860 MHz, 154.82 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:37.991, 60.50, 1845 MHz, 161.51 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:43.007, 61.60, 1845 MHz, 154.60 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:48.028, 63.30, 1845 MHz, 159.12 W, P2, 4238 MiB, 0x0000000000000004
+2026/12/11 22:12:53.045, 64.90, 1845 MHz, 156.38 W, P2, 4240 MiB, 0x0000000000000004
+2026/12/11 22:12:58.059, 66.10, 1830 MHz, 161.47 W, P2, 4240 MiB, 0x0000000000000004
+2026/12/11 22:13:03.082, 67.50, 1815 MHz, 159.69 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:08.099, 68.90, 1830 MHz, 157.43 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:13.113, 70.00, 1800 MHz, 159.23 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:18.132, 71.50, 1815 MHz, 157.06 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:23.144, 72.60, 1800 MHz, 159.03 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:28.163, 73.80, 1800 MHz, 161.75 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:33.177, 75.00, 1785 MHz, 159.70 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:38.195, 76.10, 1785 MHz, 155.85 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:43.213, 77.30, 1785 MHz, 159.95 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:48.228, 78.20, 1785 MHz, 156.57 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:53.238, 79.20, 1785 MHz, 159.30 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:13:58.244, 79.60, 1770 MHz, 159.50 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:03.252, 80.20, 1770 MHz, 155.75 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:08.259, 80.70, 1755 MHz, 155.63 W, P2, 4250 MiB, 0x0000000000000004
+2026/12/11 22:14:13.268, 81.10, 1755 MHz, 156.82 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:18.278, 81.10, 1755 MHz, 156.52 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:23.286, 81.20, 1740 MHz, 158.12 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:28.296, 81.60, 1755 MHz, 157.15 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:33.308, 81.50, 1740 MHz, 142.12 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:38.322, 81.60, 1740 MHz, 160.80 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:43.345, 82.00, 1755 MHz, 152.89 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:48.356, 82.00, 1740 MHz, 160.81 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:53.378, 81.90, 1740 MHz, 160.35 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:14:58.392, 81.90, 1725 MHz, 157.72 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:03.399, 81.70, 1740 MHz, 159.99 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:08.412, 82.00, 1740 MHz, 158.97 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:13.425, 81.90, 1740 MHz, 156.20 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:18.434, 81.80, 1740 MHz, 160.76 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:23.444, 81.90, 1740 MHz, 155.60 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:28.454, 82.00, 1725 MHz, 160.94 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:33.476, 82.00, 1725 MHz, 160.39 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:38.489, 81.90, 1740 MHz, 161.15 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:43.498, 81.90, 1740 MHz, 157.55 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:48.510, 81.90, 1740 MHz, 157.43 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:53.522, 81.90, 1740 MHz, 161.36 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:15:58.529, 81.90, 1755 MHz, 156.38 W, P2, 4248 MiB, 0x0000000000000004
+2026/12/11 22:16:03.544, 72.90, 1845 MHz, 58.74 W, P2, 4248 MiB, 0x0000000000000001
+2026/12/11 22:16:09.279, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:14.293, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:19.305, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:24.311, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:29.326, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:34.327, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:39.336, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:44.347, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:49.363, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:54.374, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:16:59.380, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4248 MiB, [GPU is lost]
+2026/12/11 22:17:04.396, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:09.402, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:14.408, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:19.410, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:24.427, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:29.433, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:34.441, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:39.457, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:44.471, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:49.480, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:54.492, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:17:59.509, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:04.527, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:09.540, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:14.552, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:19.563, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:24.577, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:29.592, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:34.594, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:39.597, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:44.615, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:49.627, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:54.641, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:18:59.648, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:04.665, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:09.671, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:14.675, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:19.680, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:24.691, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:29.708, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:34.722, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:39.730, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:44.745, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:49.747, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:54.753, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:19:59.767, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:04.776, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:09.782, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:14.785, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:19.792, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:24.805, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:29.813, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:34.819, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:39.834, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:44.836, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:49.841, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:54.850, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:20:59.858, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:21:04.865, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:21:09.867, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:21:14.873, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4067 MiB, [GPU is lost]
+2026/12/11 22:21:19.879, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:24.884, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:29.896, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:34.900, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:39.913, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:44.917, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:49.932, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:54.941, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:21:59.951, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:04.964, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:09.972, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:14.978, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:19.984, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:24.992, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:30.008, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:35.024, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:40.032, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:45.042, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:50.044, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:22:55.052, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:00.067, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:05.078, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:10.090, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:15.101, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:20.109, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:25.118, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:30.132, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:35.144, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:40.153, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:45.169, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:50.185, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:23:55.191, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:00.200, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:05.211, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:10.224, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:15.239, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:20.248, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:25.258, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:30.270, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:35.281, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:40.294, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:45.306, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:50.320, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:24:55.335, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:00.349, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:05.358, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:10.361, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:15.370, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:20.384, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:25.401, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:30.417, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:35.429, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:40.438, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:45.452, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:50.460, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:25:55.468, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:00.484, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:05.491, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:10.503, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:15.516, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:20.530, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:25.539, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:30.546, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:35.555, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:40.559, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:45.562, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:50.573, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:26:55.588, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:00.590, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:05.604, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:10.616, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:15.625, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:20.638, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:25.645, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:30.655, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:35.660, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:40.676, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:45.680, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:50.686, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:27:55.700, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:00.705, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:05.718, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:10.726, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:15.735, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:20.743, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:25.758, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:30.771, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:35.778, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:40.786, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:45.801, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:50.813, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:28:55.823, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:00.826, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:05.832, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:10.842, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:15.855, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:20.858, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:25.871, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:30.881, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:35.885, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:40.895, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:45.907, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:50.914, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:29:55.924, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:00.931, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:05.940, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:10.948, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:15.957, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:20.961, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:25.965, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:30.972, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:35.986, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:40.994, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:45.996, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:51.001, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:30:56.007, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 4053 MiB, [GPU is lost]
+2026/12/11 22:31:01.016, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 237 MiB, [GPU is lost]
+2026/12/11 22:31:06.030, 0.00, [Generic operating system error], [GPU is lost], [GPU is lost], 237 MiB, [GPU is lost]
+2026/12/11 22:31:11.047, 0.00, [Generic operating system error], [GPU is 
