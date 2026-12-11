@@ -46,6 +46,7 @@ TASKS = {"N1": ("ifeval", 50), "N2": ("humaneval_instruct_win", 40)}
 TASKS_DIR = Path(__file__).resolve().parent / "lm_eval_tasks"
 USER_PATH = re.compile(r"([A-Za-z]:)(\\\\|\\|/)Users\2(?!<user>)[^\\/\"'\s]+")
 PROJECTED = re.compile(r"projected to use (\d+) MiB of device memory vs\. (\d+) MiB")
+SPLIT = re.compile(r"-00001-of-(\d{5})\.gguf$")
 
 
 @dataclass
@@ -270,14 +271,26 @@ def bench(llama: Path, model: Path, ngl: int, out: Path) -> dict:
     return {"returncode": run.returncode, **speeds}
 
 
+def download(c: Candidate, models_dir: Path) -> list[Path]:
+    """The GGUF, or every part of a split one (llama.cpp opens the rest from the first)."""
+    split = SPLIT.search(c.file)
+    names = [c.file] if not split else [
+        f"{c.file[:split.start()]}-{i:05d}-of-{split[1]}.gguf" for i in range(1, int(split[1]) + 1)]
+    return [Path(hf_hub_download(c.repo, name, local_dir=models_dir)) for name in names]
+
+
 def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     ngl = c.ngl or 0
     # Jaull writes -1 for "every layer"; llama-bench needs a number, so pass a large one.
     layers = 999 if ngl < 0 else ngl
-    model = Path(hf_hub_download(c.repo, c.file, local_dir=args.models_dir))
+    parts = download(c, args.models_dir)
+    model = parts[0]
     result: dict = {"repo": c.repo, "file": c.file, "ngl": ngl, "origins": c.origins,
-                    "bytes": model.stat().st_size, "sha256": sha256(model)}
+                    "bytes": sum(p.stat().st_size for p in parts), "sha256": sha256(model)}
+    if len(parts) > 1:
+        result["parts"] = [{"file": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)}
+                           for p in parts]
     available = psutil.virtual_memory().available / MIB
     result["available_before_mib"] = round(available)
     result["swap_before_mib"] = round(psutil.swap_memory().used / MIB)
@@ -350,7 +363,8 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
     if works:
         result["speed"] = bench(args.llama_dir, model, layers, out)
     if not args.keep_models:
-        model.unlink()
+        for part in parts:
+            part.unlink()
     return result
 
 

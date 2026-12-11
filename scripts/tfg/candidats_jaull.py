@@ -30,9 +30,12 @@ def gguf_file(repo: str, quant: str) -> tuple[str, str]:
         files = [f for f in files if "UD-" not in Path(f).name.upper()] or files
     if not files:
         return "", f"cap fitxer {quant} al repositori"
-    if any(SPLIT.search(f) for f in files):
-        return "", "fitxer dividit en parts: cal triar-lo a mà"
-    return min(files, key=len), ""
+    whole = [f for f in files if not SPLIT.search(f)]
+    if whole:
+        return min(whole, key=len), ""
+    # A split file is named by its first part: llama.cpp opens the rest from it.
+    first = sorted(f for f in files if "-00001-of-" in f)
+    return (first[0], "") if first else ("", f"cap primera part {quant} al repositori")
 
 
 def main() -> None:
