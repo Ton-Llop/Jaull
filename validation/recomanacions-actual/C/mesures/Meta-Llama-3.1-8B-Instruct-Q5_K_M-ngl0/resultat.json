@@ -1,0 +1,58 @@
+{
+  "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "file": "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 3",
+    "N2 Jaull 3"
+  ],
+  "bytes": 5732992416,
+  "sha256": "14e10feba0c82a55da198dcd69d137206ad22d116a809926d27fa5f2398c69c7",
+  "available_before_mib": 9003,
+  "swap_before_mib": 752,
+  "n_params": 8030261312,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 3099,
+    "swap_growth_mib": 11,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "within_limit": false,
+      "timed_out": true,
+      "seconds": 1800.0,
+      "ram": {
+        "min_available_mib": 2955,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 1501.6,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 3063,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 31.797056,
+    "tg128": 6.586828
+  },
+  "measured_at": "2026-12-11 19:09:53"
+}

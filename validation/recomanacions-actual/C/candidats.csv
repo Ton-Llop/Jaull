@@ -1,0 +1,7 @@
+necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,nota
+N1,Jaull,1,ornith-ai/Ornith-1.5-9B-GGUF,Q4_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q4_K_M.gguf,0,llama-server --model Ornith-1.5-9B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 0
+N1,Jaull,2,unsloth/Qwen3.5-9B-GGUF,Q4_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q4_K_M.gguf,0,llama-server --model Qwen3.5-9B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 0
+N1,Jaull,3,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q5_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf,0,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers 0
+N2,Jaull,1,ornith-ai/Ornith-1.5-9B-GGUF,Q5_K_M,ornith-ai/Ornith-1.5-9B-GGUF,Ornith-1.5-9B-Q5_K_M.gguf,0,llama-server --model Ornith-1.5-9B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers 0
+N2,Jaull,2,unsloth/Qwen3.5-9B-GGUF,Q5_K_M,unsloth/Qwen3.5-9B-GGUF,Qwen3.5-9B-Q5_K_M.gguf,0,llama-server --model Qwen3.5-9B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers 0
+N2,Jaull,3,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Q5_K_M,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf,0,llama-server --model Meta-Llama-3.1-8B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers 0

@@ -1,0 +1,44 @@
+{
+  "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+  "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+  "ngl": 0,
+  "origins": [
+    "N1 Jaull 1"
+  ],
+  "bytes": 5780090816,
+  "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+  "available_before_mib": 8233,
+  "swap_before_mib": 289,
+  "n_params": 9197093888,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 2884,
+    "swap_growth_mib": 25,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": null
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 1,
+      "seconds": 1765.9,
+      "within_limit": false,
+      "ram": {
+        "min_available_mib": 997,
+        "swap_growth_mib": 491,
+        "stopped_for_ram": true
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 26.471101,
+    "tg128": 5.236067
+  },
+  "measured_at": "2026-12-11 17:22:25"
+}
