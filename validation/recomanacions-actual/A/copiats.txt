@@ -1,0 +1,3 @@
+﻿copiat de validation\recomanacions-20261205\A\mesures: Qwen3.5-4B-Q5_K_M-ngl-1
+copiat de validation\recomanacions-20261205\A\mesures: qwen2.5-3b-instruct-q5_k_m-ngl-1
+copiat de validation\recomanacions-20261205\A\mesures: MiniCPM5-2B-Q4_K_M-ngl-1

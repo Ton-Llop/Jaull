@@ -1,0 +1,3 @@
+﻿commit de Jaull: 245458b
+jaull N1: 83.7 s
+jaull N2: 15.1 s
