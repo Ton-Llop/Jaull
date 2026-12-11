@@ -1,0 +1,59 @@
+{
+  "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+  "file": "Ornith-1.5-9B-Q4_K_M.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 Jaull 3",
+    "N2 Jaull 3"
+  ],
+  "bytes": 5780090816,
+  "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+  "available_before_mib": 22428,
+  "swap_before_mib": 73,
+  "vram_free_before_mib": 6582,
+  "n_params": 9197093888,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 21188,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 1376
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 410.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 19673,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 302.5,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 21042,
+        "swap_growth_mib": 22,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2050.635831,
+    "tg128": 40.373881
+  },
+  "measured_at": "2026-12-11 17:10:49"
+}

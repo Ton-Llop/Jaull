@@ -1,0 +1,45 @@
+{
+  "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf",
+  "ngl": -1,
+  "origins": [
+    "N2 Jaull 1"
+  ],
+  "bytes": 4692673952,
+  "sha256": "7b04439ae150b98bb52c219bcbbd6838d0e8d796d5295560d7d9c1f3fa836578",
+  "available_before_mib": 22461,
+  "swap_before_mib": 86,
+  "vram_free_before_mib": 6926,
+  "n_params": 8030261312,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 21635,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 2004
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 159.6,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 21449,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2279.909895,
+    "tg128": 52.780564
+  },
+  "measured_at": "2026-12-11 17:37:59"
+}
