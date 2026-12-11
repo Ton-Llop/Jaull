@@ -3,7 +3,8 @@
 For each GGUF in validation/recomanacions-<date>/<machine>/candidats.csv, one at a time: download
 it, check whether it works (llama-server, 8K context, 128 tokens, at least 1 GiB of RAM free and
 the page file growing by no more than 512 MiB; with layers on the GPU, also 1 GiB of VRAM free
-by llama.cpp's `projected` line), run the short quality test with lm-evaluation-harness (30
+by llama.cpp's `projected` line; --context and --vram-margin-mib change those two for a later
+check), run the short quality test with lm-evaluation-harness (30
 minutes at most), measure its speed with llama-bench, then delete it. The optional `ngl` column
 of candidats.csv gives the placement; without it everything runs on the CPU (machine C).
 
@@ -146,10 +147,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def start_server(llama: Path, model: Path, ngl: int, log: Path) -> subprocess.Popen:
+def start_server(llama: Path, model: Path, ngl: int, log: Path,
+                 context: int = CONTEXT) -> subprocess.Popen:
     # --cache-ram 0: the prompt cache (8 GiB of RAM by default) only fills up with the quality
     # test's unrelated prompts, until the 1 GiB guard stops a model that would otherwise run.
-    command = [str(llama / "llama-server.exe"), "-m", str(model), "-c", str(CONTEXT),
+    command = [str(llama / "llama-server.exe"), "-m", str(model), "-c", str(context),
                "-ngl", str(ngl), "-np", "1", "-lm", "none", "--jinja", "--reasoning-budget", "0",
                "--cache-ram", "0", "--host", "127.0.0.1", "--port", str(PORT)]
     handle = log.open("w", encoding="utf-8")
@@ -292,7 +294,7 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
             raise SystemExit(f"Only {vram} MiB of VRAM free before {c.file}; the tools saw "
                              f"{args.min_vram_free_mib} MiB. Close other programs and run again.")
     log = out / "server.log"
-    server = start_server(args.llama_dir, model, layers, log)
+    server = start_server(args.llama_dir, model, layers, log, args.context)
     works = False
     try:
         with RamWatch(server.pid, gpu=gpu) as watch:
@@ -308,7 +310,7 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
             vram_ok = True
             if gpu:
                 margin = device["margin_mib"] if device else watch.min_vram_free
-                vram_ok = margin is not None and margin >= MARGIN_MIB
+                vram_ok = margin is not None and margin >= args.vram_margin_mib
             result["works_test"] = {
                 "loaded": loaded, "tokens": tokens, "min_available_mib": round(watch.min_available),
                 "swap_growth_mib": round(watch.swap_max - watch.swap_start),
@@ -328,7 +330,7 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
                     return None
                 exit_code, restarts = server.returncode, restarts + 1
                 server = start_server(args.llama_dir, model, layers,
-                                      out / f"server-restart-{restarts}.log")
+                                      out / f"server-restart-{restarts}.log", args.context)
                 watch.pid = server.pid
                 wait_ready(server)
                 return exit_code
@@ -363,6 +365,11 @@ def main() -> None:
                         help="humaneval_instruct where code_eval runs (not on Windows)")
     parser.add_argument("--min-free-gib", type=float, default=7.3,
                         help="RAM the tools saw when recommending (machine C: 7.34 GiB)")
+    parser.add_argument("--context", type=int, default=CONTEXT,
+                        help="context of every run (the campaign: 8192)")
+    parser.add_argument("--vram-margin-mib", type=int, default=MARGIN_MIB,
+                        help="VRAM that llama.cpp must project as left free (the campaign: 1024; "
+                        "D134's criterion: 0, projected <= free)")
     parser.add_argument("--min-vram-free-mib", type=int, default=0,
                         help="VRAM the tools saw when recommending (machines A and B)")
     args = parser.parse_args()
