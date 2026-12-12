@@ -1,0 +1,51 @@
+{
+  "written_at": "2026-12-12 11:40:58",
+  "calibration": {
+    "file": "SmolLM2-1.7B-Instruct-Q8_0.gguf",
+    "bytes": 1820414944,
+    "tg128": 20.977925
+  },
+  "bandwidth_gbs": 38.1885281641112,
+  "models": {
+    "gemma-2-2b-it-Q4_K_M.gguf": {
+      "repo": "bartowski/gemma-2-2b-it-GGUF",
+      "bytes": 1708582752,
+      "tg128": 22.350997117001917
+    },
+    "Llama-3.2-3B-Instruct-Q4_K_M.gguf": {
+      "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+      "bytes": 2019377696,
+      "tg128": 18.91103791022123
+    },
+    "Phi-3.5-mini-instruct-Q4_K_M.gguf": {
+      "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+      "bytes": 2393232672,
+      "tg128": 15.956880670610868
+    },
+    "qwen2.5-3b-instruct-q5_k_m.gguf": {
+      "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "bytes": 2438740384,
+      "tg128": 15.659119935298204
+    },
+    "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf": {
+      "repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+      "bytes": 4372812000,
+      "tg128": 8.733174022599462
+    },
+    "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "bytes": 4683073632,
+      "tg128": 8.154586317662066
+    },
+    "granite-3.1-8b-instruct-Q4_K_M.gguf": {
+      "repo": "bartowski/granite-3.1-8b-instruct-GGUF",
+      "bytes": 4942858720,
+      "tg128": 7.726000342593486
+    },
+    "gemma-2-9b-it-Q4_K_M.gguf": {
+      "repo": "bartowski/gemma-2-9b-it-GGUF",
+      "bytes": 5761057728,
+      "tg128": 6.628735549464572
+    }
+  }
+}

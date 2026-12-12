@@ -1,0 +1,12 @@
+{
+  "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+  "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "bytes": 4683073632,
+  "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+  "speed": {
+    "returncode": 0,
+    "pp512": 71.982942,
+    "tg128": 8.720082
+  },
+  "measured_at": "2026-12-12 12:42:09"
+}

@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+  "file": "SmolLM2-1.7B-Instruct-Q8_0.gguf",
+  "bytes": 1820414944,
+  "sha256": "0c6e8955788b1253f418c354a4bdc4cf507b8cfe49c48bb10c7c58ae713cfa2a",
+  "speed": {
+    "returncode": 0,
+    "pp512": 128.091566,
+    "tg128": 20.977925
+  },
+  "measured_at": "2026-12-12 11:40:55"
+}
