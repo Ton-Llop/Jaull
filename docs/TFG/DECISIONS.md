@@ -3742,7 +3742,10 @@ de l'execució a la GPU: a la RTX 4060, el Llama-3.1-8B en `Q3_K_M` («strong»)
 **Estat:** IMPLEMENTED (`recommendation/engine_v2.py`, `estimator/policies.py`; prova a `test_recommendation_engine_v2.py`).
 És una heurística triada després de veure un sol cas, fora del preregistre: un model molt més gran en 3 bits encara pot
 guanyar-ne un de més petit en 4. La comparació preregistrada es va fer amb la regla anterior i no es toca; la comprovació
-posterior és a `validation/recomanacions-posterior/`.
+posterior és a `validation/recomanacions-posterior/`. La comprovació del 12 de desembre, amb D134, no confirma la
+hipòtesi: el Yi hi cap en `Q4_K_M`, torna a quedar primer i encerta 17 de 50, igual que en `Q3_K_M`
+(`validation/recomanacions-actual/A-yi-4060/`, puntuat al PC de la RTX 4060). La causa és el desempat per mida, no la
+quantització, i D133 només en corregia el símptoma.
 
 **Fonts:** `validation/recomanacions-20261205/A/jaull-N1.jsonl` (criteris dels dos plans), [resultats](resultats-recomanacions.md).
 
