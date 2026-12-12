@@ -228,6 +228,27 @@ class ApplicableSpeed(BaseModel):
         )
 
 
+class PredictedSpeed(BaseModel):
+    """tg128 derived from the file size and this machine's calibrated bandwidth, not measured.
+
+    Only made for a dense GGUF of 1 GB or more, Q4_K to Q8_0, on the CPU alone: the scope
+    in which the predictor was validated on three machines (within ±15 %, slightly low).
+    """
+
+    model_config = ConfigDict(frozen=True, allow_inf_nan=False)
+
+    metric: Literal["tg128"] = "tg128"
+    tokens_per_second: float = Field(gt=0.0)
+    bandwidth_bytes_per_second: float = Field(gt=0.0)
+    calibration_benchmark_id: str
+    provenance: Literal["derived"] = "derived"
+    scope: str = (
+        "Estimated from this file's size and a llama-bench run of the calibration model on "
+        "this machine. Validated within ±15 % for dense GGUF models of 1 GB or more, Q4_K "
+        "to Q8_0, on the CPU; not a measurement of this plan."
+    )
+
+
 class SpeedAssessment(BaseModel):
     """Stored measurements of this plan's artifact, kept apart from the ranking.
 
@@ -244,6 +265,8 @@ class SpeedAssessment(BaseModel):
     applicable: ApplicableSpeed | None = None
     # Newest first, benchmark ID breaking ties: the order Fastest v1 would read.
     references: tuple[LocalSpeedReference, ...] = ()
+    # A CPU plan's estimate when it has no measurement; it never stands in for one.
+    predicted: PredictedSpeed | None = None
     limitations: tuple[str, ...] = (
         "Only a llama_bench_v2 run that proves its settings on this exact plan applies.",
     )
@@ -320,6 +343,7 @@ __all__ = [
     "LocalQualityReference",
     "LocalSpeedReference",
     "PlanAssessment",
+    "PredictedSpeed",
     "QualityAssessment",
     "QualityTargetProfile",
     "RecommendationEvidence",

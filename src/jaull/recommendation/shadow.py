@@ -329,7 +329,11 @@ def recompare_quality(
             published=item.assessment.external_evaluations,
         )}
         if benchmark_records is not None:
-            update["speed"] = assess_speed(item.plan, requirements, benchmark_records)
+            speed = assess_speed(item.plan, requirements, benchmark_records)
+            # The prediction was made during Search; a new measurement replaces it.
+            if speed.applicable is None:
+                speed = speed.model_copy(update={"predicted": item.assessment.speed.predicted})
+            update["speed"] = speed
         refreshed.append(replace(item, assessment=item.assessment.model_copy(update=update)))
     return build_shadow_report(refreshed, requirements, limit=limit)
 

@@ -60,6 +60,7 @@ from jaull.estimator.configuration import (
     select_configuration,
     transformers_precision_options,
 )
+from jaull.estimator.generation_speed import is_dense
 from jaull.exceptions import JaullError
 from jaull.execution_plans.quantization import packed_transformers_quantization_label
 from jaull.execution_plans.service import build_execution_plan, resolve_model_identity
@@ -69,8 +70,10 @@ from jaull.recommendation.local_evidence import (
     assess_speed,
     matching_benchmark,
     matching_experiment,
+    predict_cpu_speed,
 )
 from jaull.recommendation.policies import (
+    READING_SPEED_TOKENS_PER_SECOND,
     has_confirmed_memory_compatibility,
 )
 from jaull.recommendation.quality import (
@@ -322,6 +325,14 @@ def assess_plan(
     # One authority for "valid speed evidence": assess_speed. A matched v1 record
     # stays visible (evidence above, references below) but never orders plans.
     speed = assess_speed(plan, requirements, ctx.benchmark_records)
+    if (
+        speed.applicable is None
+        and evaluated.analysis is not None
+        and is_dense(evaluated.analysis, plan.artifact.repo_id)
+    ):
+        predicted = predict_cpu_speed(plan, ctx.benchmark_records)
+        if predicted is not None:
+            speed = speed.model_copy(update={"predicted": predicted})
     measured_tps = speed.applicable.tokens_per_second if speed.applicable else None
     external = _matching_evaluations(plan, ctx.external_evaluations)
     evidence.extend(_external_evidence(external))
@@ -1221,6 +1232,7 @@ def ranking_tie_key(
         priority_axes = (
             _LEVEL_RANK[assessment.suitability],
             _runnability_rank(assessment),
+            _predicted_speed_rank(item),
             _LEVEL_RANK[assessment.executability],
             _memory_efficiency_rank(assessment),
         )
@@ -1232,6 +1244,7 @@ def ranking_tie_key(
         )
     else:
         priority_axes = (
+            _reading_speed_rank(item),
             _suitability_rank(item, priority),
             _aggressive_quantization_rank(item.plan),
             _runnability_rank(assessment),
@@ -1256,6 +1269,33 @@ def ranking_tie_key(
         # Only a tie reaches here: with every axis equal, the better-known repository first.
         -item.evaluated.candidate.downloads,
     )
+
+
+def _predicted_speed_rank(item: RankedPlan) -> float:
+    """Speed: a CPU plan with a predicted tg128 first, the fastest first.
+
+    A plan without a prediction (on a GPU, outside the validated scope, or with no calibration
+    run) keeps its place after them: its speed is unknown, not zero.
+    """
+    predicted = item.assessment.speed.predicted
+    return -predicted.tokens_per_second if predicted is not None else 0.0
+
+
+def _reading_speed_rank(item: RankedPlan) -> int:
+    """Balanced chat: 1 for a CPU plan predicted to generate slower than a person reads."""
+    predicted = item.assessment.speed.predicted
+    return int(
+        item.use_case is UseCase.GENERAL_CHAT
+        and predicted is not None
+        and predicted.tokens_per_second < READING_SPEED_TOKENS_PER_SECOND
+    )
+
+
+def _predicted_speed_label(item: RankedPlan) -> str:
+    predicted = item.assessment.speed.predicted
+    if predicted is None:
+        return "no prediction"
+    return f"~{predicted.tokens_per_second:.1f} tok/s predicted"
 
 
 def _model_size_rank(item: RankedPlan, priority: RecommendationPriority) -> int:
@@ -1493,6 +1533,7 @@ def ranking_criteria(
                 assessment.execution_fitness.value,
                 _runnability_rank(assessment),
             ),
+            ("predicted_speed", _predicted_speed_label(item), _predicted_speed_rank(item)),
             (
                 "executability",
                 assessment.executability.value,
@@ -1524,6 +1565,12 @@ def ranking_criteria(
         )
     else:
         axes = (
+            (
+                "reading_speed",
+                _predicted_speed_label(item)
+                + (" (slower than reading)" if _reading_speed_rank(item) else ""),
+                _reading_speed_rank(item),
+            ),
             ("suitability", assessment.suitability.value, _suitability_rank(item, priority)),
             (
                 "aggressive_quantization",

@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "timestamp": "<redacted>",
   "hardware": {
     "os": "Linux 6.8",
@@ -262,6 +262,10 @@
           {
             "axis": "requirement_confirmation",
             "value": "commercial use confirmed"
+          },
+          {
+            "axis": "reading_speed",
+            "value": "no prediction"
           },
           {
             "axis": "suitability",

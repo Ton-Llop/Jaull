@@ -649,7 +649,10 @@ class RecommendationResultsScreen(Screen[None]):
         speeds = []
         for rec in self._state.recommendations:
             try:
-                speeds.append(speed_readout(rec.plan, self._state.requirements, records))
+                predicted = rec.plan_assessment.speed.predicted if rec.plan_assessment else None
+                speeds.append(
+                    speed_readout(rec.plan, self._state.requirements, records, predicted)
+                )
             except Exception:
                 _log.exception("Could not read speed evidence for %s", rec.repo_id)
                 speeds.append(SpeedReadout(details="Could not read speed evidence; see logs."))

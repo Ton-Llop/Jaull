@@ -3773,6 +3773,33 @@ vegades més ràpida amb el context ple. D134 queda com a valor per defecte, tal
 **Fonts:** [resultats de reserves](resultats-marges-2060.md), [resultats de D134](resultats-reserva-d134.md),
 `scripts/tfg/analisi_estimador.py` (marges de la B60).
 
+### D135. Velocitat predita a CPU a partir de l'amplada de banda
+
+**Data i necessitat:** 2026-12-13. A la comparació de recomanacions i a la comprovació posterior, Jaull va recomanar al
+portàtil per a xat models de 9B que generen a uns 5 o 6 tok/s, perquè l'ordre no tenia cap informació de velocitat a CPU.
+
+**Decisió (de l'autor):** a CPU, generar un token llegeix tot el model de la RAM, i per tant tg128 ≈ B / bytes del fitxer.
+B és l'amplada de banda efectiva de la màquina, que surt d'una mesura de llama-bench (v2, CPU, `-ngl 0`) del model de
+calibració (`bartowski/SmolLM2-1.7B-Instruct-GGUF`, Q8_0) a la mateixa màquina. Sense aquesta mesura no hi ha predicció.
+La predicció només es fa dins de l'abast validat: plans de llama.cpp a CPU, models densos (sense experts a la configuració,
+a l'etiqueta de mida ni al nom), GGUF d'1 GB o més, de Q4_K a Q8_0. Es mostra com a estimació, separada de les mesures, i
+si el pla té una mesura aplicable no es calcula. L'ús a l'ordenació es va fixar al preregistre abans de mesurar:
+
+- A Speed, la velocitat predita és un eix després de l'adequació i l'execució; els plans sense predicció van després.
+- A Balanced, per a xat, un pla predit per sota de 5 tok/s (velocitat de lectura, unes 240 paraules per minut segons
+  Brysbaert, 2019) passa al darrere.
+
+**Estat:** IMPLEMENTED (`estimator/generation_speed.py`, `recommendation/policies.py`, `recommendation/local_evidence.py`,
+`recommendation/engine_v2.py`, `presentation/speed.py`; proves a `test_cpu_speed_prediction.py`). El predictor es va
+validar amb un [preregistre](preregistre-velocitat-cpu.md) a tres CPU amb vuit models que no s'havien fet servir per
+proposar-lo: 24 de 24 dins del ±15 %, error mitjà del 5,5 al 7,6 % i biaix negatiu (prediu una mica menys del real). Els
+Qwen2.5 són els que més s'erren (fins a −14,3 %). L'efecte de les dues regles a l'ordenació no s'ha validat amb casos
+nous. A diferència de D064, una velocitat entra a la clau base de Speed, però és una predicció dins d'un abast validat i no
+una mesura.
+
+**Fonts:** `validation/velocitat-cpu-20261212/`, `validation/velocitat-cpu-2060/`, `validation/velocitat-cpu-4060/`,
+`scripts/tfg/mesura_velocitat_cpu.py`.
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |

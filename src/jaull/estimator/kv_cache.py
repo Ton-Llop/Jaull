@@ -129,7 +129,7 @@ def estimate_kv_cache(
     if per_layer_note is not None:
         notes.append(per_layer_note)
 
-    mixture_of_experts = _is_mixture_of_experts(config)
+    mixture_of_experts = is_mixture_of_experts(config)
     if mixture_of_experts:
         notes.append(
             "Mixture-of-Experts: the experts sit in the feed-forward layers, so the KV cache "
@@ -346,7 +346,7 @@ def _unknown(
     )
 
 
-def _is_mixture_of_experts(config: ModelConfig) -> bool:
+def is_mixture_of_experts(config: ModelConfig) -> bool:
     return any(
         key in config.raw_flags
         for key in ("num_experts", "num_local_experts", "moe_intermediate_size")
@@ -366,4 +366,4 @@ def _detect_exotic_architecture(config: ModelConfig) -> str | None:
     return None
 
 
-__all__ = ["FORMULA", "estimate_kv_cache"]
+__all__ = ["FORMULA", "estimate_kv_cache", "is_mixture_of_experts"]

@@ -21,7 +21,7 @@ from jaull.domain.benchmarks import (
     LlamaBenchProtocol,
     llama_bench_v2_mismatches,
 )
-from jaull.domain.execution_plans import ExecutionPlan
+from jaull.domain.execution_plans import ArtifactVariantFormat, ExecutionPlan
 from jaull.domain.experiments import ExperimentRecord
 from jaull.domain.hardware import (
     AcceleratorType,
@@ -33,10 +33,12 @@ from jaull.domain.inference import InferenceConfiguration
 from jaull.domain.recommendation import (
     ApplicableSpeed,
     LocalSpeedReference,
+    PredictedSpeed,
     SpeedAssessment,
 )
 from jaull.domain.requirements import UserRequirements, WorkloadMode
 from jaull.domain.runtime import RuntimeName, RuntimeRecommendation
+from jaull.estimator.generation_speed import effective_bandwidth, predicted_tokens_per_second
 from jaull.evaluation.benchmark_comparison import known_benchmark_methodologies
 from jaull.evaluation.hardware_fingerprint import (
     EVIDENCE_MEMORY_GRANULARITY,
@@ -510,6 +512,72 @@ def assess_speed(
         ),
         applicable=applicable,
         references=tuple(references),
+    )
+
+
+def predict_cpu_speed(
+    plan: ExecutionPlan, records: Sequence[BenchmarkRecord],
+) -> PredictedSpeed | None:
+    """The tg128 of a CPU plan from this machine's calibration run, inside the validated scope.
+
+    The caller vouches that the model is dense (``generation_speed.is_dense``): a plan and a
+    benchmark record cannot tell. Outside the scope, or without a calibration run on this
+    machine, there is no prediction rather than a guess.
+    """
+    from jaull.recommendation import policies
+
+    size = plan.artifact.size_bytes
+    if (
+        plan.runtime.runtime is not RuntimeName.LLAMA_CPP
+        or plan.artifact.format is not ArtifactVariantFormat.GGUF
+        or plan.hardware is None
+        or plan.backend_selection is None
+        or plan.backend_selection.selected_backend is not ComputeBackend.CPU
+        or size is None
+        or size < policies.CPU_SPEED_MIN_FILE_BYTES
+        or (plan.artifact.quantization or "").upper() not in policies.CPU_SPEED_QUANTIZATIONS
+    ):
+        return None
+    calibration = _cpu_calibration(plan.hardware, records)
+    if calibration is None:
+        return None
+    record, bandwidth = calibration
+    return PredictedSpeed(
+        tokens_per_second=predicted_tokens_per_second(size, bandwidth),
+        bandwidth_bytes_per_second=bandwidth,
+        calibration_benchmark_id=record.identity.benchmark_id,
+    )
+
+
+def _cpu_calibration(
+    hardware: HardwareProfile, records: Sequence[BenchmarkRecord],
+) -> tuple[BenchmarkRecord, float] | None:
+    """The newest successful CPU llama_bench_v2 run of the calibration model on this machine."""
+    from jaull.recommendation import policies
+
+    runs: list[tuple[BenchmarkRecord, float]] = []
+    for record in records:
+        artifact = record.artifact
+        generation = _single(record, BenchmarkMeasurementKind.GENERATION, 128, "tg128")
+        tokens_per_second = generation.get("tg128_tokens_per_second")
+        if (
+            artifact.repo_id.casefold() != policies.CPU_SPEED_CALIBRATION_REPO.casefold()
+            or (artifact.quantization or "").upper() != policies.CPU_SPEED_CALIBRATION_QUANTIZATION
+            or not artifact.size_bytes
+            or record.requested_backend is not ComputeBackend.CPU
+            or record.gpu_layers.full_offload
+            or record.gpu_layers.count != 0
+            or not record.observation.success
+            or record.observation.methodology != LLAMA_BENCH_V2
+            or not tokens_per_second
+            or not _same_machine(hardware, record.hardware)
+        ):
+            continue
+        runs.append((record, effective_bandwidth(artifact.size_bytes, tokens_per_second)))
+    return max(
+        runs,
+        key=lambda run: (run[0].identity.created_at, run[0].identity.benchmark_id),
+        default=None,
     )
 
 

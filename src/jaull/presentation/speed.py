@@ -8,6 +8,7 @@ from typing import Literal
 
 from jaull.domain.benchmarks import BenchmarkMeasurementKind, BenchmarkRecord
 from jaull.domain.execution_plans import ExecutionPlan
+from jaull.domain.recommendation import PredictedSpeed
 from jaull.domain.requirements import UserRequirements
 from jaull.domain.runtime import RuntimeName
 from jaull.recommendation.local_evidence import assess_speed, matching_benchmark
@@ -18,7 +19,7 @@ class SpeedReadout:
     label: str = ""
     details: str = "No applicable speed measurement for this plan."
     measured: bool = False
-    source: Literal["unknown", "measured", "historical"] = "unknown"
+    source: Literal["unknown", "measured", "historical", "predicted"] = "unknown"
     saved_runs: str = "No saved speed runs for this configuration on this machine."
 
     @property
@@ -27,6 +28,8 @@ class SpeedReadout:
             return "Comparable measurement"
         if self.source == "historical":
             return "Historical benchmark"
+        if self.source == "predicted":
+            return "Estimate"
         return "No comparable measurement"
 
     @property
@@ -35,6 +38,8 @@ class SpeedReadout:
             return "Eligible for speed ranking; not a prediction for this workload."
         if self.source == "historical":
             return "Saved result; excluded from the current speed ranking."
+        if self.source == "predicted":
+            return "Derived from this machine's calibration run; not measured for this plan."
         return "No matching measurement for the selected plan."
 
 
@@ -113,6 +118,7 @@ def speed_readout(
     plan: ExecutionPlan | None,
     requirements: UserRequirements | None,
     records: Sequence[BenchmarkRecord] = (),
+    predicted: PredictedSpeed | None = None,
 ) -> SpeedReadout:
     if plan is None or requirements is None:
         return SpeedReadout()
@@ -176,6 +182,17 @@ def speed_readout(
         f"Historical reference only: {ref.benchmark_id}; " + "; ".join(ref.blockers)
         for ref in speed.references
     )
+    if predicted is not None:
+        return SpeedReadout(
+            f"~{predicted.tokens_per_second:.1f} tok/s (estimate)",
+            "\n".join(filter(None, (
+                f"{predicted.scope}\nCalibration run: {predicted.calibration_benchmark_id}; "
+                f"bandwidth {predicted.bandwidth_bytes_per_second / 1e9:.1f} GB/s.",
+                history,
+            ))),
+            source="predicted",
+            saved_runs=saved_runs,
+        )
     return SpeedReadout(
         details="\n".join(filter(None, (SpeedReadout().details, history))), saved_runs=saved_runs,
     )

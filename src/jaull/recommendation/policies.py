@@ -140,14 +140,37 @@ LICENSE_SCORE: dict[licenses.LicenseCategory, float] = {
 # --------------------------------------------------------------------------
 POPULARITY_LIKES_WEIGHT = 0.3
 
+
+# --------------------------------------------------------------------------
+# Predicted generation speed on the CPU (docs/TFG/preregistre-velocitat-cpu.md).
+#
+# The prediction is only made inside the scope it was validated in: dense GGUF
+# models of 1 GB or more, Q4_K to Q8_0, on the CPU alone. The machine's bandwidth
+# comes from a llama-bench run of the calibration model on that same machine.
+# --------------------------------------------------------------------------
+CPU_SPEED_CALIBRATION_REPO = "bartowski/SmolLM2-1.7B-Instruct-GGUF"
+CPU_SPEED_CALIBRATION_QUANTIZATION = "Q8_0"
+CPU_SPEED_MIN_FILE_BYTES = 1_000_000_000
+CPU_SPEED_QUANTIZATIONS: frozenset[str] = frozenset(
+    {"Q4_K_S", "Q4_K_M", "Q5_K_S", "Q5_K_M", "Q6_K", "Q8_0"}
+)
+# Silent reading runs at about 240 words per minute (Brysbaert, 2019): some 4 words,
+# or 5 tokens, per second. A chat that generates slower makes the reader wait.
+READING_SPEED_TOKENS_PER_SECOND = 5.0
+
 __all__ = [
     "ARTIFACT_REALISM_SCORES",
     "BASE_WEIGHTS",
     "CONFIDENCE_SCORE",
     "CONFIRMED_MEMORY_STATUSES",
+    "CPU_SPEED_CALIBRATION_QUANTIZATION",
+    "CPU_SPEED_CALIBRATION_REPO",
+    "CPU_SPEED_MIN_FILE_BYTES",
+    "CPU_SPEED_QUANTIZATIONS",
     "LICENSE_SCORE",
     "POPULARITY_LIKES_WEIGHT",
     "PRIORITY_MODIFIERS",
+    "READING_SPEED_TOKENS_PER_SECOND",
     "REAL_QUANT_TAGS",
     "WORST_PRIMARY_STATUS",
     "has_confirmed_memory_compatibility",

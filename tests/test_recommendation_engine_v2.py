@@ -936,7 +936,7 @@ def test_speed_does_not_prefer_a_larger_q4_to_a_smaller_transformers_plan(status
             for criterion in payload["recommendations"][0]["ranking"]["criteria"]]
     assert axes == [
         "viability", "plan_constraints", "requirement_confirmation", "suitability",
-        "runnability", "executability", "memory_footprint", "plan_confidence",
+        "runnability", "predicted_speed", "executability", "memory_footprint", "plan_confidence",
         "quantization_preference", "popularity",
     ]
 

@@ -39,17 +39,18 @@ Generated: <redacted>
 1. viability: placement confirmed (comfortable)
 2. plan constraints: none
 3. requirement confirmation: commercial use confirmed
-4. suitability: strong
-5. aggressive quantization: n/a
-6. runnability: strong
-7. capability: adequate
-8. low bit quantization: n/a
-9. executability: strong
-10. memory headroom: comfortable
-11. plan evidence confidence: medium
-12. model size: 7B
-13. quantization preference: n/a
-14. popularity: 10,000 downloads
+4. reading speed: no prediction
+5. suitability: strong
+6. aggressive quantization: n/a
+7. runnability: strong
+8. capability: adequate
+9. low bit quantization: n/a
+10. executability: strong
+11. memory headroom: comfortable
+12. plan evidence confidence: medium
+13. model size: 7B
+14. quantization preference: n/a
+15. popularity: 10,000 downloads
 
 **Balanced selection** (before measured evidence):
 - A plan without known strong/adequate capability goes behind every capable plan that is at least as viable as it (confirmed memory fit, rejection state, runnability); capable plans keep their order. Comparable measured evidence is applied afterwards.
