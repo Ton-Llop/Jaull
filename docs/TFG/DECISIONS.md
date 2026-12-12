@@ -3775,7 +3775,7 @@ vegades més ràpida amb el context ple. D134 queda com a valor per defecte, tal
 
 ### D135. Velocitat predita a CPU a partir de l'amplada de banda
 
-**Data i necessitat:** 2026-12-13. A la comparació de recomanacions i a la comprovació posterior, Jaull va recomanar al
+**Data i necessitat:** 2026-12-12. A la comparació de recomanacions i a la comprovació posterior, Jaull va recomanar al
 portàtil per a xat models de 9B que generen a uns 5 o 6 tok/s, perquè l'ordre no tenia cap informació de velocitat a CPU.
 
 **Decisió (de l'autor):** a CPU, generar un token llegeix tot el model de la RAM, i per tant tg128 ≈ B / bytes del fitxer.
