@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/gemma-2-9b-it-GGUF",
+  "file": "gemma-2-9b-it-Q4_K_M.gguf",
+  "bytes": 5761057728,
+  "sha256": "13b2a7b4115bbd0900162edcebe476da1ba1fc24e718e8b40d32f6e300f56dfe",
+  "speed": {
+    "returncode": 0,
+    "pp512": 32.557199,
+    "tg128": 4.632088
+  },
+  "measured_at": "2026-12-12 12:49:35"
+}

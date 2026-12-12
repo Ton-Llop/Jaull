@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/granite-3.1-8b-instruct-GGUF",
+  "file": "granite-3.1-8b-instruct-Q4_K_M.gguf",
+  "bytes": 4942858720,
+  "sha256": "b72cfca8e30f23af77f922ce18d6fe1a5d4925907dddf7249c0cabc2739d48c8",
+  "speed": {
+    "returncode": 0,
+    "pp512": 34.42209,
+    "tg128": 5.541387
+  },
+  "measured_at": "2026-12-12 12:20:03"
+}

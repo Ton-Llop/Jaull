@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "bytes": 2019377696,
+  "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+  "speed": {
+    "returncode": 0,
+    "pp512": 87.980265,
+    "tg128": 13.359536
+  },
+  "measured_at": "2026-12-12 11:17:18"
+}
