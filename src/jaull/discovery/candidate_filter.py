@@ -35,7 +35,7 @@ from jaull.domain.hardware import (
     planning_accelerator_memory_bytes,
 )
 from jaull.domain.policies import TEXT_GENERATION_PIPELINE
-from jaull.domain.requirements import RecommendationPriority, UserRequirements
+from jaull.domain.requirements import RecommendationPriority, UseCase, UserRequirements
 from jaull.domain.runtime_support import (
     QUANTIZED_TRANSFORMERS_BACKENDS,
     available_compute_backends,
@@ -661,6 +661,15 @@ def _hardware_aware_shortlist(
         if bucket and bucket[0].hint.mode is not None
     ]
     best_class = min(placed_classes, default=None)
+    # P3 of docs/TFG/preregistre-ordenacio.md: for coding, each size class's coverage slot goes
+    # to a candidate with a code signal when the class has one.
+    from jaull.recommendation.policies import experimental_ranking
+
+    code_first = (
+        requirements.use_case is UseCase.CODING and experimental_ranking() == "p3"
+    )
+    if audit is not None and code_first:
+        audit["code_first_coverage"] = True
     larger_in_best_class = any(
         bucket
         and bucket[0].hint.mode is not None
@@ -699,7 +708,17 @@ def _hardware_aware_shortlist(
             ))
         if larger_in_best_class and not cover_small and _is_small(bucket[0]):
             continue
-        picked = _pop_bucket_candidate(bucket, selected_redundancy, selected_families)
+        coded = (
+            [entry for entry in bucket if _has_code_signal(entry.candidate)] if code_first else []
+        )
+        if coded:
+            # Choose among the code candidates only, by the usual rule, so that a better-scored
+            # generalist cannot come back through the family tie-break.
+            picked = _pop_bucket_candidate(coded, selected_redundancy, selected_families)
+            if picked is not None:
+                bucket.remove(picked)
+        else:
+            picked = _pop_bucket_candidate(bucket, selected_redundancy, selected_families)
         if picked is not None:
             selected_versions.add(_version_key(picked))
             _remember_selection(picked, selected, selected_redundancy, selected_families)
@@ -957,6 +976,16 @@ def _group_shortlist_buckets(
         )
         buckets.setdefault(key, []).append(entry)
     return [buckets[key] for key in sorted(buckets)]
+
+
+_CODE_NAME_RE = re.compile(r"(?<![a-z])(?:code|coder|coding)(?![a-z])", re.IGNORECASE)
+
+
+def _has_code_signal(candidate: ModelCandidate) -> bool:
+    """The Hub's `code` tag, or code/coder/coding as a word of the repository name."""
+    return any(tag.lower() == "code" for tag in candidate.tags) or bool(
+        _CODE_NAME_RE.search(candidate.repo_id.rsplit("/", maxsplit=1)[-1])
+    )
 
 
 def _pop_bucket_candidate(

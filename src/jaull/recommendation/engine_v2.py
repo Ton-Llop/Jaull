@@ -74,6 +74,7 @@ from jaull.recommendation.local_evidence import (
 )
 from jaull.recommendation.policies import (
     READING_SPEED_TOKENS_PER_SECOND,
+    experimental_ranking,
     has_confirmed_memory_compatibility,
 )
 from jaull.recommendation.quality import (
@@ -1307,6 +1308,9 @@ def _model_size_rank(item: RankedPlan, priority: RecommendationPriority) -> int:
     last. Speed and Memory do not prefer size.
     """
     if priority not in CAPABILITY_FIRST_PRIORITIES:
+        return 0
+    # P1 and P3 of docs/TFG/preregistre-ordenacio.md: capability already carries the scale.
+    if priority is RecommendationPriority.BALANCED and experimental_ranking() is not None:
         return 0
     return -(item.plan.model_identity.parameter_count or 0)
 

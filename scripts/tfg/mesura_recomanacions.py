@@ -6,7 +6,9 @@ the page file growing by no more than 512 MiB; with layers on the GPU, also 1 Gi
 by llama.cpp's `projected` line; --context and --vram-margin-mib change those two for a later
 check), run the short quality test with lm-evaluation-harness (30
 minutes at most), measure its speed with llama-bench, then delete it. The optional `ngl` column
-of candidats.csv gives the placement; without it everything runs on the CPU (machine C).
+of candidats.csv gives the placement; without it everything runs on the CPU (machine C). The
+optional `fit_target` column is the plan's `--fit-target`: with it, llama-server gets `-ngl -1`
+and that target, as `jaull run` launches the plan.
 
     python scripts/tfg/mesura_recomanacions.py --folder <folder of the machine>
         --llama-dir <llama.cpp build> --lm-eval <lm_eval.exe> --models-dir <download folder>
@@ -54,6 +56,7 @@ class Candidate:
     repo: str
     file: str
     ngl: int | None = None
+    fit_target: int | None = None
     needs: set[str] = field(default_factory=set)
     origins: list[str] = field(default_factory=list)
 
@@ -75,8 +78,10 @@ def candidates(folder: Path) -> list[Candidate]:
             if not row["repo_gguf"]:
                 continue
             ngl = row_ngl(row)
+            target = (row.get("fit_target") or "").strip()
             item = found.setdefault((row["repo_gguf"], row["fitxer"], ngl),
-                                    Candidate(row["repo_gguf"], row["fitxer"], ngl))
+                                    Candidate(row["repo_gguf"], row["fitxer"], ngl,
+                                              int(target) if target else None))
             item.needs.add(row["necessitat"])
             item.origins.append(f"{row['necessitat']} {row['origen']} {row['posicio']}")
     return list(found.values())
@@ -148,12 +153,12 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def start_server(llama: Path, model: Path, ngl: int, log: Path,
+def start_server(llama: Path, model: Path, gpu_args: list[str], log: Path,
                  context: int = CONTEXT) -> subprocess.Popen:
     # --cache-ram 0: the prompt cache (8 GiB of RAM by default) only fills up with the quality
     # test's unrelated prompts, until the 1 GiB guard stops a model that would otherwise run.
     command = [str(llama / "llama-server.exe"), "-m", str(model), "-c", str(context),
-               "-ngl", str(ngl), "-np", "1", "-lm", "none", "--jinja", "--reasoning-budget", "0",
+               *gpu_args, "-np", "1", "-lm", "none", "--jinja", "--reasoning-budget", "0",
                "--cache-ram", "0", "--host", "127.0.0.1", "--port", str(PORT)]
     handle = log.open("w", encoding="utf-8")
     return subprocess.Popen(command, stdout=handle, stderr=subprocess.STDOUT)
@@ -306,8 +311,12 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
         if args.min_vram_free_mib and (vram is None or vram < args.min_vram_free_mib):
             raise SystemExit(f"Only {vram} MiB of VRAM free before {c.file}; the tools saw "
                              f"{args.min_vram_free_mib} MiB. Close other programs and run again.")
+    # The plan's own launch when it has a fit target (D134): llama.cpp fits every layer it can.
+    gpu_args = (["-ngl", "-1", "--fit-target", str(c.fit_target)]
+                if ngl < 0 and c.fit_target is not None else ["-ngl", str(layers)])
+    result["server_gpu_args"] = gpu_args
     log = out / "server.log"
-    server = start_server(args.llama_dir, model, layers, log, args.context)
+    server = start_server(args.llama_dir, model, gpu_args, log, args.context)
     works = False
     try:
         with RamWatch(server.pid, gpu=gpu) as watch:
@@ -342,7 +351,7 @@ def measure(c: Candidate, args: argparse.Namespace, out: Path) -> dict:
                     # Alive, or stopped by the RAM guard: the test ends there.
                     return None
                 exit_code, restarts = server.returncode, restarts + 1
-                server = start_server(args.llama_dir, model, layers,
+                server = start_server(args.llama_dir, model, gpu_args,
                                       out / f"server-restart-{restarts}.log", args.context)
                 watch.pid = server.pid
                 wait_ready(server)
