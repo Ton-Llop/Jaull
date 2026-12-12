@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+  "file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+  "bytes": 4372812000,
+  "sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+  "speed": {
+    "returncode": 0,
+    "pp512": 36.656528,
+    "tg128": 8.271341
+  },
+  "measured_at": "2026-12-12 02:49:02"
+}

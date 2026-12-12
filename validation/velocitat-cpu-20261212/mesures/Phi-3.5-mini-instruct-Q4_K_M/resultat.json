@@ -1,0 +1,12 @@
+{
+  "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+  "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+  "bytes": 2393232672,
+  "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+  "speed": {
+    "returncode": 0,
+    "pp512": 65.768109,
+    "tg128": 13.638737
+  },
+  "measured_at": "2026-12-12 02:33:25"
+}
