@@ -241,6 +241,10 @@ def estimate_memory(
             else {}
         ),
         architecture=architecture,
+        mixture_of_experts=(
+            kv_cache.is_mixture_of_experts(effective_config)
+            if effective_config is not None else None
+        ),
     )
 
     if not recommend_runtime:

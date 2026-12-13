@@ -507,11 +507,12 @@ class RecommendationResultsScreen(Screen[None]):
     def _needs_cpu_calibration(self) -> bool:
         """A CPU plan the speed predictor covers, on a PC without its calibration run."""
         if self._calibration_needed is None:
-            from jaull.recommendation.local_evidence import in_cpu_speed_scope
+            from jaull.recommendation.local_evidence import cpu_speed_predictable
 
             uncovered = any(
-                rec.plan is not None and in_cpu_speed_scope(rec.plan)
-                and (rec.plan_assessment is None or rec.plan_assessment.speed.predicted is None)
+                rec.plan is not None and rec.plan_assessment is not None
+                and rec.plan_assessment.speed.predicted is None
+                and cpu_speed_predictable(rec.plan, rec.evaluated)
                 for rec in self._state.recommendations
             )
             self._calibration_needed = uncovered and not self._app().advisor.cpu_speed_calibrated(

@@ -51,7 +51,9 @@ def run_benchmark_speed(
     as_json: bool = False,
     plan_builder: PlanBuilder = _default_plan,
     allow_download: bool = False,
+    validate: Callable[[BenchmarkRecord], str | None] | None = None,
 ) -> int:
+    """``validate`` names what makes a finished run unusable, before any result is emitted."""
     console = make_console()
 
     def progress(message: str) -> None:
@@ -104,6 +106,8 @@ def run_benchmark_speed(
     observation = result.record.observation
     if not observation.success:
         return fail(7, observation.message or "llama-bench failed.")
+    if validate is not None and (problem := validate(result.record)) is not None:
+        return fail(8, problem)
     flags = {flag.name: flag.value for flag in prepared.plan.runtime.flags}
     payload: dict[str, Any] = {
         "benchmark_id": result.record.identity.benchmark_id,
@@ -231,11 +235,17 @@ def run_cpu_speed_calibration(
 
     resolved = advisor or AdvisorService.default()
     if not status_only:
+        # The new run itself, not any calibration on disk: an older valid one would otherwise
+        # hide a wrong new one. The predictor keeps using the older one.
         return run_benchmark_speed(
             policies.CPU_SPEED_CALIBRATION_REPO,
             quantization=policies.CPU_SPEED_CALIBRATION_QUANTIZATION,
             advisor=resolved, as_json=as_json, plan_builder=_calibration_plan,
             allow_download=allow_download,
+            validate=lambda record: None if resolved.is_cpu_speed_calibration(record) else (
+                "The run was stored, but it does not follow the calibration protocol "
+                "(llama_bench_v2 on the CPU), so it is not used to predict speed."
+            ),
         )
     console = make_console()
     calibrated = resolved.cpu_speed_calibrated()

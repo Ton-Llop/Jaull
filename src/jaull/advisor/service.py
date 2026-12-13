@@ -1725,6 +1725,14 @@ class AdvisorService:
         hw = hardware or self.scan_hardware()
         return cpu_calibration(hw, self._stored_benchmark_records()) is not None
 
+    def is_cpu_speed_calibration(
+        self, record: BenchmarkRecord, hardware: HardwareProfile | None = None,
+    ) -> bool:
+        """Whether this one run is a calibration D135 would predict from on this machine."""
+        from jaull.recommendation.local_evidence import cpu_calibration
+
+        return cpu_calibration(hardware or self.scan_hardware(), [record]) is not None
+
     def cpu_speed_calibration_artifact(self) -> ModelArtifact:
         """The calibration model's GGUF (D135), resolved on the Hub; not downloaded."""
         from jaull.recommendation import policies

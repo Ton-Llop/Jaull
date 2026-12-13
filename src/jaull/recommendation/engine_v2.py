@@ -60,7 +60,6 @@ from jaull.estimator.configuration import (
     select_configuration,
     transformers_precision_options,
 )
-from jaull.estimator.generation_speed import is_dense
 from jaull.exceptions import JaullError
 from jaull.execution_plans.quantization import packed_transformers_quantization_label
 from jaull.execution_plans.service import build_execution_plan, resolve_model_identity
@@ -68,6 +67,7 @@ from jaull.recommendation import scoring
 from jaull.recommendation.capability import CapabilitySignal, MetadataCapabilityAnalyzer
 from jaull.recommendation.local_evidence import (
     assess_speed,
+    cpu_speed_predictable,
     matching_benchmark,
     matching_experiment,
     predict_cpu_speed,
@@ -325,11 +325,9 @@ def assess_plan(
     # One authority for "valid speed evidence": assess_speed. A matched v1 record
     # stays visible (evidence above, references below) but never orders plans.
     speed = assess_speed(plan, requirements, ctx.benchmark_records)
-    if (
-        speed.applicable is None
-        and evaluated.analysis is not None
-        and is_dense(evaluated.analysis, plan.artifact.repo_id)
-    ):
+    # Also with a measurement: the base order compares predictions only, so a measured plan
+    # needs one as much as any other. The readout shows the measurement first.
+    if cpu_speed_predictable(plan, evaluated):
         predicted = predict_cpu_speed(plan, ctx.benchmark_records)
         if predicted is not None:
             speed = speed.model_copy(update={"predicted": predicted})

@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use serde_json::Value;
-use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::format::{gib, text, thousands, GIB};
 use crate::jaull::{self, Job};
@@ -74,6 +74,8 @@ pub fn start_search(window: &AppWindow, search: &Arc<Job>) {
         }
     };
     window.set_searching(true);
+    window.set_calibration_needed(false);
+    SEARCH_ID.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     window.set_steps(ModelRc::from(Rc::new(VecModel::<Step>::default())));
     window.set_recs(ModelRc::from(Rc::new(VecModel::<Rec>::default())));
     window.set_selected(0);
@@ -163,14 +165,19 @@ fn show_report(window: &AppWindow, report: &Value, ram_total: f32) {
     } else {
         window.set_search_status(format!("{} models fit this computer, best first.", cards.len()).into());
     }
-    // A CPU plan the predictor covers but without a speed: this PC may need its calibration run.
-    let uncovered = cards.iter().any(|card| card.cpu_scope && card.speed.is_empty());
     window.set_selected(0);
     window.set_recs(ModelRc::from(Rc::new(VecModel::from(cards))));
-    window.set_calibration_needed(false);
-    if uncovered {
+    if awaits_calibration(window) {
         crate::speed::calibration_status(window);
     }
+}
+
+/// Counts searches, so a late answer about an older list is dropped.
+pub static SEARCH_ID: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// A card Jaull would give a predicted speed with a calibration run, shown without one.
+pub fn awaits_calibration(window: &AppWindow) -> bool {
+    window.get_recs().iter().any(|card| card.cpu_scope && card.speed.is_empty())
 }
 
 /// Plain words for Jaull's compatibility status.

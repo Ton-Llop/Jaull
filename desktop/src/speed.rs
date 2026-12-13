@@ -233,6 +233,7 @@ fn calibration_note(status: &Value) -> String {
 /// calibrated, in the background, and shows the banner only when it is not.
 pub fn calibration_status(window: &AppWindow) {
     let weak = window.as_weak();
+    let asked_for = crate::search::SEARCH_ID.load(std::sync::atomic::Ordering::SeqCst);
     std::thread::spawn(move || {
         let mut cmd = jaull::command();
         cmd.args(["calibrate-speed", "--status", "--json"]).stdout(Stdio::piped()).stderr(Stdio::null());
@@ -249,6 +250,12 @@ pub fn calibration_status(window: &AppWindow) {
         let downloaded = status["downloaded"].as_bool() == Some(true);
         let _ = slint::invoke_from_event_loop(move || {
             let Some(window) = weak.upgrade() else { return };
+            // A newer search may have started or finished while Jaull answered: the banner is
+            // only for the list on screen, and only while it still lacks a speed.
+            let current = crate::search::SEARCH_ID.load(std::sync::atomic::Ordering::SeqCst);
+            if current != asked_for || window.get_searching() || !crate::search::awaits_calibration(&window) {
+                return;
+            }
             window.set_calibration_note(note.into());
             window.set_calibration_downloaded(downloaded);
             window.set_calibration_needed(true);

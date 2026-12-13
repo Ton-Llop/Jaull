@@ -21,6 +21,7 @@ from jaull.domain.benchmarks import (
     LlamaBenchProtocol,
     llama_bench_v2_mismatches,
 )
+from jaull.domain.candidates import EvaluatedCandidate
 from jaull.domain.execution_plans import ArtifactVariantFormat, ExecutionPlan
 from jaull.domain.experiments import ExperimentRecord
 from jaull.domain.hardware import (
@@ -38,7 +39,11 @@ from jaull.domain.recommendation import (
 )
 from jaull.domain.requirements import UserRequirements, WorkloadMode
 from jaull.domain.runtime import RuntimeName, RuntimeRecommendation
-from jaull.estimator.generation_speed import effective_bandwidth, predicted_tokens_per_second
+from jaull.estimator.generation_speed import (
+    effective_bandwidth,
+    is_dense,
+    predicted_tokens_per_second,
+)
 from jaull.evaluation.benchmark_comparison import known_benchmark_methodologies
 from jaull.evaluation.hardware_fingerprint import (
     EVIDENCE_MEMORY_GRANULARITY,
@@ -520,7 +525,7 @@ def predict_cpu_speed(
 ) -> PredictedSpeed | None:
     """The tg128 of a CPU plan from this machine's calibration run, inside the validated scope.
 
-    The caller vouches that the model is dense (``generation_speed.is_dense``): a plan and a
+    The caller vouches that the model is dense (``cpu_speed_predictable``): a plan and a
     benchmark record cannot tell. Outside the scope, or without a calibration run on this
     machine, there is no prediction rather than a guess.
     """
@@ -536,6 +541,19 @@ def predict_cpu_speed(
         tokens_per_second=predicted_tokens_per_second(size, bandwidth),
         bandwidth_bytes_per_second=bandwidth,
         calibration_benchmark_id=record.identity.benchmark_id,
+    )
+
+
+def cpu_speed_predictable(plan: ExecutionPlan, evaluated: EvaluatedCandidate) -> bool:
+    """A plan D135 predicts once this PC is calibrated: in scope, of a dense model."""
+    estimate = evaluated.memory_estimate
+    return (
+        evaluated.analysis is not None
+        and is_dense(
+            evaluated.analysis, plan.artifact.repo_id,
+            mixture_of_experts=estimate.mixture_of_experts if estimate is not None else None,
+        )
+        and in_cpu_speed_scope(plan)
     )
 
 
@@ -578,6 +596,9 @@ def cpu_calibration(
             or record.observation.methodology != LLAMA_BENCH_V2
             or not tokens_per_second
             or not _same_machine(hardware, record.hardware)
+            # Its settings (threads, flash attention, batching) are part of the protocol: a
+            # wrong one would bias every prediction made from it.
+            or _v2_blockers(record, None)
         ):
             continue
         runs.append((record, effective_bandwidth(artifact.size_bytes, tokens_per_second)))

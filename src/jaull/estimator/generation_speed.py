@@ -19,10 +19,22 @@ _MOE_NAME_RE = re.compile(
 )
 
 
-def is_dense(analysis: ModelAnalysis, repo_id: str) -> bool:
-    """A known config with no sign of a mixture of experts, in it, its declared size or its name."""
-    return analysis.config is not None and not (
-        is_mixture_of_experts(analysis.config)
+def is_dense(
+    analysis: ModelAnalysis, repo_id: str, *, mixture_of_experts: bool | None = None,
+) -> bool:
+    """A known config with no sign of a mixture of experts, in it, its declared size or its name.
+
+    ``mixture_of_experts`` is the estimate's reading of the config it used, for a repository
+    without a config.json of its own (every GGUF one): its header or its base model's config.
+    """
+    if analysis.config is not None:
+        experts = is_mixture_of_experts(analysis.config)
+    elif mixture_of_experts is not None:
+        experts = mixture_of_experts
+    else:
+        return False
+    return not (
+        experts
         or _MOE_NAME_RE.search(analysis.declared_size_label or "")
         or _MOE_NAME_RE.search(repo_id.rsplit("/", maxsplit=1)[-1])
     )

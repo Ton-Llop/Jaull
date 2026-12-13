@@ -166,3 +166,22 @@ def test_a_multimodal_base_config_does_not_mark_a_text_only_gguf_as_composite() 
     without_header = config_merger.merge(gguf_header=None, base_config=base)
     assert without_header is not None
     assert "text_config" in without_header.config.raw_flags
+
+
+def test_a_gguf_header_expert_count_marks_a_mixture_of_experts() -> None:
+    """Codex's review: a qwen3moe header with no base config was read as a dense model."""
+    from jaull.estimator.kv_cache import is_mixture_of_experts
+
+    def merged(experts: int | None) -> ModelConfig:
+        raw = {"qwen3moe.expert_count": experts} if experts is not None else {}
+        header = GgufHeaderMetadata(
+            architecture="qwen3moe", context_length=8192, embedding_length=2048,
+            block_count=48, head_count=32, head_count_kv=4, rope_dim=128, raw_kv=raw,
+        )
+        enriched = config_merger.merge(gguf_header=header, base_config=None)
+        assert enriched is not None
+        return enriched.config
+
+    assert is_mixture_of_experts(merged(128))
+    assert merged(128).raw_flags["num_experts"] == 128
+    assert not is_mixture_of_experts(merged(None))

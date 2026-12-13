@@ -39,7 +39,7 @@ from jaull.recommendation.engine_v2 import (
     RankedPlan,
     ranking_criteria,
 )
-from jaull.recommendation.local_evidence import in_cpu_speed_scope
+from jaull.recommendation.local_evidence import cpu_speed_predictable
 from jaull.recommendation.models import ModelRecommendation
 from jaull.recommendation.selection import weak_plans_last
 from jaull.recommendation.shadow import POLICY_VERSION, apply_active_policy
@@ -758,6 +758,14 @@ def _policy_markdown(key: str, policy: dict[str, Any]) -> list[str]:
     return lines
 
 
+def _awaits_cpu_calibration(rec: ModelRecommendation) -> bool:
+    return (
+        rec.plan is not None
+        and rec.plan_assessment is not None
+        and cpu_speed_predictable(rec.plan, rec.evaluated)
+    )
+
+
 def _recommendation_to_dict(
     rec: ModelRecommendation,
     priority: RecommendationPriority,
@@ -838,9 +846,9 @@ def _recommendation_to_dict(
             if rec.plan_assessment is not None and rec.plan_assessment.speed.predicted is not None
             else None
         ),
-        # Whether the plan is one the predictor covers; with no predicted_speed, this PC has
-        # no calibration run (or the model is not dense).
-        "cpu_speed_scope": rec.plan is not None and in_cpu_speed_scope(rec.plan),
+        # A plan that would get predicted_speed from a calibration run: with none, this PC
+        # has no valid one.
+        "cpu_speed_scope": _awaits_cpu_calibration(rec),
     }
     if rec.evaluated.memory_estimate is not None:
         payload["memory"] = estimate_to_json_dict(rec.evaluated.memory_estimate)

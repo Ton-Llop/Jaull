@@ -168,6 +168,11 @@ def merge(
         if value_dim is not None and value_dim != key_dim:
             raw_flags["unsupported_kv_head_dimensions"] = True
     if header is not None:
+        experts = _as_int(header.raw_kv.get(f"{header.architecture}.expert_count"))
+        if experts is not None and experts > 1:
+            raw_flags["num_experts"] = experts
+            sources["num_experts"] = ConfigurationSource.GGUF_HEADER
+    if header is not None:
         hybrid = _hybrid_attention(header)
         if hybrid is not None:
             raw_flags[HYBRID_ATTENTION_FLAG] = hybrid

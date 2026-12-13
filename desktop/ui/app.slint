@@ -953,6 +953,8 @@ export component AppWindow inherits Window {
                                     clicked => { root.calibrate-speed(!root.calibration-downloaded); }
                                 }
                             }
+                            if root.server-running || root.server-busy: Muted { text: "Stop the running model to calibrate: both would share the CPU and the memory, and the figure would come out low."; }
+                            if root.speed-running: Muted { text: "A speed measurement is running: calibrate when it ends."; }
                         }
                         Rectangle { height: 6px; }
                         Flickable {

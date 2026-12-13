@@ -179,3 +179,37 @@ def test_balanced_chat_moves_a_plan_slower_than_reading_behind() -> None:
             "reading_speed"] == 0
         for item in coding
     )
+
+
+@pytest.mark.parametrize("experts,dense", [(False, True), (True, False), (None, False)])
+def test_a_gguf_without_config_json_is_judged_by_the_estimates_config(experts, dense) -> None:
+    """Found on the laptop: GGUF repositories have no config.json, so none was ever predicted."""
+    from tests.test_ifeval_applicability import _gguf
+
+    analysis = _gguf("org/Mistral-7B-GGUF", "a" * 64).analysis
+    assert analysis is not None
+    analysis = analysis.model_copy(update={"config": None, "declared_size_label": "7B"})
+    assert is_dense(analysis, "org/Mistral-7B-GGUF", mixture_of_experts=experts) is dense
+
+
+def test_a_measured_plan_keeps_its_prediction_for_the_order() -> None:
+    """Codex's review: without one, Speed put a plan measured at 10 tok/s after a 4 tok/s guess."""
+    from jaull.recommendation.engine_v2 import PlanRankingContext, assess_plan
+    from tests.test_fastest_v2_applicability import _requirements
+    from tests.test_recommendation_engine_v2 import _evaluated_gguf
+
+    plan, record = _v2()
+    measured = [record.model_copy(update={"identity": record.identity.model_copy(
+        update={"benchmark_id": f"run-{n}",
+                "created_at": record.identity.created_at - timedelta(minutes=n)})})
+        for n in range(3)]
+    evaluated = _evaluated_gguf()
+    assert evaluated.analysis is not None
+    evaluated = evaluated.model_copy(update={
+        "analysis": evaluated.analysis.model_copy(update={"config": ModelConfig()}),
+    })
+    context = PlanRankingContext(hardware=plan.hardware, backend_selection=plan.backend_selection,
+                                 benchmark_records=(*measured, _calibration()))
+    speed = assess_plan(evaluated, plan, _requirements(), context=context).speed
+    assert speed.applicable is not None
+    assert speed.predicted is not None

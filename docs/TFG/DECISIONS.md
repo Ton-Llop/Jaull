@@ -3785,8 +3785,8 @@ portàtil per a xat models de 9B que generen a uns 5 o 6 tok/s, perquè l'ordre 
 B és l'amplada de banda efectiva de la màquina, que surt d'una mesura de llama-bench (v2, CPU, `-ngl 0`) del model de
 calibració (`bartowski/SmolLM2-1.7B-Instruct-GGUF`, Q8_0) a la mateixa màquina. Sense aquesta mesura no hi ha predicció.
 La predicció només es fa dins de l'abast validat: plans de llama.cpp a CPU, models densos (sense experts a la configuració,
-a l'etiqueta de mida ni al nom), GGUF d'1 GB o més, de Q4_K a Q8_0. Es mostra com a estimació, separada de les mesures, i
-si el pla té una mesura aplicable no es calcula. L'ús a l'ordenació es va fixar al preregistre abans de mesurar:
+a l'etiqueta de mida ni al nom), GGUF d'1 GB o més, de Q4_K a Q8_0. Es mostra com a estimació, separada de les mesures; si el
+pla té una mesura aplicable, la pantalla mostra la mesura, però la predicció es calcula igualment per a l'ordre. L'ús a l'ordenació es va fixar al preregistre abans de mesurar:
 
 - A Speed, la velocitat predita és un eix després de l'adequació i l'execució; els plans sense predicció van després.
 - A Balanced, per a xat, un pla predit per sota de 5 tok/s (velocitat de lectura, unes 240 paraules per minut segons
@@ -3797,10 +3797,15 @@ si el pla té una mesura aplicable no es calcula. L'ús a l'ordenació es va fix
 validar amb un [preregistre](preregistre-velocitat-cpu.md) a tres CPU amb vuit models que no s'havien fet servir per
 proposar-lo: 24 de 24 dins del ±15 %, error mitjà del 5,5 al 7,6 % i biaix negatiu (prediu una mica menys del real). Els
 Qwen2.5 són els que més s'erren (fins a −14,3 %). L'efecte de les dues regles a l'ordenació no s'ha validat amb casos
-nous. La mesura de calibració es fa amb  (o el botó «Calibrate CPU speed» de la TUI i de l'app
-d'escriptori, que avisen de la baixada d'1,8 GB): llama.cpp al backend CPU amb , també en un PC amb GPU. Com que
-la predicció només s'aplica als plans amb backend CPU, a la pràctica serveix als equips sense GPU. L'informe JSON
-( 8) publica  i  per a cada recomanació. A diferència de D064, una velocitat entra a la clau base de Speed, però és una predicció dins d'un abast validat i no
+nous. La mesura de calibració es fa amb `jaull calibrate-speed` (o el botó «Calibrate CPU speed» de la TUI i de l'app
+d'escriptori, que avisen de la baixada d'1,8 GB): llama.cpp al backend CPU amb `-ngl 0`, també en un PC amb GPU, i
+només compta si segueix el protocol llama_bench_v2 (fils, flash attention, lots). Com que la predicció només s'aplica
+als plans amb backend CPU, a la pràctica serveix als equips sense GPU. L'informe JSON (`REPORT_SCHEMA_VERSION` 8)
+publica `predicted_speed` i `cpu_speed_scope` per a cada recomanació; aquest darrer és cert només si el pla tindria
+predicció amb una calibració (dins de l'abast i d'un model dens). Un GGUF no té config.json: la densitat surt de la
+configuració que fa servir l'estimació (la capçalera GGUF, amb `expert_count`, o la del model base). La predicció es
+calcula també per a un pla que ja té una mesura, perquè l'ordre base només compara prediccions; la pantalla mostra la
+mesura. A diferència de D064, una velocitat entra a la clau base de Speed, però és una predicció dins d'un abast validat i no
 una mesura.
 
 **Fonts:** `validation/velocitat-cpu-20261212/`, `validation/velocitat-cpu-2060/`, `validation/velocitat-cpu-4060/`,

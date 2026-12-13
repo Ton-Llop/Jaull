@@ -473,6 +473,10 @@ class MemoryEstimate(BaseModel):
     configuration_sources: dict[str, ConfigurationSource] = Field(default_factory=dict)
     # Architecture shortname (e.g. "llama", "qwen2") when known. Additive.
     architecture: str | None = None
+    # Whether the config the estimate used (config.json, the base model's or the GGUF header)
+    # declares experts; None when there was no config. A GGUF repository has no config.json, so
+    # this is where its architecture shows. Additive.
+    mixture_of_experts: bool | None = None
     # Additive in Fase 4 (RuntimeSelector). Also None-by-default for compatibility.
     runtime_recommendation: RuntimeRecommendation | None = None
 
