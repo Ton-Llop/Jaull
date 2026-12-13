@@ -74,7 +74,6 @@ from jaull.recommendation.local_evidence import (
 )
 from jaull.recommendation.policies import (
     READING_SPEED_TOKENS_PER_SECOND,
-    experimental_ranking,
     has_confirmed_memory_compatibility,
 )
 from jaull.recommendation.quality import (
@@ -1300,17 +1299,16 @@ def _predicted_speed_label(item: RankedPlan) -> str:
 
 
 def _model_size_rank(item: RankedPlan, priority: RecommendationPriority) -> int:
-    """Where a tie goes by model size: the larger model first, only where capability is the goal.
+    """Quality only: in a tie, the larger model first.
 
     Every plan of one model shares its size, so this never reorders the quantizations of a
     model; across models it puts the larger first before the quantization ladder and before
     downloads, which would otherwise rank a popular 9B above a quiet 14B. An unknown size comes
-    last. Speed and Memory do not prefer size.
+    last. Balanced does not prefer size (D136): capability already carries the scale, and
+    counting it twice put a 6B scoring 16/50 above a 4B scoring 43/50. Speed and Memory do not
+    prefer size either.
     """
-    if priority not in CAPABILITY_FIRST_PRIORITIES:
-        return 0
-    # P1 and P3 of docs/TFG/preregistre-ordenacio.md: capability already carries the scale.
-    if priority is RecommendationPriority.BALANCED and experimental_ranking() is not None:
+    if priority is not RecommendationPriority.QUALITY:
         return 0
     return -(item.plan.model_identity.parameter_count or 0)
 
@@ -1468,17 +1466,6 @@ def ranking_criteria(
             "plan_confidence",
             assessment.confidence.value,
             _CONFIDENCE_RANK[assessment.confidence],
-        ),
-        *(
-            (
-                (
-                    "model_size",
-                    _size_label(item.plan.model_identity.parameter_count),
-                    _model_size_rank(item, priority),
-                ),
-            )
-            if priority is RecommendationPriority.BALANCED
-            else ()
         ),
         (
             "quantization_preference",

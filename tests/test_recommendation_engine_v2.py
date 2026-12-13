@@ -2339,8 +2339,8 @@ def test_balanced_treats_comfortable_and_compatible_as_the_same_headroom() -> No
 @pytest.mark.parametrize(
     ("priority", "larger_first"),
     [
-        (RecommendationPriority.BALANCED, True),
         (RecommendationPriority.QUALITY, True),
+        (RecommendationPriority.BALANCED, False),
         (RecommendationPriority.SPEED, False),
         (RecommendationPriority.MEMORY, False),
     ],
@@ -2349,8 +2349,8 @@ def test_a_tie_goes_to_the_larger_model_before_the_more_downloaded_one(
     priority: RecommendationPriority, larger_first: bool,
 ) -> None:
     """Found on a B60 box: two 9B models with five million downloads ranked above a 14B because
-    every axis tied and downloads decided. Where capability is the goal, the model that is larger
-    by its own header (`general.size_label`) comes first; Speed and Memory do not prefer size."""
+    every axis tied and downloads decided. Quality puts the model that is larger by its own header
+    (`general.size_label`) first; Balanced, Speed and Memory do not prefer size (D136)."""
 
     def sized(repo_id: str, label: str, downloads: int) -> EvaluatedCandidate:
         item = _evaluated_gguf(repo_id, priority=priority)

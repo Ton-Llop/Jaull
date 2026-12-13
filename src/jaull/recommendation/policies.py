@@ -6,8 +6,6 @@ package is allowed to hard-code a number.
 
 from __future__ import annotations
 
-import os
-
 from jaull.domain import licenses
 from jaull.domain.estimation import CompatibilityStatus, EstimationConfidence
 from jaull.domain.requirements import RecommendationPriority
@@ -161,28 +159,6 @@ CPU_SPEED_QUANTIZATIONS: frozenset[str] = frozenset(
 READING_SPEED_TOKENS_PER_SECOND = 5.0
 
 
-# --------------------------------------------------------------------------
-# Experimental policies of docs/TFG/preregistre-ordenacio.md, off unless the
-# campaign sets the variable: P1 drops the model-size tie-break in Balanced,
-# P3 adds a code-first coverage slot to the preselection for coding.
-# --------------------------------------------------------------------------
-EXPERIMENTAL_RANKING_ENV = "JAULL_EXPERIMENTAL_RANKING"
-EXPERIMENTAL_RANKING_POLICIES: frozenset[str] = frozenset({"p1", "p3"})
-
-
-def experimental_ranking() -> str | None:
-    """The experimental policy the environment asks for, or ``None`` for the current one."""
-    value = os.environ.get(EXPERIMENTAL_RANKING_ENV, "").strip().lower()
-    if not value:
-        return None
-    if value not in EXPERIMENTAL_RANKING_POLICIES:
-        raise ValueError(
-            f"{EXPERIMENTAL_RANKING_ENV}={value!r}: expected one of "
-            f"{sorted(EXPERIMENTAL_RANKING_POLICIES)}"
-        )
-    return value
-
-
 __all__ = [
     "ARTIFACT_REALISM_SCORES",
     "BASE_WEIGHTS",
@@ -192,14 +168,11 @@ __all__ = [
     "CPU_SPEED_CALIBRATION_REPO",
     "CPU_SPEED_MIN_FILE_BYTES",
     "CPU_SPEED_QUANTIZATIONS",
-    "EXPERIMENTAL_RANKING_ENV",
-    "EXPERIMENTAL_RANKING_POLICIES",
     "LICENSE_SCORE",
     "POPULARITY_LIKES_WEIGHT",
     "PRIORITY_MODIFIERS",
     "READING_SPEED_TOKENS_PER_SECOND",
     "REAL_QUANT_TAGS",
     "WORST_PRIMARY_STATUS",
-    "experimental_ranking",
     "has_confirmed_memory_compatibility",
 ]

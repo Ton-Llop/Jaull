@@ -3745,7 +3745,7 @@ guanyar-ne un de més petit en 4. La comparació preregistrada es va fer amb la 
 posterior és a `validation/recomanacions-posterior/`. La comprovació del 12 de desembre, amb D134, no confirma la
 hipòtesi: el Yi hi cap en `Q4_K_M`, torna a quedar primer i encerta 17 de 50, igual que en `Q3_K_M`
 (`validation/recomanacions-actual/A-yi-4060/`, puntuat al PC de la RTX 4060). La causa és el desempat per mida, no la
-quantització, i D133 només en corregia el símptoma.
+quantització, i D133 només en corregia el símptoma. D136 treu el desempat per mida de Balanced.
 
 **Fonts:** `validation/recomanacions-20261205/A/jaull-N1.jsonl` (criteris dels dos plans), [resultats](resultats-recomanacions.md).
 
@@ -3802,6 +3802,54 @@ una mesura.
 
 **Fonts:** `validation/velocitat-cpu-20261212/`, `validation/velocitat-cpu-2060/`, `validation/velocitat-cpu-4060/`,
 `scripts/tfg/mesura_velocitat_cpu.py`.
+
+### D136. Balanced no desempata per mida
+
+**Data i necessitat:** 2026-12-13. A Balanced, entre plans que empataven en tots els altres eixos, passava davant el model
+amb més paràmetres (`model_size`). La mida ja entra a la capacitat estimada, i per tant es comptava dues vegades. A la
+comparació de recomanacions i a la comprovació posterior, això va posar primer el Yi-1.5-6B (17 de 50 a IFEval) davant
+del Qwen3.5-4B (43 de 50), i D133 no ho va corregir.
+
+**Decisió (de l'autor):** Balanced deixa de tenir l'eix `model_size`; entre plans empatats decideixen l'escala de
+quantització i, després, les descàrregues. Quality el conserva. Speed i Memory no l'havien tingut mai.
+
+**Estat:** IMPLEMENTED (`recommendation/engine_v2.py`, nota del rànquing a `reporting/recommendation.py`; proves a
+`test_size_and_code_coverage.py`, `test_recommendation_engine_v2.py` i l'ordre daurat de
+`recommendation-policy-baseline.json`). Validat amb el [preregistre](preregistre-ordenacio.md) en 8 casos nous (xat i
+programació, RTX 2060 i RTX 4060, ús comercial obligatori i petit equip). Es compleixen els tres criteris: 8 de 8 casos
+«tan bo» davant de 7 de 8, pèrdua mitjana de 2,13 punts davant de 8,94, i cap primer recomanat que deixi de funcionar.
+Gairebé tota la diferència és un sol cas: a la 2060, xat i petit equip, P0 torna a posar primer el Yi-1.5-6B
+(`Q4_K_S`, 16 de 50) i P1 el Qwen3.5-4B (43 de 50). Sense aquest cas, la pèrdua mitjana passa de 2,50 a 2,43 punts: als
+altres set casos el canvi és neutral (un cas millora 2,5 punts i un altre en perd 2). Són 8 casos; no demostra que
+l'ordre sigui millor en general. Els criteris publicats de Balanced ja no inclouen `model_size`; com amb `popularity`
+(vegeu més amunt), no s'ha pujat `REPORT_SCHEMA_VERSION`.
+
+**Fonts:** `validation/ordenacio/A/`, `validation/ordenacio/B/`, `validation/ordenacio/A-qualitat-B/` (qualitat del Yi i
+del Coder-3B de la 2060, mesurada a la 4060 perquè la 2060 es va penjar), [resultats](resultats-ordenacio.md).
+
+### D137. Per a programació, la cobertura de la preselecció prefereix els models de codi
+
+**Data i necessitat:** 2026-12-13. Jaull només inspecciona 12 dels ~100 candidats que troba. A les sis cerques de
+programació de la campanya, les places de cobertura per mida se les van quedar models generalistes amb més descàrregues
+(Qwen2.5-0.5B/1.5B/3B-Instruct), i el Qwen2.5-Coder-3B-Instruct-GGUF, que va ser el millor de programació a dues màquines,
+no es va inspeccionar mai.
+
+**Decisió (de l'autor):** quan l'ús és programació, dins de cada grup de mida de la fase de cobertura, un candidat amb
+senyal de codi va abans que un que no en té; entre ells es tria amb la regla habitual. El senyal és l'etiqueta `code` del
+Hub o la paraula `code`, `coder` o `coding` al nom del repositori. El pressupost d'inspecció no canvia, no hi ha cap llista
+de famílies ni de models, i els generalistes continuen competint a les places de rellevància i d'exploració. Si un grup
+no té cap candidat de codi, la cobertura és la de sempre. L'auditoria de la preselecció ho marca amb
+`code_first_coverage`.
+
+**Estat:** IMPLEMENTED (`discovery/candidate_filter.py`; proves a `test_size_and_code_coverage.py`). Validat amb el mateix
+preregistre, que mesurava P3 (D136 i aquesta regla) contra P1 (només D136). Compleix el criteri, però perquè no canvia
+res al primer lloc: als 4 casos de programació el primer de P3 és el de P1, amb els mateixos casos «tan bo» i la mateixa
+pèrdua, i al xat no hi ha cap canvi. El que sí canvia és la inspecció: el Coder-3B s'inspecciona en 4 de 4 casos de
+programació (abans, 0 de 4). En un cas entra als tres primers (número 2) i és el millor mesurat del cas (39 de 40 a
+HumanEval, davant de 36 de 40 del primer, que continua sent «tan bo»). La regla corregeix la preselecció, però no s'ha
+demostrat que millori el primer recomanat.
+
+**Fonts:** les de D136; `inspection_audit` dels informes `jaull-*-N2-*.jsonl`.
 
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 

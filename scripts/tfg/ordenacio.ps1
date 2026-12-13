@@ -2,6 +2,8 @@
 # current policy (P0) and the experimental P1 and P3, their lists frozen, then the union of
 # their top 3 measured at 4096 tokens with each plan's own fit target. A model already
 # measured on this machine in recomanacions-actual is copied instead.
+# Historical: D136 and D137 made P3 the default and removed JAULL_EXPERIMENTAL_RANKING, so on
+# a later commit the three policies give the same lists.
 # Run from the repository root, with every other program closed:
 #   powershell -ExecutionPolicy Bypass -File scripts\tfg\ordenacio.ps1 -Machine A
 param([Parameter(Mandatory)] [ValidateSet("A", "B")] [string] $Machine)

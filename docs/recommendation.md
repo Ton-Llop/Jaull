@@ -116,6 +116,9 @@ the remaining inspection slots. The 1B-4B class has two coverage slots, so a pop
 1.5B cannot exclude every 3B candidate. Thus a 7B that appears to fit a small laptop
 cannot prevent every smaller alternative from being inspected. This is a
 coverage heuristic, not a guarantee of fit or measured capability.
+For coding, each size class's coverage slot goes to a candidate with a code signal (the Hub's
+`code` tag, or `code`, `coder` or `coding` in the repository name) when the class has one; the
+inspection budget is unchanged and generalists still compete for the other slots (D137).
 On these constrained machines, the remaining slots do not automatically favour
 models above 4B; placement, task relevance, popularity and diversity still apply.
 Machines reaching beyond 14B, including the synthetic 24 GiB B60 profile, keep
@@ -221,8 +224,9 @@ eligible-task rank, except when the declared languages mismatch the request. An 
 `coder` signal describes task orientation; it is not measured superiority over a capable
 instruction-tuned generalist. The assessment and reports keep the original level (including
 `adequate` by inference), and weak/unknown profiles remain behind eligible ones. Subsequent
-capability, placement and quantization criteria still apply. Declared model size remains a
-heuristic, not proof that a larger model writes better code. Speed, Memory and other use
+capability, placement and quantization criteria still apply. Only Quality breaks ties by
+declared model size, and there it remains a heuristic, not proof that a larger model writes
+better code; Balanced does not (D136). Speed, Memory and other use
 cases retain their existing suitability rules.
 
 Every key ends with the same tail — confidence, `repo_id`,

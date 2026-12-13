@@ -661,13 +661,9 @@ def _hardware_aware_shortlist(
         if bucket and bucket[0].hint.mode is not None
     ]
     best_class = min(placed_classes, default=None)
-    # P3 of docs/TFG/preregistre-ordenacio.md: for coding, each size class's coverage slot goes
-    # to a candidate with a code signal when the class has one.
-    from jaull.recommendation.policies import experimental_ranking
-
-    code_first = (
-        requirements.use_case is UseCase.CODING and experimental_ranking() == "p3"
-    )
+    # D137: for coding, each size class's coverage slot goes to a candidate with a code signal
+    # when the class has one. Generalists keep the relevance and exploration slots.
+    code_first = requirements.use_case is UseCase.CODING
     if audit is not None and code_first:
         audit["code_first_coverage"] = True
     larger_in_best_class = any(
