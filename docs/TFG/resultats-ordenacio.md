@@ -1,8 +1,21 @@
 # Resultats: ordenació sense desempat per mida i preselecció per especialitat
 
 Puntuació del [preregistre](preregistre-ordenacio.md) del 12 de desembre de 2026. Llistes demanades amb el commit
-`14e29b8` i congelades a `llistes.sha256` abans de mesurar. Mesures a 4.096 tokens, llama.cpp b11889, un sol usuari, amb
-el `--fit-target` de cada pla.
+`14e29b8` i congelades a `llistes.sha256` abans de mesurar. Les mesures noves són a 4.096 tokens, amb llama.cpp b11889, un
+sol usuari i el `--fit-target` de cada pla.
+
+Tal com permet el pas 2 del preregistre, cinc mesures es van reaprofitar d'abans, i no tenen el mateix protocol:
+
+| Màquina | Fitxer | D'on ve | Diferència |
+|---|---|---|---|
+| RTX 2060 | Qwen3.5-4B Q5_K_M (primer als quatre casos amb P1) | campanya del 5 de desembre | 8.192 tokens |
+| RTX 2060 | Qwen2.5-3B-Instruct Q5_K_M | campanya del 5 de desembre | 8.192 tokens |
+| RTX 4060 | Ornith-1.5-9B Q4_K_M | comprovació de l'11 de desembre | sense `--fit-target` |
+| RTX 4060 | Qwen2.5-7B-Instruct Q4_K_M | comprovació de l'11 de desembre | sense `--fit-target` |
+| RTX 4060 | Qwen2.5-Coder-7B-Instruct Q4_K_M | comprovació de l'11 de desembre | sense `--fit-target` |
+
+Un context més llarg és una condició més exigent que la del pla, i a la comprovació totes les proves de càrrega van deixar
+més d'1 GiB de VRAM lliure. No s'ha comprovat, però, que el rendiment sigui el mateix que amb el protocol nou.
 
 ## Incidències
 
@@ -28,7 +41,10 @@ millor.
 | 4060 | petit equip | xat | Qwen2.5-7B 35/50 | Qwen2.5-7B, 0 | igual | igual |
 | 4060 | petit equip | codi | Ornith-1.5-9B 38/40 | Coder-7B Q4_K_M 36/40, 5 | igual | igual |
 
-Tots els primers recomanats funcionen.
+Els primers recomanats de P1 i P3 funcionen tots. El primer de P0 a la 2060 per a xat i petit equip, el Yi-1.5-6B
+`Q4_K_S`, va carregar i generar a la seva màquina, però no hi va acabar la prova perquè la GPU es va penjar; la nota és la
+de la RTX 4060, i no demostra que funcioni a la 2060. Com que el criteri (c) només mira els primers de P1, no en canvia el
+resultat.
 
 ## Criteris
 
@@ -53,7 +69,14 @@ Tots els primers recomanats funcionen.
 | 4060, ús comercial | Coder-7B | Coder-7B, 0.5B, 1.5B i 3B |
 | 4060, petit equip | Coder-7B | Coder-7B, 0.5B, 1.5B i 3B |
 
-El Qwen2.5-Coder-3B s'inspecciona en 4 de 4 casos amb P3 i en cap amb P0 o P1.
+El Qwen2.5-Coder-3B s'inspecciona en 4 de 4 casos amb P3 i en cap amb P0 o P1. D137 millora la cobertura de candidats, no
+la qualitat del primer recomanat.
+
+Després de la campanya, una revisió va trobar que, a la implementació de P3, un candidat amb senyal de codi podia saltar-se
+criteris de la preselecció que van abans de la puntuació: un repositori marcat com d'una altra tasca, o, si no se'n sap la
+mida, un sense GGUF ni `text-generation`. A la versió adoptada, el senyal de codi només tria entre els candidats que passen
+aquests criteris igual que el primer del grup. Cap dels models de codi de la campanya (tots GGUF de Qwen2.5-Coder, de mida
+coneguda i sense una altra tasca) quedava afectat.
 
 ## Límits
 

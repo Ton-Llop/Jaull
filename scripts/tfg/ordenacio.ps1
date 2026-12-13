@@ -2,11 +2,15 @@
 # current policy (P0) and the experimental P1 and P3, their lists frozen, then the union of
 # their top 3 measured at 4096 tokens with each plan's own fit target. A model already
 # measured on this machine in recomanacions-actual is copied instead.
-# Historical: D136 and D137 made P3 the default and removed JAULL_EXPERIMENTAL_RANKING, so on
-# a later commit the three policies give the same lists.
+# Historical: D136 and D137 made P3 the default and removed JAULL_EXPERIMENTAL_RANKING, so it
+# only runs on a checkout of the campaign commit (14e29b8) or another one with the switch.
 # Run from the repository root, with every other program closed:
 #   powershell -ExecutionPolicy Bypass -File scripts\tfg\ordenacio.ps1 -Machine A
 param([Parameter(Mandatory)] [ValidateSet("A", "B")] [string] $Machine)
+
+if (-not (Select-String -Quiet -SimpleMatch "JAULL_EXPERIMENTAL_RANKING" src\jaull\recommendation\policies.py)) {
+    throw "Aquest Jaull no té l'interruptor de P0, P1 i P3: les tres llistes serien P3. Fes-ho sobre el commit 14e29b8."
+}
 
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $folder = "validation\ordenacio\$Machine"

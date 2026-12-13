@@ -704,9 +704,16 @@ def _hardware_aware_shortlist(
             ))
         if larger_in_best_class and not cover_small and _is_small(bucket[0]):
             continue
-        coded = (
-            [entry for entry in bucket if _has_code_signal(entry.candidate)] if code_first else []
-        )
+        # A code signal only chooses among the candidates that pass the bucket's earlier criteria
+        # as well as its first does: task, text-execution signal, and format where preferred.
+        gate_args = {"unknown_size": mode is None,
+                     "gguf_first": cover_offload and "gguf" in preferred}
+        first_gate = _coverage_gate(bucket[0], **gate_args)
+        coded = [
+            entry for entry in bucket
+            if _has_code_signal(entry.candidate)
+            and _coverage_gate(entry, **gate_args) == first_gate
+        ] if code_first else []
         if coded:
             # Choose among the code candidates only, by the usual rule, so that a better-scored
             # generalist cannot come back through the family tie-break.
@@ -975,6 +982,17 @@ def _group_shortlist_buckets(
 
 
 _CODE_NAME_RE = re.compile(r"(?<![a-z])(?:code|coder|coding)(?![a-z])", re.IGNORECASE)
+
+
+def _coverage_gate(
+    entry: _ShortlistEntry, *, unknown_size: bool, gguf_first: bool,
+) -> tuple[bool, bool, bool]:
+    """The criteria a coverage bucket is sorted by before the score."""
+    return (
+        unknown_size and not _has_text_execution_signal(entry.candidate),
+        entry.other_task,
+        gguf_first and not _is_gguf_candidate(entry.candidate),
+    )
 
 
 def _has_code_signal(candidate: ModelCandidate) -> bool:

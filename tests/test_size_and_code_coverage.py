@@ -72,3 +72,31 @@ def test_coding_without_code_models_keeps_the_usual_coverage() -> None:
     ]
     assert _coverage_pick(UseCase.CODING, pool) == _coverage_pick(UseCase.GENERAL_CHAT, pool)
     assert _coverage_pick(UseCase.CODING, pool) == GENERALIST
+
+
+def _first_coverage(use_case: UseCase, pool: list, **kwargs) -> str:
+    audit: dict = {}
+    shortlist(pool, _requirements(use_case), 12, hardware=hardware(vram_gib=6, ram_gib=16),
+              audit=audit, **kwargs)
+    return next(step["repo_id"] for step in audit["steps"] if step["stage"] == "coverage")
+
+
+def test_a_code_model_for_another_task_does_not_take_the_coverage_slot() -> None:
+    translator = "org/Code-Translate-3B-Instruct-GGUF"
+    pool = [
+        candidate(GENERALIST, tags=["gguf", "instruct"], downloads=1_000_000, likes=500),
+        candidate(translator, tags=["gguf", "code", "translation"], downloads=100_000, likes=100),
+    ]
+    picked = _first_coverage(UseCase.CODING, pool,
+                             targets_other_task=lambda c: "Translate" in c.repo_id)
+    assert picked == GENERALIST
+
+
+def test_a_code_name_without_a_text_signal_does_not_take_an_unknown_size_slot() -> None:
+    gguf = "org/Helper-Instruct-GGUF"
+    pool = [
+        candidate(gguf, tags=["gguf", "instruct"], downloads=1_000_000, likes=500),
+        candidate("org/Code-Helper", tags=["custom"], pipeline_tag=None, downloads=100_000,
+                  likes=100),
+    ]
+    assert _first_coverage(UseCase.CODING, pool) == gguf

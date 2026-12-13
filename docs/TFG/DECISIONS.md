@@ -3821,7 +3821,10 @@ programació, RTX 2060 i RTX 4060, ús comercial obligatori i petit equip). Es c
 Gairebé tota la diferència és un sol cas: a la 2060, xat i petit equip, P0 torna a posar primer el Yi-1.5-6B
 (`Q4_K_S`, 16 de 50) i P1 el Qwen3.5-4B (43 de 50). Sense aquest cas, la pèrdua mitjana passa de 2,50 a 2,43 punts: als
 altres set casos el canvi és neutral (un cas millora 2,5 punts i un altre en perd 2). Són 8 casos; no demostra que
-l'ordre sigui millor en general. Els criteris publicats de Balanced ja no inclouen `model_size`; com amb `popularity`
+l'ordre sigui millor en general. Cinc mesures es van reaprofitar i no segueixen el protocol nou: a la 2060, el Qwen3.5-4B
+(el primer de P1 als quatre casos) i el Qwen2.5-3B, de la campanya, a 8.192 tokens; a la 4060, l'Ornith-1.5-9B, el
+Qwen2.5-7B i el Qwen2.5-Coder-7B `Q4_K_M`, de la comprovació, sense `--fit-target`. El Yi de P0 no va acabar la prova a
+la 2060 (la GPU es va penjar) i la seva nota és de la 4060. Els criteris publicats de Balanced ja no inclouen `model_size`; com amb `popularity`
 (vegeu més amunt), no s'ha pujat `REPORT_SCHEMA_VERSION`.
 
 **Fonts:** `validation/ordenacio/A/`, `validation/ordenacio/B/`, `validation/ordenacio/A-qualitat-B/` (qualitat del Yi i
@@ -3838,15 +3841,17 @@ no es va inspeccionar mai.
 senyal de codi va abans que un que no en té; entre ells es tria amb la regla habitual. El senyal és l'etiqueta `code` del
 Hub o la paraula `code`, `coder` o `coding` al nom del repositori. El pressupost d'inspecció no canvia, no hi ha cap llista
 de famílies ni de models, i els generalistes continuen competint a les places de rellevància i d'exploració. Si un grup
-no té cap candidat de codi, la cobertura és la de sempre. L'auditoria de la preselecció ho marca amb
-`code_first_coverage`.
+no té cap candidat de codi, la cobertura és la de sempre. El senyal de codi només tria entre els candidats que passen
+els criteris previs del grup igual que el primer (que no anunciïn una altra tasca i, si no se'n sap la mida, que siguin GGUF
+o `text-generation`); una revisió posterior a la campanya va trobar que la primera implementació se'ls podia saltar, cosa
+que no va afectar cap llista de la campanya. L'auditoria de la preselecció ho marca amb `code_first_coverage`.
 
 **Estat:** IMPLEMENTED (`discovery/candidate_filter.py`; proves a `test_size_and_code_coverage.py`). Validat amb el mateix
 preregistre, que mesurava P3 (D136 i aquesta regla) contra P1 (només D136). Compleix el criteri, però perquè no canvia
 res al primer lloc: als 4 casos de programació el primer de P3 és el de P1, amb els mateixos casos «tan bo» i la mateixa
 pèrdua, i al xat no hi ha cap canvi. El que sí canvia és la inspecció: el Coder-3B s'inspecciona en 4 de 4 casos de
 programació (abans, 0 de 4). En un cas entra als tres primers (número 2) i és el millor mesurat del cas (39 de 40 a
-HumanEval, davant de 36 de 40 del primer, que continua sent «tan bo»). La regla corregeix la preselecció, però no s'ha
+HumanEval, davant de 36 de 40 del primer, que continua sent «tan bo»). La regla millora la cobertura de candidats; no s'ha
 demostrat que millori el primer recomanat.
 
 **Fonts:** les de D136; `inspection_audit` dels informes `jaull-*-N2-*.jsonl`.
