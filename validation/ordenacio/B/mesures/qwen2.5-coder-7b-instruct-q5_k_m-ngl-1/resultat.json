@@ -1,0 +1,53 @@
+{
+  "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+  "file": "qwen2.5-coder-7b-instruct-q5_k_m.gguf",
+  "ngl": -1,
+  "origins": [
+    "N2 V1 P0 3",
+    "N2 V1 P1 1",
+    "N2 V1 P3 1"
+  ],
+  "bytes": 5444831232,
+  "sha256": "586844eac4d6d6321689f0192c8aa8e69cd8625974a5cc2d925b1a03366e4d16",
+  "available_before_mib": 23237,
+  "swap_before_mib": 74,
+  "vram_free_before_mib": 7272,
+  "server_gpu_args": [
+    "-ngl",
+    "-1",
+    "--fit-target",
+    "512"
+  ],
+  "n_params": 7615616512,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 22412,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 1971
+  },
+  "works": true,
+  "quality": {
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 99.8,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 22334,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2403.904847,
+    "tg128": 47.001534
+  },
+  "measured_at": "2026-12-13 01:31:18"
+}

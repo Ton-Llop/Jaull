@@ -1,0 +1,3 @@
+﻿copiat de validation\recomanacions-actual\B\mesures: Ornith-1.5-9B-Q4_K_M-ngl-1
+copiat de validation\recomanacions-actual\B\mesures: qwen2.5-7b-instruct-q4_k_m-00001-of-00002-ngl-1
+copiat de validation\recomanacions-actual\B\mesures: qwen2.5-coder-7b-instruct-q4_k_m-ngl-1
