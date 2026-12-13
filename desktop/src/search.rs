@@ -75,6 +75,7 @@ pub fn start_search(window: &AppWindow, search: &Arc<Job>) {
     };
     window.set_searching(true);
     window.set_calibration_needed(false);
+    window.set_speed_scope_note(false);
     SEARCH_ID.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     window.set_steps(ModelRc::from(Rc::new(VecModel::<Step>::default())));
     window.set_recs(ModelRc::from(Rc::new(VecModel::<Rec>::default())));
@@ -165,8 +166,11 @@ fn show_report(window: &AppWindow, report: &Value, ram_total: f32) {
     } else {
         window.set_search_status(format!("{} models fit this computer, best first.", cards.len()).into());
     }
+    // CPU plans that no calibration would give a speed: say why none shows.
+    let outside = cards.iter().any(|card| !card.has_gpu) && cards.iter().all(|card| card.speed.is_empty() && !card.cpu_scope);
     window.set_selected(0);
     window.set_recs(ModelRc::from(Rc::new(VecModel::from(cards))));
+    window.set_speed_scope_note(outside);
     if awaits_calibration(window) {
         crate::speed::calibration_status(window);
     }

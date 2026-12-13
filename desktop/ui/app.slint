@@ -282,6 +282,8 @@ export component AppWindow inherits Window {
     callback measure-speed(string, string, bool);
     // Results: CPU plans without a predicted speed on a PC that has no calibration run.
     in property <bool> calibration-needed: false;
+    // Results: CPU plans, none inside the range the speed prediction covers.
+    in property <bool> speed-scope-note: false;
     in property <string> calibration-note;
     in property <bool> calibration-downloaded: false;
     // The calibration just finished: the Speed page offers to search again.
@@ -937,6 +939,7 @@ export component AppWindow inherits Window {
                         Label { text: root.recs.length > 0 ? "Recommended · \{root.recs.length} models" : "No recommendations yet"; }
                         Muted { text: root.search-status; }
                         // Calibrate once and every CPU plan shows its predicted speed.
+                        if root.speed-scope-note && !root.calibration-needed: Muted { text: "No predicted speed for these plans: Jaull predicts it only for llama.cpp GGUF files of 1 GB or more, Q4 to Q8, on the CPU."; }
                         if root.calibration-needed: VerticalLayout {
                             spacing: 4px;
                             Text {

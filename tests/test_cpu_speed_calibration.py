@@ -317,3 +317,42 @@ def test_leaving_while_measuring_stops_the_work_before_the_screen_closes() -> No
             assert benchmarked == []
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("size,noted", [(500_000_000, True), (2_000_000_000, False)])
+def test_results_say_why_cpu_plans_outside_the_scope_show_no_speed(size, noted) -> None:
+    import asyncio
+
+    from jaull.tui.app import JaullApp
+    from jaull.tui.screens.recommendation_results import RecommendationResultsScreen
+    from jaull.workflow.state import RecommendationWorkflowState
+    from tests.test_execution_plans import _gguf_recommendation
+    from tests.test_recommendation_engine_v2 import _requirements
+    from tests.test_results_speed import _case
+    from tests.test_tui_evidence import _FakeStoreAdvisor
+
+    plan, _ = _case()
+    assert plan.backend_selection is not None
+    plan = plan.model_copy(update={
+        "backend_selection": plan.backend_selection.model_copy(
+            update={"selected_backend": ComputeBackend.CPU}),
+        "artifact": plan.artifact.model_copy(update={"size_bytes": size, "quantization": "Q4_K_M"}),
+    })
+    rec = _dense_cpu_recommendation(_gguf_recommendation(), plan)
+    state = RecommendationWorkflowState(requirements=_requirements(), recommendations=[rec])
+
+    class Advisor(_FakeStoreAdvisor):
+        services = None
+
+        def cpu_speed_calibrated(self, hardware: Any = None) -> bool:
+            return True
+
+    async def scenario() -> None:
+        app = JaullApp(advisor=Advisor())  # type: ignore[arg-type]
+        async with app.run_test(size=(120, 40)) as pilot:
+            screen = RecommendationResultsScreen(state)
+            await app.push_screen(screen)
+            await pilot.pause()
+            assert bool(screen.query("#res-speed-scope-note")) is noted
+
+    asyncio.run(scenario())

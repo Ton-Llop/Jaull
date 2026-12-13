@@ -498,6 +498,12 @@ class RecommendationResultsScreen(Screen[None]):
                 "(it downloads a 1.8 GB model) and every CPU plan shows one.",
                 id="res-calibration-hint", classes="text-muted", markup=False,
             )
+        elif self._cpu_plans_outside_speed_scope():
+            yield Static(
+                "No predicted speed for these plans: Jaull predicts it only for llama.cpp "
+                "GGUF files of 1 GB or more, Q4 to Q8, on the CPU.",
+                id="res-speed-scope-note", classes="text-muted", markup=False,
+            )
         with Vertical(classes="results-toolbar"):
             yield from _results_actions(
                 bool(self._state.recommendations), calibrate=self._needs_cpu_calibration(),
@@ -519,6 +525,19 @@ class RecommendationResultsScreen(Screen[None]):
                 self._state.hardware,
             )
         return self._calibration_needed
+
+    def _cpu_plans_outside_speed_scope(self) -> bool:
+        """CPU plans, and none that the speed prediction covers, calibrated or not."""
+        from jaull.domain.hardware import ComputeBackend
+        from jaull.recommendation.local_evidence import cpu_speed_predictable
+
+        plans = [(rec.plan, rec.evaluated) for rec in self._state.recommendations
+                 if rec.plan is not None]
+        return any(
+            plan.backend_selection is not None
+            and plan.backend_selection.selected_backend is ComputeBackend.CPU
+            for plan, _ in plans
+        ) and not any(cpu_speed_predictable(plan, evaluated) for plan, evaluated in plans)
 
     def _compose_no_results(self) -> ComposeResult:
         yield Static("No compatible models found", classes="section-title")
