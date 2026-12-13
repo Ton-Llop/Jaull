@@ -1,0 +1,74 @@
+{
+  "repo": "openbmb/MiniCPM5-2B-GGUF",
+  "file": "MiniCPM5-2B-Q4_K_M.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 V1 P0 2",
+    "N1 V1 P1 2",
+    "N1 V1 P3 2",
+    "N2 V1 P0 2",
+    "N2 V1 P1 2",
+    "N2 V1 P3 2",
+    "N1 V2 P1 3",
+    "N1 V2 P3 3",
+    "N2 V2 P0 3",
+    "N2 V2 P1 3",
+    "N2 V2 P3 3"
+  ],
+  "bytes": 1561318368,
+  "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "available_before_mib": 10614,
+  "swap_before_mib": 63,
+  "vram_free_before_mib": 5512,
+  "server_gpu_args": [
+    "-ngl",
+    "-1",
+    "--fit-target",
+    "512"
+  ],
+  "n_params": 2516756480,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 10042,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 3851
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 208.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 9763,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    },
+    "N2": {
+      "task": "humaneval_instruct_win",
+      "limit": 40,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 55.2,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 9881,
+        "swap_growth_mib": 0,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 3415.752417,
+    "tg128": 124.466055
+  },
+  "measured_at": "2026-12-13 00:22:01"
+}

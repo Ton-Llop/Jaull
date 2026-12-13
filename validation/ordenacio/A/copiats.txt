@@ -1,0 +1,2 @@
+﻿copiat de validation\recomanacions-actual\A\mesures: Qwen3.5-4B-Q5_K_M-ngl-1
+copiat de validation\recomanacions-actual\A\mesures: qwen2.5-3b-instruct-q5_k_m-ngl-1

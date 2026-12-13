@@ -1,0 +1,37 @@
+necessitat,origen,posicio,model_recomanat,quantitzacio,repo_gguf,fitxer,ngl,fit_target,nota
+N1,V1 P0,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P0,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P0,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N1,V1 P1,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P1,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P1,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N1,V1 P3,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P3,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V1 P3,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N2,V1 P0,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P0,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P0,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N2,V1 P1,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P1,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P1,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N2,V1 P3,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P3,2,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V1 P3,3,Qwen/Qwen3-VL-8B-Instruct-GGUF,Q4_K_M,Qwen/Qwen3-VL-8B-Instruct-GGUF,Qwen3VL-8B-Instruct-Q4_K_M.gguf,35,,llama-server --model Qwen3-VL-8B-Instruct-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 35
+N1,V2 P0,1,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Q4_K_S,MaziyarPanahi/Yi-1.5-6B-Chat-GGUF,Yi-1.5-6B-Chat.Q4_K_S.gguf,-1,512,llama-server --model Yi-1.5-6B-Chat-GGUF.Q4_K_S.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P0,2,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P0,3,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P1,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P1,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P1,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P3,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P3,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N1,V2 P3,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P0,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P0,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P0,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P1,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P1,2,Qwen/Qwen2.5-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-3B-Instruct-GGUF,qwen2.5-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P1,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P3,1,unsloth/Qwen3.5-4B-GGUF,Q5_K_M,unsloth/Qwen3.5-4B-GGUF,Qwen3.5-4B-Q5_K_M.gguf,-1,512,llama-server --model Qwen3.5-4B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P3,2,Qwen/Qwen2.5-Coder-3B-Instruct-GGUF,Q5_K_M,Qwen/Qwen2.5-Coder-3B-Instruct-GGUF,qwen2.5-coder-3b-instruct-q5_k_m.gguf,-1,512,llama-server --model Qwen2.5-Coder-3B-Instruct-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
+N2,V2 P3,3,openbmb/MiniCPM5-2B-GGUF,Q4_K_M,openbmb/MiniCPM5-2B-GGUF,MiniCPM5-2B-Q4_K_M.gguf,-1,512,llama-server --model MiniCPM5-2B-GGUF.Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 512
