@@ -131,6 +131,10 @@ class JaullApp(App[None]):
     def start_discovery(self, answers: UserAnswers) -> None:
         self.push_screen(ModelDiscoveryScreen(answers))
 
+    def recommend_again(self, answers: UserAnswers) -> None:
+        """The same answers searched again, in place of the results on screen."""
+        self.switch_screen(ModelDiscoveryScreen(answers))
+
     def show_recommendations(self, state: RecommendationWorkflowState) -> None:
         results = RecommendationResultsScreen(state)
         if isinstance(self.screen, ModelDiscoveryScreen):

@@ -207,3 +207,58 @@ def run_benchmark_history(
             highlight=False, markup=False,
         )
     return 0
+
+
+def _calibration_plan(
+    advisor: AdvisorService, repo_id: str, artifact: ModelArtifact,
+) -> ExecutionPlan:
+    return advisor.cpu_speed_calibration_plan(artifact)
+
+
+def run_cpu_speed_calibration(
+    *,
+    advisor: AdvisorService | None = None,
+    as_json: bool = False,
+    allow_download: bool = False,
+    status_only: bool = False,
+) -> int:
+    """D135's calibration: the calibration model measured on the CPU, so CPU plans get a speed.
+
+    ``status_only`` measures nothing: it says whether this PC is calibrated, and the size and
+    state of the calibration file, for a front end to ask before downloading it.
+    """
+    from jaull.recommendation import policies
+
+    resolved = advisor or AdvisorService.default()
+    if not status_only:
+        return run_benchmark_speed(
+            policies.CPU_SPEED_CALIBRATION_REPO,
+            quantization=policies.CPU_SPEED_CALIBRATION_QUANTIZATION,
+            advisor=resolved, as_json=as_json, plan_builder=_calibration_plan,
+            allow_download=allow_download,
+        )
+    console = make_console()
+    calibrated = resolved.cpu_speed_calibrated()
+    try:
+        artifact = resolved.cpu_speed_calibration_artifact()
+    except (ArtifactError, JaullError, OSError) as exc:
+        artifact = None
+        problem = str(exc)
+    payload = {
+        "calibrated": calibrated,
+        "repo_id": policies.CPU_SPEED_CALIBRATION_REPO,
+        "quantization": policies.CPU_SPEED_CALIBRATION_QUANTIZATION,
+        "size_bytes": artifact.size_bytes if artifact else None,
+        "downloaded": artifact.is_downloaded if artifact else None,
+    }
+    if as_json:
+        emit("calibration", **payload, **({} if artifact else {"message": problem}))
+        return 0
+    console.print("This PC is calibrated for CPU speed." if calibrated
+                  else "This PC is not calibrated for CPU speed yet.", highlight=False)
+    if artifact is not None:
+        size = f"{artifact.size_bytes / 1e9:.1f} GB" if artifact.size_bytes else "unknown size"
+        state = "downloaded" if artifact.is_downloaded else "not downloaded"
+        console.print(f"Calibration model: {artifact.repo_id} {artifact.quantization}, "
+                      f"{size}, {state}.", highlight=False, markup=False)
+    return 0

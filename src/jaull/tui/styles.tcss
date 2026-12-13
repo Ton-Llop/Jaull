@@ -1900,3 +1900,27 @@ ServerMonitorScreen #monitor-actions {
     padding: 0 2;
     border-top: solid $line;
 }
+
+CpuCalibrationScreen #calibration-body {
+    padding: 1 4 0 2;
+}
+
+CpuCalibrationScreen #calibration-body Static {
+    height: auto;
+    margin: 0 0 1 0;
+}
+
+CpuCalibrationScreen #calibration-actions {
+    height: auto;
+    padding: 0 2;
+    border-top: solid $line;
+}
+
+CpuCalibrationScreen #calibration-actions Button {
+    margin: 0 1 0 0;
+}
+
+#res-calibration-hint {
+    height: auto;
+    padding: 0 2;
+}

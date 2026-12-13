@@ -11,7 +11,11 @@ from jaull.application.serving.policies import (
     SERVE_DEFAULT_CONTEXT_PER_USER,
     SERVE_DEFAULT_USERS,
 )
-from jaull.cli.benchmark import run_benchmark_history, run_benchmark_speed
+from jaull.cli.benchmark import (
+    run_benchmark_history,
+    run_benchmark_speed,
+    run_cpu_speed_calibration,
+)
 from jaull.cli.cases import (
     CaseOptions,
     CreateCaseOptions,
@@ -398,6 +402,26 @@ def benchmark_command(
             reference, quantization=quantization, as_json=as_json, allow_download=download
         )
     )
+
+
+@app.command(
+    "calibrate-speed",
+    help="Measure the calibration model on the CPU, so CPU plans show a predicted speed (D135).",
+)
+def calibrate_speed_command(
+    as_json: bool = typer.Option(
+        False, "--json", help="Emit JSON lines (progress, then result or error) for a front end."
+    ),
+    download: bool = typer.Option(
+        False, "--download", help="Download the calibration model first if it is not on this PC."
+    ),
+    status: bool = typer.Option(
+        False, "--status", help="Measure nothing: say whether this PC is calibrated."
+    ),
+) -> None:
+    raise typer.Exit(code=run_cpu_speed_calibration(
+        as_json=as_json, allow_download=download, status_only=status,
+    ))
 
 
 @app.command("run", help="Run a resolved GGUF artifact with llama-cli.")

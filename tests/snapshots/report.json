@@ -1,5 +1,5 @@
 {
-  "schema_version": 7,
+  "schema_version": 8,
   "timestamp": "<redacted>",
   "hardware": {
     "os": "Linux 6.8",
@@ -488,7 +488,9 @@
         ],
         "warnings": []
       },
-      "execution_readiness": null
+      "execution_readiness": null,
+      "predicted_speed": null,
+      "cpu_speed_scope": false
     }
   ],
   "warnings": [],

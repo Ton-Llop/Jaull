@@ -89,6 +89,7 @@ def test_a_recommendation_has_what_a_results_card_reads() -> None:
         "repo_id", "rank", "compatibility", "confidence", "reasons", "warnings", "artifact",
         "runtime_assessment", "memory.memory.total_bytes",
         "memory.inference_configuration.context_length", "memory.hardware_fit",
+        "predicted_speed", "cpu_speed_scope",
     ]) == []
     # This fixture has no chosen plan, so its artifact and hardware fit are empty; the writers
     # of both are checked directly.
@@ -170,6 +171,20 @@ def test_benchmark_has_what_the_speed_section_reads(capsys: pytest.CaptureFixtur
         "event", "benchmark_id", "backend", "n_gpu_layers", "repetitions",
         "prompt_tokens_per_second", "prompt_stddev", "generation_tokens_per_second",
         "generation_stddev",
+    ]) == []
+
+
+def test_calibration_has_what_the_results_banner_reads(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from jaull.cli.benchmark import run_cpu_speed_calibration
+    from tests.test_cpu_speed_calibration import _Advisor as CalibrationAdvisor
+
+    run_cpu_speed_calibration(  # type: ignore[arg-type]
+        advisor=CalibrationAdvisor(), as_json=True, status_only=True,
+    )
+    assert _missing(_json_lines(capsys)[-1], [
+        "event", "calibrated", "size_bytes", "downloaded",
     ]) == []
 
 

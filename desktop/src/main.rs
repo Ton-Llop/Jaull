@@ -129,6 +129,8 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let j = Arc::clone(&speed_job);
     on!(on_measure_speed, |w, repo, quant, download| speed::measure(&w, &j, &repo, &quant, download));
+    let j = Arc::clone(&speed_job);
+    on!(on_calibrate_speed, |w, download| speed::calibrate(&w, &j, download));
     on!(on_check_rec_downloaded, |w| speed::check_rec_downloaded(&w));
     on!(on_last_speed_for, |w, repo, quant| speed::last_speed(&w, &repo, &quant));
     on!(on_sweep_context, |w, repo, quant| context::sweep(&w, &repo, &quant));

@@ -464,6 +464,7 @@ class RecommendationResultsScreen(Screen[None]):
         )
         self._known_paths: dict[int, tuple[ExecutionPlan, ...]] = {}
         self._paths_view: tuple[int, ExecutionPathsScreen] | None = None
+        self._calibration_needed: bool | None = None
 
     def compose(self) -> ComposeResult:
         yield WorkflowHeader(
@@ -491,9 +492,32 @@ class RecommendationResultsScreen(Screen[None]):
                 master_id="results-body",
                 detail_id="results-inspector",
             )
+        if self._needs_cpu_calibration():
+            yield Static(
+                "These CPU plans have no predicted speed yet: calibrate this PC once "
+                "(it downloads a 1.8 GB model) and every CPU plan shows one.",
+                id="res-calibration-hint", classes="text-muted", markup=False,
+            )
         with Vertical(classes="results-toolbar"):
-            yield from _results_actions(bool(self._state.recommendations))
+            yield from _results_actions(
+                bool(self._state.recommendations), calibrate=self._needs_cpu_calibration(),
+            )
         yield Footer()
+
+    def _needs_cpu_calibration(self) -> bool:
+        """A CPU plan the speed predictor covers, on a PC without its calibration run."""
+        if self._calibration_needed is None:
+            from jaull.recommendation.local_evidence import in_cpu_speed_scope
+
+            uncovered = any(
+                rec.plan is not None and in_cpu_speed_scope(rec.plan)
+                and (rec.plan_assessment is None or rec.plan_assessment.speed.predicted is None)
+                for rec in self._state.recommendations
+            )
+            self._calibration_needed = uncovered and not self._app().advisor.cpu_speed_calibrated(
+                self._state.hardware,
+            )
+        return self._calibration_needed
 
     def _compose_no_results(self) -> ComposeResult:
         yield Static("No compatible models found", classes="section-title")
@@ -767,6 +791,16 @@ class RecommendationResultsScreen(Screen[None]):
                 app.restart_workflow()
             case "res-advanced":
                 app.goto_advanced_tools()
+            case "res-calibrate":
+                from jaull.tui.screens.cpu_calibration import CpuCalibrationScreen
+
+                self.app.push_screen(
+                    CpuCalibrationScreen(self._state.hardware), self._calibration_finished,
+                )
+
+    def _calibration_finished(self, recommend_again: bool | None) -> None:
+        if recommend_again and self._state.answers is not None:
+            self._app().recommend_again(self._state.answers)
 
     def _open_paths(self, index: int, *, evaluation: bool = False) -> None:
         screen = ExecutionPathsScreen(self._state.recommendations[index], evaluation=evaluation)
@@ -1125,7 +1159,7 @@ def _speed_widgets(
         yield button
 
 
-def _results_actions(has_results: bool) -> ComposeResult:
+def _results_actions(has_results: bool, *, calibrate: bool = False) -> ComposeResult:
     """Three tiers: run (in the panel), inspect, and leave.
 
     Compare/Details/Export are ordinary buttons; starting over and dropping
@@ -1141,6 +1175,8 @@ def _results_actions(has_results: bool) -> ComposeResult:
     with Horizontal(id="results-actions-secondary"):
         if has_results:
             yield ActionButton("Evaluate candidates", id="res-candidate-evaluation")
+        if calibrate:
+            yield ActionButton("Calibrate CPU speed", id="res-calibrate")
         yield Button("Start again", id="res-restart", classes="-quiet")
         yield Button("Advanced tools", id="res-advanced", classes="-quiet")
 

@@ -163,8 +163,14 @@ fn show_report(window: &AppWindow, report: &Value, ram_total: f32) {
     } else {
         window.set_search_status(format!("{} models fit this computer, best first.", cards.len()).into());
     }
+    // A CPU plan the predictor covers but without a speed: this PC may need its calibration run.
+    let uncovered = cards.iter().any(|card| card.cpu_scope && card.speed.is_empty());
     window.set_selected(0);
     window.set_recs(ModelRc::from(Rc::new(VecModel::from(cards))));
+    window.set_calibration_needed(false);
+    if uncovered {
+        crate::speed::calibration_status(window);
+    }
 }
 
 /// Plain words for Jaull's compatibility status.
@@ -267,15 +273,32 @@ fn recommendation_cards(report: &Value, ram_total: f32) -> Vec<Rec> {
                 ram_used: pools.ram_used,
                 ram_cap: pools.ram_cap,
                 placement: SharedString::from(pools.placement),
+                speed: SharedString::from(predicted_speed(rec)),
+                cpu_scope: rec["cpu_speed_scope"].as_bool().unwrap_or(false),
             }
         })
         .collect()
 }
 
+/// Jaull's D135 estimate for a CPU plan, labelled as one; empty when it has none.
+fn predicted_speed(rec: &Value) -> String {
+    match rec["predicted_speed"]["tokens_per_second"].as_f64() {
+        Some(speed) => format!("~{speed:.1} tok/s writing (estimate)"),
+        None => String::new(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::memory_pools;
+    use super::{memory_pools, predicted_speed};
     use serde_json::json;
+
+    #[test]
+    fn a_predicted_speed_is_labelled_as_an_estimate() {
+        let rec = json!({"predicted_speed": {"tokens_per_second": 7.43}});
+        assert_eq!(predicted_speed(&rec), "~7.4 tok/s writing (estimate)");
+        assert_eq!(predicted_speed(&json!({"predicted_speed": null})), "");
+    }
 
     #[test]
     fn a_partly_offloaded_model_shows_both_pools() {

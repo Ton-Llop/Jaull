@@ -183,6 +183,10 @@ pub fn check_rec_downloaded(window: &AppWindow) {
     window.set_rec_downloaded(found);
 }
 
+/// The calibration model of Jaull's CPU speed prediction (D135), for the Speed page's history.
+const CALIBRATION_REPO: &str = "bartowski/SmolLM2-1.7B-Instruct-GGUF";
+const CALIBRATION_QUANT: &str = "Q8_0";
+
 /// `download`: the user agreed to download a file that is not on disk first.
 pub fn measure(window: &AppWindow, job: &Arc<Job>, repo: &str, quant: &str, download: bool) {
     if job.running() || window.get_server_busy() || window.get_server_running() {
@@ -196,6 +200,65 @@ pub fn measure(window: &AppWindow, job: &Arc<Job>, repo: &str, quant: &str, down
     if !quant.is_empty() {
         cmd.args(["-q", quant]);
     }
+    let label = if quant.is_empty() { repo.to_string() } else { format!("{repo} · {quant}") };
+    run(window, job, cmd, label, repo, quant, false);
+}
+
+/// Results: `jaull calibrate-speed`, the calibration model on the CPU, so CPU plans get a
+/// predicted speed. `download`: the user agreed to download it first.
+pub fn calibrate(window: &AppWindow, job: &Arc<Job>, download: bool) {
+    if job.running() || window.get_server_busy() || window.get_server_running() {
+        return;
+    }
+    let mut cmd = jaull::command();
+    cmd.args(["calibrate-speed", "--json"]);
+    if download {
+        cmd.arg("--download");
+    }
+    let label = format!("CPU speed calibration · {CALIBRATION_REPO} · {CALIBRATION_QUANT}");
+    run(window, job, cmd, label, CALIBRATION_REPO, CALIBRATION_QUANT, true);
+}
+
+/// The banner's note: what calibrating costs on this PC.
+fn calibration_note(status: &Value) -> String {
+    let size = status["size_bytes"].as_f64().map(|b| format!("{:.1} GB", b / 1e9));
+    match (status["downloaded"].as_bool(), size) {
+        (Some(true), _) => "The calibration model is already on this PC; measuring takes a minute or two.".into(),
+        (_, Some(size)) => format!("It downloads a {size} model first, then measures for a minute or two."),
+        _ => "It downloads a small model first, then measures for a minute or two.".into(),
+    }
+}
+
+/// After a search with CPU plans and no predicted speed: asks Jaull whether this PC is
+/// calibrated, in the background, and shows the banner only when it is not.
+pub fn calibration_status(window: &AppWindow) {
+    let weak = window.as_weak();
+    std::thread::spawn(move || {
+        let mut cmd = jaull::command();
+        cmd.args(["calibrate-speed", "--status", "--json"]).stdout(Stdio::piped()).stderr(Stdio::null());
+        let Ok(output) = cmd.output() else { return };
+        let status = String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+            .find(|event| event["event"] == "calibration");
+        let Some(status) = status else { return };
+        if status["calibrated"].as_bool() != Some(false) {
+            return;
+        }
+        let note = calibration_note(&status);
+        let downloaded = status["downloaded"].as_bool() == Some(true);
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(window) = weak.upgrade() else { return };
+            window.set_calibration_note(note.into());
+            window.set_calibration_downloaded(downloaded);
+            window.set_calibration_needed(true);
+        });
+    });
+}
+
+/// Runs one `jaull benchmark`-shaped measurement on the Speed page: progress, then the result.
+fn run(window: &AppWindow, job: &Arc<Job>, mut cmd: std::process::Command, label: String,
+       repo: &str, quant: &str, calibration: bool) {
     cmd.stdout(Stdio::piped()).stderr(Stdio::null());
     let mut child = match cmd.spawn() {
         Ok(child) => child,
@@ -208,7 +271,8 @@ pub fn measure(window: &AppWindow, job: &Arc<Job>, repo: &str, quant: &str, down
     window.set_speed_running(true);
     window.set_speed_result("".into());
     window.set_speed_status("Preparing: checking the file and planning where it runs".into());
-    window.set_speed_model(if quant.is_empty() { repo.to_string() } else { format!("{repo} · {quant}") }.into());
+    window.set_speed_model(label.into());
+    window.set_calibration_done(false);
     window.set_speed_fraction(0.0);
     window.set_speed_step("".into());
     window.set_speed_reading("".into());
@@ -280,6 +344,11 @@ pub fn measure(window: &AppWindow, job: &Arc<Job>, repo: &str, quant: &str, down
                     window.set_speed_result(summary(&result).into());
                     load_history(&window, &repo, &quant);
                     last_speed(&window, &repo, &quant);
+                    if calibration {
+                        window.set_speed_status("This PC is calibrated: search again to see the predicted speed of the CPU plans.".into());
+                        window.set_calibration_needed(false);
+                        window.set_calibration_done(true);
+                    }
                 }
                 (false, Some(Err(message))) => window.set_speed_status(format!("Could not measure it: {message}").into()),
                 (false, None) => window.set_speed_status("Jaull ended without a result.".into()),
@@ -290,7 +359,15 @@ pub fn measure(window: &AppWindow, job: &Arc<Job>, repo: &str, quant: &str, down
 
 #[cfg(test)]
 mod tests {
-    use super::{download_percent, history_row, last_line, milestone, summary};
+    use super::{calibration_note, download_percent, history_row, last_line, milestone, summary};
+
+    #[test]
+    fn the_calibration_note_says_what_it_downloads() {
+        let missing = serde_json::json!({"downloaded": false, "size_bytes": 1_820_414_944u64});
+        assert_eq!(calibration_note(&missing), "It downloads a 1.8 GB model first, then measures for a minute or two.");
+        let present = serde_json::json!({"downloaded": true, "size_bytes": 1_820_414_944u64});
+        assert!(calibration_note(&present).starts_with("The calibration model is already on this PC"));
+    }
 
     #[test]
     fn a_download_line_gives_its_percentage() {

@@ -3797,7 +3797,10 @@ si el pla té una mesura aplicable no es calcula. L'ús a l'ordenació es va fix
 validar amb un [preregistre](preregistre-velocitat-cpu.md) a tres CPU amb vuit models que no s'havien fet servir per
 proposar-lo: 24 de 24 dins del ±15 %, error mitjà del 5,5 al 7,6 % i biaix negatiu (prediu una mica menys del real). Els
 Qwen2.5 són els que més s'erren (fins a −14,3 %). L'efecte de les dues regles a l'ordenació no s'ha validat amb casos
-nous. A diferència de D064, una velocitat entra a la clau base de Speed, però és una predicció dins d'un abast validat i no
+nous. La mesura de calibració es fa amb  (o el botó «Calibrate CPU speed» de la TUI i de l'app
+d'escriptori, que avisen de la baixada d'1,8 GB): llama.cpp al backend CPU amb , també en un PC amb GPU. Com que
+la predicció només s'aplica als plans amb backend CPU, a la pràctica serveix als equips sense GPU. L'informe JSON
+( 8) publica  i  per a cada recomanació. A diferència de D064, una velocitat entra a la clau base de Speed, però és una predicció dins d'un abast validat i no
 una mesura.
 
 **Fonts:** `validation/velocitat-cpu-20261212/`, `validation/velocitat-cpu-2060/`, `validation/velocitat-cpu-4060/`,

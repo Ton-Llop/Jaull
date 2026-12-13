@@ -1718,6 +1718,46 @@ class AdvisorService:
             on_bench_line=on_bench_line,
         )
 
+    def cpu_speed_calibrated(self, hardware: HardwareProfile | None = None) -> bool:
+        """Whether this machine has the calibration run D135 predicts CPU speed from."""
+        from jaull.recommendation.local_evidence import cpu_calibration
+
+        hw = hardware or self.scan_hardware()
+        return cpu_calibration(hw, self._stored_benchmark_records()) is not None
+
+    def cpu_speed_calibration_artifact(self) -> ModelArtifact:
+        """The calibration model's GGUF (D135), resolved on the Hub; not downloaded."""
+        from jaull.recommendation import policies
+
+        return self.resolve_artifact(
+            policies.CPU_SPEED_CALIBRATION_REPO,
+            quantization=policies.CPU_SPEED_CALIBRATION_QUANTIZATION,
+        )
+
+    def cpu_speed_calibration_plan(
+        self, artifact: ModelArtifact, hardware: HardwareProfile | None = None,
+    ) -> ExecutionPlan:
+        """The calibration run's plan: llama.cpp on the CPU backend, no layer on a GPU.
+
+        D135 only reads a CPU llama_bench_v2 run with ``-ngl 0``; the automatic plan would put
+        the model on a GPU where there is one.
+        """
+        hw = hardware or self.scan_hardware()
+        identity = ModelIdentity(model_name=artifact.repo_id.split("/")[-1])
+        variant = ArtifactVariant(
+            model_identity=identity, repo_id=artifact.repo_id, revision=artifact.revision,
+            format=ArtifactVariantFormat.GGUF, filename=artifact.filename,
+            size_bytes=artifact.size_bytes, file_count=1, quantization=artifact.quantization,
+            source="cpu_speed_calibration", compatible_runtimes=[RuntimeName.LLAMA_CPP],
+        )
+        return self.plan_execution(
+            model_identity=identity, artifact=variant, runtime=RuntimeName.LLAMA_CPP,
+            estimate=None, hardware=None, overrides=ExecutionOverrides(n_gpu_layers=0),
+            backend_selection=_selection_for_requested_backend(
+                self.select_runtime_backend(hw), ComputeBackend.CPU,
+            ),
+        )
+
     # ------------------------------------------------------------------
     # Disk space. Deleting a model never touches stored results: evidence is
     # keyed by digest and stays valid; the file can be downloaded again.

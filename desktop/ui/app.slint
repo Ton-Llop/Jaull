@@ -34,6 +34,10 @@ export struct Rec {
     ram-used: float,
     ram-cap: float,
     placement: string,
+    // Jaull's predicted speed for a CPU plan (D135), already worded as an estimate; or "".
+    speed: string,
+    // A CPU plan the prediction covers, so an empty speed means this PC is not calibrated.
+    cpu-scope: bool,
 }
 
 // One conversation slot of the running server, for the monitor.
@@ -276,6 +280,14 @@ export component AppWindow inherits Window {
     in-out property <string> speed-result: "";
     // repo, quantization, and whether it may download the file first.
     callback measure-speed(string, string, bool);
+    // Results: CPU plans without a predicted speed on a PC that has no calibration run.
+    in property <bool> calibration-needed: false;
+    in property <string> calibration-note;
+    in property <bool> calibration-downloaded: false;
+    // The calibration just finished: the Speed page offers to search again.
+    in-out property <bool> calibration-done: false;
+    // Whether it may download the calibration model first.
+    callback calibrate-speed(bool);
     // Results: Measure speed on a file that is not on disk asks before downloading it.
     property <bool> confirm-download: false;
     callback cancel-speed();
@@ -924,6 +936,24 @@ export component AppWindow inherits Window {
                         Muted { text: root.use-cases[root.use-case] + " · " + root.priorities[root.priority]; color: Theme.subtle; }
                         Label { text: root.recs.length > 0 ? "Recommended · \{root.recs.length} models" : "No recommendations yet"; }
                         Muted { text: root.search-status; }
+                        // Calibrate once and every CPU plan shows its predicted speed.
+                        if root.calibration-needed: VerticalLayout {
+                            spacing: 4px;
+                            Text {
+                                text: "These CPU plans have no predicted speed yet. Calibrate this PC once and every CPU plan shows one. " + root.calibration-note;
+                                color: Theme.amber;
+                                font-size: Theme.small;
+                                wrap: word-wrap;
+                            }
+                            HorizontalLayout {
+                                alignment: start;
+                                TButton {
+                                    label: root.calibration-downloaded ? "Calibrate CPU speed" : "Download and calibrate";
+                                    enabled: !root.speed-running && !root.server-busy && !root.server-running;
+                                    clicked => { root.calibrate-speed(!root.calibration-downloaded); }
+                                }
+                            }
+                        }
                         Rectangle { height: 6px; }
                         Flickable {
                             vertical-stretch: 1;
@@ -944,6 +974,7 @@ export component AppWindow inherits Window {
                                             Text { text: r.name; color: i == root.selected ? Theme.cyan : Theme.fg; font-size: Theme.text; overflow: elide; }
                                             Text { text: r.fit + " · " + r.total; color: root.fit-color(r.fit-key); font-size: Theme.small; overflow: elide; }
                                             Text { text: r.stack; color: i == root.selected ? Theme.fg : Theme.muted; font-size: Theme.small; overflow: elide; }
+                                            if r.speed != "": Text { text: r.speed; color: Theme.subtle; font-size: Theme.small; overflow: elide; }
                                             // Where Jaull expects it to live: GPU and RAM apart, as its hardware fit counts them.
                                             if r.has-gpu: MemoryRow { pool: "GPU"; used: r.gpu-used; cap: r.gpu-cap; tone: root.bar-tone(r.fit-key); }
                                             MemoryRow { pool: "RAM"; used: r.ram-used; cap: r.ram-cap; tone: root.bar-tone(r.fit-key); }
@@ -965,6 +996,7 @@ export component AppWindow inherits Window {
                         spacing: 6px;
                         Text { text: root.recs[root.selected].name; color: Theme.fg; font-size: 15px; wrap: word-wrap; }
                         Muted { text: root.recs[root.selected].stack; color: Theme.subtle; }
+                        if root.recs[root.selected].speed != "": Muted { text: root.recs[root.selected].speed + ": from this PC's calibration run and the file size, not a measurement of this plan."; }
                         Rectangle { height: 8px; }
                         HorizontalLayout {
                             alignment: start;
@@ -1482,6 +1514,15 @@ export component AppWindow inherits Window {
                     HorizontalLayout {
                         spacing: 10px;
                         TButton { label: "Back"; clicked => { root.back(); } }
+                        if root.calibration-done && !root.speed-running && !root.searching: TButton {
+                            label: "Search again";
+                            primary: true;
+                            clicked => {
+                                root.calibration-done = false;
+                                root.page = 3;
+                                root.find();
+                            }
+                        }
                         Rectangle { horizontal-stretch: 1; }
                         if root.speed-running: TButton { label: "Cancel"; clicked => { root.cancel-speed(); } }
                     }

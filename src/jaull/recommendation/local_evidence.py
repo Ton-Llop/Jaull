@@ -524,21 +524,11 @@ def predict_cpu_speed(
     benchmark record cannot tell. Outside the scope, or without a calibration run on this
     machine, there is no prediction rather than a guess.
     """
-    from jaull.recommendation import policies
-
-    size = plan.artifact.size_bytes
-    if (
-        plan.runtime.runtime is not RuntimeName.LLAMA_CPP
-        or plan.artifact.format is not ArtifactVariantFormat.GGUF
-        or plan.hardware is None
-        or plan.backend_selection is None
-        or plan.backend_selection.selected_backend is not ComputeBackend.CPU
-        or size is None
-        or size < policies.CPU_SPEED_MIN_FILE_BYTES
-        or (plan.artifact.quantization or "").upper() not in policies.CPU_SPEED_QUANTIZATIONS
-    ):
+    if not in_cpu_speed_scope(plan):
         return None
-    calibration = _cpu_calibration(plan.hardware, records)
+    size = plan.artifact.size_bytes
+    assert size is not None and plan.hardware is not None
+    calibration = cpu_calibration(plan.hardware, records)
     if calibration is None:
         return None
     record, bandwidth = calibration
@@ -549,7 +539,24 @@ def predict_cpu_speed(
     )
 
 
-def _cpu_calibration(
+def in_cpu_speed_scope(plan: ExecutionPlan) -> bool:
+    """A llama.cpp GGUF plan on the CPU backend that D135's predictor covers, calibrated or not."""
+    from jaull.recommendation import policies
+
+    size = plan.artifact.size_bytes
+    return not (
+        plan.runtime.runtime is not RuntimeName.LLAMA_CPP
+        or plan.artifact.format is not ArtifactVariantFormat.GGUF
+        or plan.hardware is None
+        or plan.backend_selection is None
+        or plan.backend_selection.selected_backend is not ComputeBackend.CPU
+        or size is None
+        or size < policies.CPU_SPEED_MIN_FILE_BYTES
+        or (plan.artifact.quantization or "").upper() not in policies.CPU_SPEED_QUANTIZATIONS
+    )
+
+
+def cpu_calibration(
     hardware: HardwareProfile, records: Sequence[BenchmarkRecord],
 ) -> tuple[BenchmarkRecord, float] | None:
     """The newest successful CPU llama_bench_v2 run of the calibration model on this machine."""
