@@ -1,0 +1,51 @@
+{
+  "repo": "MaziyarPanahi/Yi-1.5-6B-Chat-GGUF",
+  "file": "Yi-1.5-6B-Chat.Q4_K_S.gguf",
+  "ngl": -1,
+  "origins": [
+    "N1 V2 P0 1"
+  ],
+  "bytes": 3502919552,
+  "sha256": "cf32054a0027fc8bec8a671c276a0294b106e87113463b7268a65677294f8a82",
+  "available_before_mib": 24900,
+  "swap_before_mib": 0,
+  "vram_free_before_mib": 6514,
+  "server_gpu_args": [
+    "-ngl",
+    "-1",
+    "--fit-target",
+    "512"
+  ],
+  "n_params": 6061035520,
+  "works_test": {
+    "loaded": true,
+    "tokens": 128,
+    "min_available_mib": 24269,
+    "swap_growth_mib": 0,
+    "stopped_for_ram": false,
+    "projected": null,
+    "min_vram_free_mib": 2854
+  },
+  "works": true,
+  "quality": {
+    "N1": {
+      "task": "ifeval",
+      "limit": 50,
+      "server_exit_codes": [],
+      "returncode": 0,
+      "seconds": 295.4,
+      "within_limit": true,
+      "ram": {
+        "min_available_mib": 23902,
+        "swap_growth_mib": 34,
+        "stopped_for_ram": false
+      }
+    }
+  },
+  "speed": {
+    "returncode": 0,
+    "pp512": 2734.203652,
+    "tg128": 66.293119
+  },
+  "measured_at": "2026-12-13 11:02:12"
+}
