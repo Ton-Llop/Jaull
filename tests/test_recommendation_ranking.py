@@ -517,6 +517,39 @@ def test_unconfirmed_language_produces_a_warning() -> None:
     assert any("not confirmed" in w for w in results[0].warnings)
 
 
+def _quantized(quantization: str, warnings: list[str] | None = None) -> EvaluatedCandidate:
+    return _evaluated().model_copy(update={
+        "selected_configuration": InferenceConfiguration(
+            context_length=4096, quantization=quantization,
+        ),
+        "warnings": warnings or [],
+    })
+
+
+def test_an_aggressive_quantization_is_the_first_warning() -> None:
+    warnings = explanations.build_warnings(_quantized("Q1_0"), _req())  # type: ignore[arg-type]
+
+    assert warnings[0].startswith("Q1_0 is an aggressive quantization")
+    assert explanations.aggressive_quantization_warning(warnings) == warnings[0]
+
+
+def test_a_moderate_quantization_gets_no_aggressive_warning() -> None:
+    warnings = explanations.build_warnings(_quantized("Q4_K_M"), _req())  # type: ignore[arg-type]
+
+    assert explanations.aggressive_quantization_warning(warnings) is None
+
+
+def test_the_ladder_warning_is_moved_first_and_not_repeated() -> None:
+    ladder = ("Q2_K is an aggressive quantization; it was chosen because nothing larger fits, "
+              "and quality loss may be noticeable.")
+    evaluated = _quantized("Q2_K", warnings=["Something else.", ladder])
+
+    warnings = explanations.build_warnings(evaluated, _req())  # type: ignore[arg-type]
+
+    assert warnings[0] == ladder
+    assert sum("aggressive quantization" in w for w in warnings) == 1
+
+
 def test_no_results_explanation_lists_what_was_missing() -> None:
     lines = explanations.no_results_explanation(
         [_evaluated(status=CompatibilityStatus.INSUFFICIENT)]

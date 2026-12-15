@@ -22,7 +22,7 @@ from jaull.domain.inference import InferenceConfiguration, TargetDevice
 from jaull.domain.licenses import LicenseCategory, classify_license
 from jaull.domain.requirements import UseCase, UserRequirements
 from jaull.domain.runtime import RuntimeExecutability
-from jaull.estimator.policies import THEORETICAL_DTYPES
+from jaull.estimator.policies import AGGRESSIVE_QUANTIZATIONS, THEORETICAL_DTYPES
 from jaull.recommendation import scoring
 
 _USE_CASE_LABEL: dict[UseCase, str] = {
@@ -38,6 +38,13 @@ _USE_CASE_LABEL: dict[UseCase, str] = {
 _STRONG = 0.7
 # Below this, the same component becomes a caveat.
 _WEAK = 0.4
+# Shared by this warning and the configuration ladder's, so neither is shown twice.
+_AGGRESSIVE_MARK = "is an aggressive quantization"
+
+
+def aggressive_quantization_warning(warnings: list[str]) -> str | None:
+    """The warning about an aggressive quantization, if the recommendation carries one."""
+    return next((warning for warning in warnings if _AGGRESSIVE_MARK in warning), None)
 
 
 def build_reasons(
@@ -131,6 +138,21 @@ def build_warnings(
     """Limitations the user needs to see before trusting the recommendation."""
     warnings: list[str] = list(evaluated.warnings)
     candidate = evaluated.candidate
+    config = (
+        selected_estimate.inference_configuration
+        if selected_estimate is not None
+        else evaluated.selected_configuration
+    )
+    quantization = config.quantization if config is not None else None
+    # Speed and Memory still rank these first; the warning keeps that from reading as advice.
+    if quantization and quantization.upper() in AGGRESSIVE_QUANTIZATIONS:
+        existing = aggressive_quantization_warning(warnings)
+        if existing is not None:
+            warnings.remove(existing)
+        warnings.insert(0, existing or (
+            f"{quantization} {_AGGRESSIVE_MARK}: fine to test speed or to try a large model on "
+            "limited hardware, but its answers can be much worse than at 4 bits or more."
+        ))
     if scoring.infers_generalist_suitability(evaluated, requirements):
         warnings.append(
             f"Suitability for {_USE_CASE_LABEL[requirements.use_case]} is inferred from its "

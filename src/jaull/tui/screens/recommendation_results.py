@@ -38,6 +38,7 @@ from jaull.presentation.plan_labels import (
     plan_summary_line,
 )
 from jaull.presentation.speed import SpeedReadout, speed_readout
+from jaull.recommendation.explanations import aggressive_quantization_warning
 from jaull.recommendation.models import ModelRecommendation
 from jaull.recommendation.tier import TIER_HEADINGS, RecommendationTier
 from jaull.reporting.recommendation_labels import (
@@ -242,6 +243,9 @@ class _RecommendationInspector(Vertical):
         rec = self._rec
         yield Static(_model_title(rec), classes="inspector-title", markup=False)
         yield Static(_plan_line(rec), classes="inspector-subtitle")
+        aggressive = aggressive_quantization_warning(rec.warnings)
+        if aggressive is not None:
+            yield Static(f"⚠ {aggressive}", classes="warning-line", markup=False)
         yield from self._compose_actions()
         yield from _speed_widgets(rec, self._index, detail=True, value=self._speed_detail)
         with TabbedContent():

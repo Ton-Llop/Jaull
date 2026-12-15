@@ -3864,6 +3864,26 @@ demostrat que millori el primer recomanat.
 
 **Fonts:** les de D136; `inspection_audit` dels informes `jaull-*-N2-*.jsonl`.
 
+### D138. Avís a les recomanacions amb una quantització agressiva
+
+**Data i necessitat:** 2026-12-15. Al [bucle de la B60](resultats-bucle-b60.md), per a programació, els tres primers de
+Fastest eren un Q2_K, un Q1_0 d'un model de 30B i un IQ2_XXS. És el que demana la prioritat: a Speed i a Memory les
+quantitzacions agressives (de Q3_K_S cap avall, IQ1 i IQ2) es deixen a l'escala a propòsit, perquè són les més ràpides i
+les que ocupen menys. Però res no avisava que les seves respostes poden ser molt pitjors, i la memòria afirmava en general
+que aquestes quantitzacions ja no passen per davant d'una de moderada, cosa que només és certa a Quality i a Balanced.
+
+**Decisió (de l'autor):** l'ordre no canvia. Tota recomanació amb una quantització agressiva porta, com a primer avís, que
+serveix per provar la velocitat o per fer córrer un model gran en un maquinari limitat, però que les respostes poden ser
+molt pitjors que a 4 bits o més. Si l'escala de configuracions ja havia afegit el seu avís (quan no hi cap res més gran),
+es fa servir aquell i no se'n repeteix cap. La TUI el mostra a la capçalera de la fitxa del model, i l'aplicació
+d'escriptori i els informes, a la llista d'avisos.
+
+**Estat:** IMPLEMENTED (`recommendation/explanations.py`, `tui/screens/recommendation_results.py`; proves a
+`test_recommendation_ranking.py`). No canvia cap rànquing. Els informes contenen un avís més en aquestes recomanacions;
+l'esquema no canvia i no s'ha pujat `REPORT_SCHEMA_VERSION`.
+
+**Fonts:** `validation/bucle-20261215/B60/`.
+
 ## 14. Què s'ha substituït i no s'ha de redactar com a actual
 
 | Decisió o simplificació anterior | Substitució o límit actual | Decisions |
@@ -3969,10 +3989,11 @@ Aquests punts d'entrada faciliten la consulta a GitHub:
 | [7025bb3](https://github.com/Ton-Llop/Jaull/commit/7025bb3) | IFEval, flux d'avaluació i activació de Quality |
 | [491b6fc](https://github.com/Ton-Llop/Jaull/commit/491b6fc) | v2, Fastest/Balanced i avaluació per prioritat |
 | [5ef3635](https://github.com/Ton-Llop/Jaull/commit/5ef36354794492798efad713a7feb7ff353d5616) | Últim commit revisat en aquesta redacció |
+| [8372725](https://github.com/Ton-Llop/Jaull/commit/837272563f85cd8518f6b5ef27bd98ddcc871977) | Commit de referència de la memòria (13 de desembre de 2026, després de la versió 0.2.4) |
 
 ### 16.3. Com mantenir aquest registre
 
-Conservar els IDs D001-D132 perquè es puguin citar a la memòria. Quan canviï
+Conservar els IDs D001-D138 perquè es puguin citar a la memòria. Quan canviï
 una decisió, no esborrar la motivació antiga: marcar-la com a substituïda,
 enllaçar la nova i afegir data, commit, efecte i evidència. Afegir nous IDs
 sense renumerar els existents.
