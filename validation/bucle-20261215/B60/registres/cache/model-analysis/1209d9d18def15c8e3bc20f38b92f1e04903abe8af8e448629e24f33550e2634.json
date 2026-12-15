@@ -1,0 +1,254 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct.BF16.gguf",
+              "sha256": "1a179f22f1efe409c6517805400c4f07f93fe1f5783e47231d35f933565dff20",
+              "size_bytes": 7680694240
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "BF16",
+          "total_bytes": 7680694240
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q2_K.gguf",
+              "sha256": "70763e15ae749fdd746a3f7b74a9701d0c556b687f026bacaa028bebfcbfdc11",
+              "size_bytes": 1682635744
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q2_K",
+          "total_bytes": 1682635744
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q2_K_L.gguf",
+              "sha256": "70763e15ae749fdd746a3f7b74a9701d0c556b687f026bacaa028bebfcbfdc11",
+              "size_bytes": 1682635744
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q2_K_L",
+          "total_bytes": 1682635744
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q3_K_M.gguf",
+              "sha256": "8eb40b196ca664365bb0012eac556e9700345fcf68b41cfc35e8bf4a47687653",
+              "size_bytes": 2117532640
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_M",
+          "total_bytes": 2117532640
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q4_K_M.gguf",
+              "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
+              "size_bytes": 2491874272
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_M",
+          "total_bytes": 2491874272
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q5_K_M.gguf",
+              "sha256": "b5a981febb25f218762d52411f5a4af6aad8b3a203bb1004a576545350ad08e3",
+              "size_bytes": 2848127968
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_M",
+          "total_bytes": 2848127968
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct-Q6_K.gguf",
+              "sha256": "72b8446a3db55617950bef48d296659050867cca41bd7a7be4622010c9589400",
+              "size_bytes": 3155622880
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K",
+          "total_bytes": 3155622880
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Phi-4-mini-instruct.Q8_0.gguf",
+              "sha256": "26188c6050d525376a88b04514c236c5e28a36730f1e936f2a00314212b7ba42",
+              "size_bytes": 4084611040
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_0",
+          "total_bytes": 4084611040
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 2055
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q2_K.gguf",
+        "sha256": "70763e15ae749fdd746a3f7b74a9701d0c556b687f026bacaa028bebfcbfdc11",
+        "size_bytes": 1682635744
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q2_K_L.gguf",
+        "sha256": "70763e15ae749fdd746a3f7b74a9701d0c556b687f026bacaa028bebfcbfdc11",
+        "size_bytes": 1682635744
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q3_K_M.gguf",
+        "sha256": "8eb40b196ca664365bb0012eac556e9700345fcf68b41cfc35e8bf4a47687653",
+        "size_bytes": 2117532640
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q4_K_M.gguf",
+        "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
+        "size_bytes": 2491874272
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q5_K_M.gguf",
+        "sha256": "b5a981febb25f218762d52411f5a4af6aad8b3a203bb1004a576545350ad08e3",
+        "size_bytes": 2848127968
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct-Q6_K.gguf",
+        "sha256": "72b8446a3db55617950bef48d296659050867cca41bd7a7be4622010c9589400",
+        "size_bytes": 3155622880
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct.BF16.gguf",
+        "sha256": "1a179f22f1efe409c6517805400c4f07f93fe1f5783e47231d35f933565dff20",
+        "size_bytes": 7680694240
+      },
+      {
+        "lfs": true,
+        "path": "Phi-4-mini-instruct.Q8_0.gguf",
+        "sha256": "26188c6050d525376a88b04514c236c5e28a36730f1e936f2a00314212b7ba42",
+        "size_bytes": 4084611040
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 33452
+      },
+      {
+        "lfs": false,
+        "path": "config.json",
+        "sha256": null,
+        "size_bytes": 2539
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "config.json",
+      "Phi-4-mini-instruct-Q2_K.gguf",
+      "Phi-4-mini-instruct-Q2_K_L.gguf",
+      "Phi-4-mini-instruct-Q3_K_M.gguf",
+      "Phi-4-mini-instruct-Q4_K_M.gguf",
+      "Phi-4-mini-instruct-Q5_K_M.gguf",
+      "Phi-4-mini-instruct-Q6_K.gguf",
+      "Phi-4-mini-instruct.BF16.gguf",
+      "Phi-4-mini-instruct.Q8_0.gguf"
+    ],
+    "repo": {
+      "author": "unsloth",
+      "downloads": 314585,
+      "gated": false,
+      "last_modified": "2025-03-03T00:53:59Z",
+      "library_name": "transformers",
+      "license": "mit",
+      "likes": 175,
+      "pipeline_tag": "text-generation",
+      "private": false,
+      "repo_id": "unsloth/Phi-4-mini-instruct-GGUF",
+      "tags": [
+        "transformers",
+        "gguf",
+        "phi3",
+        "text-generation",
+        "phi",
+        "phi4",
+        "unsloth",
+        "nlp",
+        "code",
+        "microsoft",
+        "math",
+        "chat",
+        "conversational",
+        "custom_code",
+        "multilingual",
+        "base_model:microsoft/Phi-4-mini-instruct",
+        "base_model:quantized:microsoft/Phi-4-mini-instruct",
+        "license:mit",
+        "endpoints_compatible",
+        "region:us"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 25743772574,
+    "warnings": [
+      "Repository contains 8 GGUF artifact representations (BF16, Q2_K, Q2_K_L, Q3_K_M, Q4_K_M, Q5_K_M, Q6_K, Q8_0); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "unsloth/Phi-4-mini-instruct-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:34.864958+00:00",
+  "repo_id": "unsloth/Phi-4-mini-instruct-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

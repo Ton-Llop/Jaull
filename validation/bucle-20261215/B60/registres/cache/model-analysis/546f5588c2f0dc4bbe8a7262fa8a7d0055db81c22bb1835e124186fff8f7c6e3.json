@@ -1,0 +1,305 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+              "sha256": "08fac9876117b2cadb6b79fc7708d9612511c2fa31f3726f162e757870272455",
+              "size_bytes": 9259511072
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ2_S",
+          "total_bytes": 9259511072
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf",
+              "sha256": "714c509c3fc496ea4abc409097658df7cd218bc966f78e1459fc1649758a9de8",
+              "size_bytes": 8422841632
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ2_XS",
+          "total_bytes": 8422841632
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+              "sha256": "1333c6ea70ef348d4ac6d62732772e8ad6571ac5b3754c14ed54f1a0d904a786",
+              "size_bytes": 11771546912
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_S",
+          "total_bytes": 11771546912
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf",
+              "sha256": "86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+              "size_bytes": 10094357792
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_XXS",
+          "total_bytes": 10094357792
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 2274
+      },
+      {
+        "lfs": false,
+        "path": "LICENSE",
+        "sha256": null,
+        "size_bytes": 13306
+      },
+      {
+        "lfs": false,
+        "path": "LICENSE-APACHE-2.0",
+        "sha256": null,
+        "size_bytes": 11544
+      },
+      {
+        "lfs": false,
+        "path": "NOTICE",
+        "sha256": null,
+        "size_bytes": 1460
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 8373
+      },
+      {
+        "lfs": false,
+        "path": "RECIPE.txt",
+        "sha256": null,
+        "size_bytes": 1760
+      },
+      {
+        "lfs": false,
+        "path": "SHA256SUMS",
+        "sha256": null,
+        "size_bytes": 878
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S-mtp.gguf",
+        "sha256": "6ce61b532e45d7113e2b48b8dff9c104ff521230fa119eb0c3e75a44fb9f1cbf",
+        "size_bytes": 9607981056
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+        "sha256": "08fac9876117b2cadb6b79fc7708d9612511c2fa31f3726f162e757870272455",
+        "size_bytes": 9259511072
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS-mtp.gguf",
+        "sha256": "4414bc39d93272af91ff311e837941434aec983d5633958c08acfe48b61cab85",
+        "size_bytes": 8771311616
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf",
+        "sha256": "714c509c3fc496ea4abc409097658df7cd218bc966f78e1459fc1649758a9de8",
+        "size_bytes": 8422841632
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+        "sha256": "9aecf1cd41b2cb2f32a74e0d889e33855ebef43b26f43b43feb5720239e677e5",
+        "size_bytes": 12120016896
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+        "sha256": "1333c6ea70ef348d4ac6d62732772e8ad6571ac5b3754c14ed54f1a0d904a786",
+        "size_bytes": 11771546912
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf",
+        "sha256": "e23eb251493b8a89f7d0217590b593e696ac9bacaeac8605541e477533dc5838",
+        "size_bytes": 10442827776
+      },
+      {
+        "lfs": true,
+        "path": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf",
+        "sha256": "86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+        "size_bytes": 10094357792
+      },
+      {
+        "lfs": false,
+        "path": "evaluation/data-screening.json",
+        "sha256": null,
+        "size_bytes": 1666
+      },
+      {
+        "lfs": false,
+        "path": "evaluation/heldout-kld.tsv",
+        "sha256": null,
+        "size_bytes": 2419
+      },
+      {
+        "lfs": false,
+        "path": "evaluation/report.json",
+        "sha256": null,
+        "size_bytes": 13114
+      },
+      {
+        "lfs": true,
+        "path": "imatrix-swift15-v1mix.gguf",
+        "sha256": "a85690a97d87a23c3d53817ddcfe4697faafb4722a529b2195f7d9898a034ff2",
+        "size_bytes": 13642656
+      },
+      {
+        "lfs": false,
+        "path": "release-manifest.json",
+        "sha256": null,
+        "size_bytes": 2465
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S-mtp.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 25076
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 24610
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS-mtp.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 25007
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 24541
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 24990
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 24524
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 25030
+      },
+      {
+        "lfs": false,
+        "path": "tensor-allocation/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS.rco-allocation.txt",
+        "sha256": null,
+        "size_bytes": 24564
+      },
+      {
+        "lfs": true,
+        "path": "ukisai-banner.png",
+        "sha256": "8577252b8b37e331f06f7ddecdf3bfa1c497e164f9eb36d78c37232d1b8492ca",
+        "size_bytes": 307739
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S-mtp.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS-mtp.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf",
+      "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS.gguf",
+      "imatrix-swift15-v1mix.gguf"
+    ],
+    "repo": {
+      "author": "ukisai",
+      "downloads": 1977746,
+      "gated": false,
+      "last_modified": "2026-09-24T16:14:33Z",
+      "library_name": "gguf",
+      "license": "other",
+      "likes": 547,
+      "pipeline_tag": "text-generation",
+      "private": false,
+      "repo_id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+      "tags": [
+        "gguf",
+        "llama.cpp",
+        "qwen3_8",
+        "gsq",
+        "rco",
+        "reasoning",
+        "efficient-thinking",
+        "token-efficient",
+        "post-training",
+        "text-generation",
+        "arxiv:2604.18556",
+        "arxiv:2605.00649",
+        "base_model:ukisai/Swift-1.5-Qwen3.8-27b",
+        "base_model:quantized:ukisai/Swift-1.5-Qwen3.8-27b",
+        "license:other",
+        "endpoints_compatible",
+        "region:us",
+        "imatrix",
+        "conversational"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 80504602748,
+    "warnings": [
+      "Repository contains 4 GGUF artifact representations (IQ2_S, IQ2_XS, IQ3_S, IQ3_XXS); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:35.220934+00:00",
+  "repo_id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

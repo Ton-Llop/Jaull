@@ -1,0 +1,746 @@
+﻿Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-Coder-7B-Instruct-GGUF (Q2_K)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.0 / 2.8 GiB
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 8 %  0.2 / 2.8 GiB  5.2 MiB/s  ETA 8:23
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 17 %  0.5 / 2.8 GiB  10.2 MiB/s  ETA 3:53
+Downloading artifact ████░░░░░░░░░░░░░░░░ 19 %  0.5 / 2.8 GiB  10.1 MiB/s  ETA 3:50
+Downloading artifact ███████░░░░░░░░░░░░░ 35 %  1.0 / 2.8 GiB  18.3 MiB/s  ETA 1:42
+Downloading artifact ████████░░░░░░░░░░░░ 42 %  1.2 / 2.8 GiB  21.5 MiB/s  ETA 1:17
+Downloading artifact ███████████░░░░░░░░░ 57 %  1.6 / 2.8 GiB  29.5 MiB/s  ETA 0:41
+Downloading artifact ███████████████░░░░░ 77 %  2.2 / 2.8 GiB  39.3 MiB/s  ETA 0:17
+Downloading artifact █████████████████░░░ 87 %  2.5 / 2.8 GiB  43.1 MiB/s  ETA 0:08
+Downloading artifact ████████████████████ 100 %  2.8 / 2.8 GiB  49.1 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 2652.3 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 80.7 tok/s
+Prompt: 2652.3 tok/s (± 1.9, 512 tokens)
+Generation: 80.7 tok/s (± 0.1, 128 tokens)
+Saved as bench-98efb211-b7b1-44fe-9a34-0d2b2c0f2796.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-Coder-7B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-coder-7b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 2652.2 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 80.7 tok/s
+Prompt: 2652.2 tok/s (± 4.9, 512 tokens)
+Generation: 80.7 tok/s (± 0.1, 128 tokens)
+Saved as bench-f89435f7-2fe6-4e5d-8af7-ea2b55f5f504.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for Qwen/Qwen2.5-Coder-7B-Instruct-GGUF (Q2_K)
+Reuse local artifact qwen2.5-coder-7b-instruct-q2_k.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 2654.2 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 80.7 tok/s
+Prompt: 2654.2 tok/s (± 1.9, 512 tokens)
+Generation: 80.7 tok/s (± 0.0, 128 tokens)
+Saved as bench-f42f1dee-0290-470b-9d2f-938fdf39d837.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF (Q1_0)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.0 / 7.5 GiB
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 3 %  0.2 / 7.5 GiB  187.2 MiB/s  ETA 0:39
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 6 %  0.4 / 7.5 GiB  12.0 MiB/s  ETA 10:02
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 9 %  0.7 / 7.5 GiB  13.3 MiB/s  ETA 8:40
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 15 %  1.1 / 7.5 GiB  21.6 MiB/s  ETA 5:00
+Downloading artifact ████░░░░░░░░░░░░░░░░ 19 %  1.4 / 7.5 GiB  25.9 MiB/s  ETA 3:58
+Downloading artifact █████░░░░░░░░░░░░░░░ 25 %  1.9 / 7.5 GiB  34.0 MiB/s  ETA 2:48
+Downloading artifact ██████░░░░░░░░░░░░░░ 30 %  2.2 / 7.5 GiB  40.8 MiB/s  ETA 2:11
+Downloading artifact ██████░░░░░░░░░░░░░░ 32 %  2.4 / 7.5 GiB  40.2 MiB/s  ETA 2:08
+Downloading artifact ████████░░░░░░░░░░░░ 38 %  2.8 / 7.5 GiB  46.9 MiB/s  ETA 1:41
+Downloading artifact ████████░░░░░░░░░░░░ 40 %  3.0 / 7.5 GiB  45.3 MiB/s  ETA 1:40
+Downloading artifact ████████░░░░░░░░░░░░ 42 %  3.1 / 7.5 GiB  42.0 MiB/s  ETA 1:45
+Downloading artifact █████████░░░░░░░░░░░ 45 %  3.4 / 7.5 GiB  38.7 MiB/s  ETA 1:48
+Downloading artifact █████████░░░░░░░░░░░ 47 %  3.5 / 7.5 GiB  36.2 MiB/s  ETA 1:52
+Downloading artifact ██████████░░░░░░░░░░ 48 %  3.6 / 7.5 GiB  34.8 MiB/s  ETA 1:54
+Downloading artifact ███████████░░░░░░░░░ 55 %  4.1 / 7.5 GiB  39.7 MiB/s  ETA 1:27
+Downloading artifact ███████████░░░░░░░░░ 55 %  4.1 / 7.5 GiB  39.3 MiB/s  ETA 1:27
+Downloading artifact ███████████░░░░░░░░░ 57 %  4.3 / 7.5 GiB  37.5 MiB/s  ETA 1:27
+Downloading artifact █████████████░░░░░░░ 67 %  5.0 / 7.5 GiB  43.9 MiB/s  ETA 0:57
+Downloading artifact ███████████████░░░░░ 75 %  5.6 / 7.5 GiB  49.0 MiB/s  ETA 0:39
+Downloading artifact ████████████████░░░░ 82 %  6.1 / 7.5 GiB  49.0 MiB/s  ETA 0:28
+Downloading artifact █████████████████░░░ 85 %  6.4 / 7.5 GiB  51.0 MiB/s  ETA 0:21
+Downloading artifact ██████████████████░░ 89 %  6.6 / 7.5 GiB  50.4 MiB/s  ETA 0:16
+Downloading artifact ██████████████████░░ 89 %  6.7 / 7.5 GiB  49.1 MiB/s  ETA 0:16
+Downloading artifact ███████████████████░ 100 %  7.4 / 7.5 GiB  54.6 MiB/s  ETA 0:00
+Downloading artifact ████████████████████ 100 %  7.5 / 7.5 GiB  54.9 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1517.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 78.6 tok/s
+Prompt: 1517.1 tok/s (± 4.0, 512 tokens)
+Generation: 78.7 tok/s (± 0.1, 128 tokens)
+Saved as bench-e01e9ba3-5f25-48ed-b812-314e068cff99.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF (Q1_0)
+Reuse local artifact Qwen3-Coder-30B-A3B-Instruct-UD-TQ1_0.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1517.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 78.7 tok/s
+Prompt: 1517.1 tok/s (± 3.6, 512 tokens)
+Generation: 78.7 tok/s (± 0.1, 128 tokens)
+Saved as bench-8c8ee1e3-2457-4e15-9149-13566ed5f2dc.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF (Q1_0)
+Reuse local artifact Qwen3-Coder-30B-A3B-Instruct-UD-TQ1_0.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1517.4 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 78.7 tok/s
+Prompt: 1517.3 tok/s (± 3.7, 512 tokens)
+Generation: 78.7 tok/s (± 0.1, 128 tokens)
+Saved as bench-5a93047a-7f36-4fea-82d8-f759917460b6.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (IQ2_XXS)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.0 / 3.0 GiB
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 2 %  0.1 / 3.0 GiB  15.1 MiB/s  ETA 3:17
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 5 %  0.1 / 3.0 GiB  26.9 MiB/s  ETA 1:48
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 8 %  0.2 / 3.0 GiB  45.6 MiB/s  ETA 1:01
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 9 %  0.3 / 3.0 GiB  39.0 MiB/s  ETA 1:11
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 11 %  0.3 / 3.0 GiB  7.7 MiB/s  ETA 5:51
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 13 %  0.4 / 3.0 GiB  8.3 MiB/s  ETA 5:17
+Downloading artifact ████░░░░░░░░░░░░░░░░ 21 %  0.6 / 3.0 GiB  13.6 MiB/s  ETA 2:55
+Downloading artifact ███████░░░░░░░░░░░░░ 33 %  1.0 / 3.0 GiB  19.6 MiB/s  ETA 1:44
+Downloading artifact █████████░░░░░░░░░░░ 46 %  1.4 / 3.0 GiB  27.6 MiB/s  ETA 0:59
+Downloading artifact ████████████░░░░░░░░ 60 %  1.8 / 3.0 GiB  33.3 MiB/s  ETA 0:36
+Downloading artifact ████████████████░░░░ 78 %  2.3 / 3.0 GiB  43.3 MiB/s  ETA 0:15
+Downloading artifact █████████████████░░░ 84 %  2.5 / 3.0 GiB  44.2 MiB/s  ETA 0:11
+Downloading artifact ████████████████████ 100 %  3.0 / 3.0 GiB  52.4 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1840.3 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 59.9 tok/s
+Prompt: 1840.3 tok/s (± 1.1, 512 tokens)
+Generation: 59.9 tok/s (± 0.0, 128 tokens)
+Saved as bench-0f8e07c7-ac49-4768-8c4d-3dc782116829.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (IQ2_XXS)
+Reuse local artifact Qwen3.5-9B-UD-IQ2_XXS.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1840.3 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 59.9 tok/s
+Prompt: 1840.3 tok/s (± 0.3, 512 tokens)
+Generation: 59.9 tok/s (± 0.0, 128 tokens)
+Saved as bench-8970177f-fdbd-40c9-80ea-cd592caeb1c9.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (IQ2_XXS)
+Reuse local artifact Qwen3.5-9B-UD-IQ2_XXS.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1840.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 59.9 tok/s
+Prompt: 1840.1 tok/s (± 0.6, 512 tokens)
+Generation: 59.9 tok/s (± 0.1, 128 tokens)
+Saved as bench-a6be8ee3-e494-4862-9b1f-d0e026a5846b.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.8-27B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.8-27B-GGUF (Q5_K_M)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 0 %  0.0 / 18.5 GiB
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 0 %  0.1 / 18.5 GiB  21.7 MiB/s  ETA 14:30
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 0 %  0.1 / 18.5 GiB  23.0 MiB/s  ETA 13:39
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 18.5 GiB  28.2 MiB/s  ETA 11:07
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 18.5 GiB  29.7 MiB/s  ETA 10:33
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 18.5 GiB  26.2 MiB/s  ETA 11:59
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 18.5 GiB  26.5 MiB/s  ETA 11:50
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.2 / 18.5 GiB  28.3 MiB/s  ETA 11:02
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.2 / 18.5 GiB  28.6 MiB/s  ETA 10:55
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.2 / 18.5 GiB  33.8 MiB/s  ETA 9:14
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.3 / 18.5 GiB  35.0 MiB/s  ETA 8:53
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.3 / 18.5 GiB  32.7 MiB/s  ETA 9:30
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 2 %  0.4 / 18.5 GiB  32.2 MiB/s  ETA 9:34
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 2 %  0.4 / 18.5 GiB  27.0 MiB/s  ETA 11:24
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 3 %  0.6 / 18.5 GiB  34.6 MiB/s  ETA 8:49
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 4 %  0.7 / 18.5 GiB  38.3 MiB/s  ETA 7:55
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 4 %  0.7 / 18.5 GiB  33.1 MiB/s  ETA 9:09
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 4 %  0.8 / 18.5 GiB  32.3 MiB/s  ETA 9:22
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 5 %  0.9 / 18.5 GiB  22.2 MiB/s  ETA 13:31
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 6 %  1.1 / 18.5 GiB  17.3 MiB/s  ETA 17:11
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 9 %  1.6 / 18.5 GiB  26.4 MiB/s  ETA 10:52
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 12 %  2.2 / 18.5 GiB  34.9 MiB/s  ETA 7:58
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 14 %  2.6 / 18.5 GiB  41.6 MiB/s  ETA 6:31
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 17 %  3.1 / 18.5 GiB  48.7 MiB/s  ETA 5:24
+Downloading artifact ████░░░░░░░░░░░░░░░░ 18 %  3.3 / 18.5 GiB  36.5 MiB/s  ETA 7:05
+Downloading artifact ████░░░░░░░░░░░░░░░░ 19 %  3.5 / 18.5 GiB  32.6 MiB/s  ETA 7:50
+Downloading artifact ████░░░░░░░░░░░░░░░░ 22 %  4.0 / 18.5 GiB  37.2 MiB/s  ETA 6:38
+Downloading artifact █████░░░░░░░░░░░░░░░ 24 %  4.5 / 18.5 GiB  41.4 MiB/s  ETA 5:46
+Downloading artifact █████░░░░░░░░░░░░░░░ 27 %  5.0 / 18.5 GiB  45.9 MiB/s  ETA 5:02
+Downloading artifact ██████░░░░░░░░░░░░░░ 29 %  5.4 / 18.5 GiB  49.9 MiB/s  ETA 4:28
+Downloading artifact ██████░░░░░░░░░░░░░░ 31 %  5.7 / 18.5 GiB  41.7 MiB/s  ETA 5:14
+Downloading artifact ██████░░░░░░░░░░░░░░ 31 %  5.7 / 18.5 GiB  40.3 MiB/s  ETA 5:25
+Downloading artifact ██████░░░░░░░░░░░░░░ 31 %  5.8 / 18.5 GiB  39.6 MiB/s  ETA 5:29
+Downloading artifact ██████░░░░░░░░░░░░░░ 32 %  5.9 / 18.5 GiB  40.1 MiB/s  ETA 5:20
+Downloading artifact ███████░░░░░░░░░░░░░ 33 %  6.2 / 18.5 GiB  39.9 MiB/s  ETA 5:16
+Downloading artifact ███████░░░░░░░░░░░░░ 35 %  6.5 / 18.5 GiB  41.3 MiB/s  ETA 4:57
+Downloading artifact ███████░░░░░░░░░░░░░ 37 %  6.8 / 18.5 GiB  42.5 MiB/s  ETA 4:41
+Downloading artifact ████████░░░░░░░░░░░░ 39 %  7.3 / 18.5 GiB  45.1 MiB/s  ETA 4:15
+Downloading artifact ████████░░░░░░░░░░░░ 42 %  7.7 / 18.5 GiB  47.7 MiB/s  ETA 3:52
+Downloading artifact █████████░░░░░░░░░░░ 44 %  8.1 / 18.5 GiB  50.2 MiB/s  ETA 3:32
+Downloading artifact █████████░░░░░░░░░░░ 44 %  8.2 / 18.5 GiB  49.3 MiB/s  ETA 3:34
+Downloading artifact █████████░░░░░░░░░░░ 45 %  8.3 / 18.5 GiB  47.1 MiB/s  ETA 3:42
+Downloading artifact █████████░░░░░░░░░░░ 47 %  8.7 / 18.5 GiB  43.1 MiB/s  ETA 3:53
+Downloading artifact █████████░░░░░░░░░░░ 47 %  8.8 / 18.5 GiB  43.4 MiB/s  ETA 3:50
+Downloading artifact ██████████░░░░░░░░░░ 49 %  9.0 / 18.5 GiB  43.8 MiB/s  ETA 3:42
+Downloading artifact ██████████░░░░░░░░░░ 51 %  9.5 / 18.5 GiB  45.9 MiB/s  ETA 3:21
+Downloading artifact ██████████░░░░░░░░░░ 51 %  9.5 / 18.5 GiB  44.6 MiB/s  ETA 3:26
+Downloading artifact ███████████░░░░░░░░░ 54 %  10.0 / 18.5 GiB  46.0 MiB/s  ETA 3:10
+Downloading artifact ███████████░░░░░░░░░ 57 %  10.5 / 18.5 GiB  48.3 MiB/s  ETA 2:50
+Downloading artifact ████████████░░░░░░░░ 59 %  10.9 / 18.5 GiB  45.9 MiB/s  ETA 2:50
+Downloading artifact ████████████░░░░░░░░ 61 %  11.3 / 18.5 GiB  47.8 MiB/s  ETA 2:33
+Downloading artifact ████████████░░░░░░░░ 62 %  11.4 / 18.5 GiB  47.4 MiB/s  ETA 2:33
+Downloading artifact ████████████░░░░░░░░ 62 %  11.5 / 18.5 GiB  47.0 MiB/s  ETA 2:32
+Downloading artifact █████████████░░░░░░░ 63 %  11.6 / 18.5 GiB  46.4 MiB/s  ETA 2:32
+Downloading artifact █████████████░░░░░░░ 64 %  11.9 / 18.5 GiB  47.5 MiB/s  ETA 2:22
+Downloading artifact █████████████░░░░░░░ 66 %  12.2 / 18.5 GiB  48.3 MiB/s  ETA 2:14
+Downloading artifact ██████████████░░░░░░ 68 %  12.6 / 18.5 GiB  49.5 MiB/s  ETA 2:02
+Downloading artifact ██████████████░░░░░░ 69 %  12.8 / 18.5 GiB  45.5 MiB/s  ETA 2:08
+Downloading artifact ██████████████░░░░░░ 72 %  13.3 / 18.5 GiB  47.3 MiB/s  ETA 1:51
+Downloading artifact ███████████████░░░░░ 75 %  13.8 / 18.5 GiB  48.8 MiB/s  ETA 1:38
+Downloading artifact ███████████████░░░░░ 77 %  14.3 / 18.5 GiB  50.6 MiB/s  ETA 1:25
+Downloading artifact ████████████████░░░░ 79 %  14.7 / 18.5 GiB  51.9 MiB/s  ETA 1:15
+Downloading artifact ████████████████░░░░ 81 %  14.9 / 18.5 GiB  52.4 MiB/s  ETA 1:10
+Downloading artifact ████████████████░░░░ 82 %  15.1 / 18.5 GiB  48.3 MiB/s  ETA 1:12
+Downloading artifact █████████████████░░░ 83 %  15.4 / 18.5 GiB  49.3 MiB/s  ETA 1:03
+Downloading artifact █████████████████░░░ 84 %  15.5 / 18.5 GiB  48.2 MiB/s  ETA 1:03
+Downloading artifact █████████████████░░░ 86 %  15.9 / 18.5 GiB  47.7 MiB/s  ETA 0:56
+Downloading artifact █████████████████░░░ 87 %  16.1 / 18.5 GiB  48.2 MiB/s  ETA 0:50
+Downloading artifact ██████████████████░░ 88 %  16.2 / 18.5 GiB  47.6 MiB/s  ETA 0:49
+Downloading artifact ██████████████████░░ 90 %  16.7 / 18.5 GiB  49.0 MiB/s  ETA 0:38
+Downloading artifact ██████████████████░░ 92 %  17.1 / 18.5 GiB  50.2 MiB/s  ETA 0:28
+Downloading artifact ███████████████████░ 93 %  17.3 / 18.5 GiB  50.7 MiB/s  ETA 0:24
+Downloading artifact ███████████████████░ 94 %  17.4 / 18.5 GiB  50.4 MiB/s  ETA 0:22
+Downloading artifact ███████████████████░ 97 %  17.9 / 18.5 GiB  51.7 MiB/s  ETA 0:12
+Downloading artifact ████████████████████ 100 %  18.5 / 18.5 GiB  53.5 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 612.7 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 16.0 tok/s
+Prompt: 612.7 tok/s (± 12.7, 512 tokens)
+Generation: 16.0 tok/s (± 0.0, 128 tokens)
+Saved as bench-92502951-62e2-4fa6-9598-6e703a14ad9c.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.8-27B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.8-27B-GGUF (Q5_K_M)
+Reuse local artifact Qwen3.8-27B-UD-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 609.4 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 15.9 tok/s
+Prompt: 609.4 tok/s (± 13.8, 512 tokens)
+Generation: 15.9 tok/s (± 0.1, 128 tokens)
+Saved as bench-a25f5c33-bcc4-4d61-b59a-eaccca363e89.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.8-27B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.8-27B-GGUF (Q5_K_M)
+Reuse local artifact Qwen3.8-27B-UD-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 605.9 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 15.9 tok/s
+Prompt: 605.9 tok/s (± 14.8, 512 tokens)
+Generation: 15.9 tok/s (± 0.0, 128 tokens)
+Saved as bench-59149487-749a-4e98-b8c2-12e594dffeaf.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q5_K_M)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 0 %  0.0 / 6.2 GiB
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 6.2 GiB  14.9 MiB/s  ETA 6:57
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 3 %  0.2 / 6.2 GiB  6.2 MiB/s  ETA 16:34
+Downloading artifact ██░░░░░░░░░░░░░░░░░░ 11 %  0.7 / 6.2 GiB  18.7 MiB/s  ETA 5:02
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 13 %  0.8 / 6.2 GiB  19.8 MiB/s  ETA 4:37
+Downloading artifact ████░░░░░░░░░░░░░░░░ 20 %  1.3 / 6.2 GiB  30.2 MiB/s  ETA 2:47
+Downloading artifact █████░░░░░░░░░░░░░░░ 26 %  1.6 / 6.2 GiB  29.7 MiB/s  ETA 2:38
+Downloading artifact ██████░░░░░░░░░░░░░░ 31 %  1.9 / 6.2 GiB  36.3 MiB/s  ETA 1:59
+Downloading artifact ████████░░░░░░░░░░░░ 38 %  2.4 / 6.2 GiB  44.2 MiB/s  ETA 1:28
+Downloading artifact ████████░░░░░░░░░░░░ 41 %  2.6 / 6.2 GiB  32.3 MiB/s  ETA 1:54
+Downloading artifact █████████░░░░░░░░░░░ 46 %  2.9 / 6.2 GiB  36.1 MiB/s  ETA 1:33
+Downloading artifact ██████████░░░░░░░░░░ 50 %  3.1 / 6.2 GiB  36.5 MiB/s  ETA 1:27
+Downloading artifact ███████████░░░░░░░░░ 57 %  3.5 / 6.2 GiB  41.5 MiB/s  ETA 1:06
+Downloading artifact █████████████░░░░░░░ 63 %  3.9 / 6.2 GiB  45.8 MiB/s  ETA 0:51
+Downloading artifact ██████████████░░░░░░ 70 %  4.3 / 6.2 GiB  50.8 MiB/s  ETA 0:37
+Downloading artifact ███████████████░░░░░ 75 %  4.6 / 6.2 GiB  54.3 MiB/s  ETA 0:29
+Downloading artifact ███████████████░░░░░ 77 %  4.7 / 6.2 GiB  52.5 MiB/s  ETA 0:28
+Downloading artifact ████████████████░░░░ 78 %  4.8 / 6.2 GiB  44.5 MiB/s  ETA 0:31
+Downloading artifact █████████████████░░░ 85 %  5.2 / 6.2 GiB  48.4 MiB/s  ETA 0:19
+Downloading artifact ██████████████████░░ 92 %  5.7 / 6.2 GiB  52.4 MiB/s  ETA 0:09
+Downloading artifact ████████████████████ 100 %  6.2 / 6.2 GiB  56.7 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1877.8 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 50.6 tok/s
+Prompt: 1877.8 tok/s (± 0.8, 512 tokens)
+Generation: 50.6 tok/s (± 0.0, 128 tokens)
+Saved as bench-f61f6269-57a9-468e-ae31-b748bf08739f.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q5_K_M)
+Reuse local artifact Ornith-1.5-9B-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1879.0 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 50.6 tok/s
+Prompt: 1879.0 tok/s (± 0.8, 512 tokens)
+Generation: 50.6 tok/s (± 0.0, 128 tokens)
+Saved as bench-d0af73cf-d6ad-4267-9bd3-70980e954fd8.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting ornith-ai/Ornith-1.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for ornith-ai/Ornith-1.5-9B-GGUF (Q5_K_M)
+Reuse local artifact Ornith-1.5-9B-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1879.7 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 50.6 tok/s
+Prompt: 1879.7 tok/s (± 0.9, 512 tokens)
+Generation: 50.6 tok/s (± 0.0, 128 tokens)
+Saved as bench-9d9708e9-ee2d-4966-af30-3a79b95250fd.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q5_K_M)
+Downloading artifact
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 0 %  0.0 / 6.1 GiB
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 1 %  0.1 / 6.1 GiB  11.0 MiB/s  ETA 9:22
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 2 %  0.1 / 6.1 GiB  2.1 MiB/s  ETA 47:51
+Downloading artifact ░░░░░░░░░░░░░░░░░░░░ 2 %  0.1 / 6.1 GiB  2.6 MiB/s  ETA 39:21
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 3 %  0.2 / 6.1 GiB  3.7 MiB/s  ETA 27:16
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 4 %  0.3 / 6.1 GiB  4.7 MiB/s  ETA 21:07
+Downloading artifact █░░░░░░░░░░░░░░░░░░░ 5 %  0.3 / 6.1 GiB  5.7 MiB/s  ETA 17:31
+Downloading artifact ███░░░░░░░░░░░░░░░░░ 13 %  0.8 / 6.1 GiB  14.4 MiB/s  ETA 6:18
+Downloading artifact ████░░░░░░░░░░░░░░░░ 20 %  1.2 / 6.1 GiB  22.4 MiB/s  ETA 3:43
+Downloading artifact █████░░░░░░░░░░░░░░░ 27 %  1.6 / 6.1 GiB  30.0 MiB/s  ETA 2:32
+Downloading artifact ███████░░░░░░░░░░░░░ 35 %  2.1 / 6.1 GiB  38.8 MiB/s  ETA 1:45
+Downloading artifact ████████░░░░░░░░░░░░ 42 %  2.6 / 6.1 GiB  46.7 MiB/s  ETA 1:17
+Downloading artifact █████████░░░░░░░░░░░ 43 %  2.7 / 6.1 GiB  46.3 MiB/s  ETA 1:16
+Downloading artifact █████████░░░░░░░░░░░ 45 %  2.8 / 6.1 GiB  29.6 MiB/s  ETA 1:55
+Downloading artifact ███████████░░░░░░░░░ 53 %  3.2 / 6.1 GiB  34.5 MiB/s  ETA 1:25
+Downloading artifact ███████████░░░░░░░░░ 54 %  3.3 / 6.1 GiB  32.6 MiB/s  ETA 1:28
+Downloading artifact █████████████░░░░░░░ 63 %  3.9 / 6.1 GiB  38.0 MiB/s  ETA 1:00
+Downloading artifact ██████████████░░░░░░ 72 %  4.4 / 6.1 GiB  43.0 MiB/s  ETA 0:41
+Downloading artifact ███████████████░░░░░ 77 %  4.7 / 6.1 GiB  43.1 MiB/s  ETA 0:33
+Downloading artifact ████████████████░░░░ 82 %  5.0 / 6.1 GiB  45.3 MiB/s  ETA 0:24
+Downloading artifact █████████████████░░░ 86 %  5.3 / 6.1 GiB  45.0 MiB/s  ETA 0:19
+Downloading artifact ███████████████████░ 95 %  5.8 / 6.1 GiB  49.6 MiB/s  ETA 0:06
+Downloading artifact ███████████████████░ 96 %  5.9 / 6.1 GiB  50.2 MiB/s  ETA 0:04
+Downloading artifact ████████████████████ 100 %  6.1 / 6.1 GiB  52.0 MiB/s
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1871.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 49.4 tok/s
+Prompt: 1871.1 tok/s (± 2.0, 512 tokens)
+Generation: 49.4 tok/s (± 0.0, 128 tokens)
+Saved as bench-bc73b839-9269-4ae8-a7d9-29b7efcf6393.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q5_K_M)
+Reuse local artifact Qwen3.5-9B-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1868.1 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 49.4 tok/s
+Prompt: 1868.1 tok/s (± 7.1, 512 tokens)
+Generation: 49.4 tok/s (± 0.0, 128 tokens)
+Saved as bench-5b865ff1-5877-473d-81bd-9089cdc90d9a.
+Planning how to run it on this PC
+Scanning hardware
+Inspecting unsloth/Qwen3.5-9B-GGUF
+Estimating selected execution path
+Resolve artifact for unsloth/Qwen3.5-9B-GGUF (Q5_K_M)
+Reuse local artifact Qwen3.5-9B-Q5_K_M.gguf
+Verifying artifact
+Model ready
+Selecting compute backend
+Checking runtime readiness
+Preparing selected GGUF
+Fully verifying selected GGUF
+Running llama_bench_v2 (pp512 / tg128, 5 repetitions)
+Test 1 of 2: loading the model
+Reading the prompt: warm-up run (not counted)
+Reading the prompt: run 1 of 5
+Reading the prompt: run 2 of 5
+Reading the prompt: run 3 of 5
+Reading the prompt: run 4 of 5
+Reading the prompt: run 5 of 5
+Reading the prompt: 1872.6 tok/s
+Test 2 of 2: loading the model
+Writing: warm-up run (not counted)
+Writing: run 1 of 5
+Writing: run 2 of 5
+Writing: run 3 of 5
+Writing: run 4 of 5
+Writing: run 5 of 5
+Writing: 49.4 tok/s
+Prompt: 1872.6 tok/s (± 0.8, 512 tokens)
+Generation: 49.4 tok/s (± 0.0, 128 tokens)
+Saved as bench-9a7e5415-f9fd-46e8-bff4-d402ef66b8c0.

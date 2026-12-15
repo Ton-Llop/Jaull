@@ -1,0 +1,27 @@
+﻿10:25:08 dades de Jaull: 278 fitxers abans de la prova
+10:26:47 llista abans speed feta
+10:27:00 llista abans balanced feta
+10:27:00 plans a mesurar: Qwen/Qwen2.5-Coder-7B-Instruct-GGUF Q2_K; unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q1_0; unsloth/Qwen3.5-9B-GGUF IQ2_XXS; unsloth/Qwen3.8-27B-GGUF Q5_K_M; ornith-ai/Ornith-1.5-9B-GGUF Q5_K_M; unsloth/Qwen3.5-9B-GGUF Q5_K_M
+10:27:00 benchmark Qwen/Qwen2.5-Coder-7B-Instruct-GGUF Q2_K (1/3)
+10:28:41 benchmark Qwen/Qwen2.5-Coder-7B-Instruct-GGUF Q2_K (2/3)
+10:29:04 benchmark Qwen/Qwen2.5-Coder-7B-Instruct-GGUF Q2_K (3/3)
+10:29:28 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q1_0 (1/3)
+10:32:40 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q1_0 (2/3)
+10:33:16 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q1_0 (3/3)
+10:33:52 benchmark unsloth/Qwen3.5-9B-GGUF IQ2_XXS (1/3)
+10:35:24 benchmark unsloth/Qwen3.5-9B-GGUF IQ2_XXS (2/3)
+10:35:51 benchmark unsloth/Qwen3.5-9B-GGUF IQ2_XXS (3/3)
+10:36:18 benchmark unsloth/Qwen3.8-27B-GGUF Q5_K_M (1/3)
+10:44:14 benchmark unsloth/Qwen3.8-27B-GGUF Q5_K_M (2/3)
+10:45:54 benchmark unsloth/Qwen3.8-27B-GGUF Q5_K_M (3/3)
+10:47:34 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q5_K_M (1/3)
+10:50:18 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q5_K_M (2/3)
+10:50:56 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q5_K_M (3/3)
+10:51:32 benchmark unsloth/Qwen3.5-9B-GGUF Q5_K_M (1/3)
+10:54:16 benchmark unsloth/Qwen3.5-9B-GGUF Q5_K_M (2/3)
+10:54:53 benchmark unsloth/Qwen3.5-9B-GGUF Q5_K_M (3/3)
+10:55:56 llista despres speed feta
+10:56:08 llista despres balanced feta
+10:56:11 fitxers creats per la prova i esborrats: 138 (6 models)
+10:56:12 dades de Jaull restaurades: 277 fitxers, 0 diferents de l'inici
+10:56:20 còpia de Jaull de la prova esborrada. Resultats a C:\Users\sarudpol\jaull-bucle-resultats\bucle-20261215\B60

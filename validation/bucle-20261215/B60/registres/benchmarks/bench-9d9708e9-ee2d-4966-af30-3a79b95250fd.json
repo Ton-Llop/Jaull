@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "benchmark": {
+    "schema_version": 1,
+    "identity": {
+      "benchmark_id": "bench-9d9708e9-ee2d-4966-af30-3a79b95250fd",
+      "created_at": "2026-12-15T09:51:32.067126Z"
+    },
+    "environment": {
+      "jaull_version": "0.1.0",
+      "python_version": "3.14.9",
+      "python_implementation": "CPython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "git_commit": "837272563f85cd8518f6b5ef27bd98ddcc871977"
+    },
+    "hardware": {
+      "os": "Windows 11",
+      "os_version": "10.0.26300",
+      "arch": "AMD64",
+      "cpu": {
+        "model": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "physical_cores": 8,
+        "logical_cores": 16
+      },
+      "memory": {
+        "total_bytes": 29949829120,
+        "available_bytes": 19890774016
+      },
+      "storage": [
+        {
+          "mountpoint": "C:\\",
+          "total_bytes": 999150317568,
+          "available_bytes": 333416321024
+        },
+        {
+          "mountpoint": "D:\\",
+          "total_bytes": 1000186310656,
+          "available_bytes": 232752771072
+        },
+        {
+          "mountpoint": "G:\\",
+          "total_bytes": 1023141736448,
+          "available_bytes": 43091591168
+        }
+      ],
+      "gpus": [],
+      "accelerators": [
+        {
+          "name": "AMD Radeon(TM) Graphics",
+          "vendor": "amd",
+          "type": "integrated",
+          "vendor_id": "0x1002",
+          "device_id": "0x1638",
+          "pci_bus_id": null,
+          "uuid": null,
+          "dedicated_memory_bytes": null,
+          "available_memory_bytes": null,
+          "shared_memory": true,
+          "detection_sources": [
+            "vulkaninfo",
+            "windows-wmi"
+          ],
+          "backends": [
+            {
+              "backend": "cuda",
+              "availability": "unavailable",
+              "reason": "vendor_not_supported",
+              "source": "vulkaninfo",
+              "detail": "cuda backend does not apply to this amd device.",
+              "api_version": null,
+              "device_name": null,
+              "driver_name": null,
+              "driver_version": null,
+              "software_renderer": false
+            },
+            {
+              "backend": "vulkan",
+              "availability": "available",
+              "reason": "probe_available",
+              "source": "vulkaninfo",
+              "detail": "Vulkan device exposed by vulkaninfo.",
+              "api_version": "1.3.217",
+              "device_name": "AMD Radeon(TM) Graphics",
+              "driver_name": "AMD proprietary driver",
+              "driver_version": "22.20.27.09",
+              "software_renderer": false
+            },
+            {
+              "backend": "hip",
+              "availability": "unknown",
+              "reason": "not_checked",
+              "source": "vulkaninfo",
+              "detail": "hip backend was not checked for this amd device.",
+              "api_version": null,
+              "device_name": null,
+              "driver_name": null,
+              "driver_version": null,
+              "software_renderer": false
+            }
+          ]
+        },
+        {
+          "name": "Intel(R) Arc(TM) Pro B60 Graphics",
+          "vendor": "intel",
+          "type": "dedicated",
+          "vendor_id": "0x8086",
+          "device_id": "0xe211",
+          "pci_bus_id": null,
+          "uuid": null,
+          "dedicated_memory_bytes": 25566380032,
+          "available_memory_bytes": 24761008128,
+          "shared_memory": false,
+          "detection_sources": [
+            "vulkaninfo",
+            "vulkan-memory-heap",
+            "vulkan-memory-budget",
+            "windows-wmi"
+          ],
+          "backends": [
+            {
+              "backend": "cuda",
+              "availability": "unavailable",
+              "reason": "vendor_not_supported",
+              "source": "vulkaninfo",
+              "detail": "cuda backend does not apply to this intel device.",
+              "api_version": null,
+              "device_name": null,
+              "driver_name": null,
+              "driver_version": null,
+              "software_renderer": false
+            },
+            {
+              "backend": "vulkan",
+              "availability": "available",
+              "reason": "probe_available",
+              "source": "vulkaninfo",
+              "detail": "Vulkan device exposed by vulkaninfo.",
+              "api_version": "1.4.356",
+              "device_name": "Intel(R) Arc(TM) Pro B60 Graphics",
+              "driver_name": "Intel Corporation",
+              "driver_version": "101.8976",
+              "software_renderer": false
+            },
+            {
+              "backend": "hip",
+              "availability": "unavailable",
+              "reason": "vendor_not_supported",
+              "source": "vulkaninfo",
+              "detail": "hip backend does not apply to this intel device.",
+              "api_version": null,
+              "device_name": null,
+              "driver_name": null,
+              "driver_version": null,
+              "software_renderer": false
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Vulkan memory budget (VK_EXT_memory_budget) is an OS/driver estimate of how much this process may allocate and can depend on system load; it is not a free-VRAM measurement, and Jaull applies its own reserve and margin on top of it."
+      ]
+    },
+    "artifact": {
+      "repo_id": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+      "filename": "Ornith-1.5-9B-Q5_K_M.gguf",
+      "format": "gguf",
+      "quantization": "Q5_K_M",
+      "size_bytes": 6642544576,
+      "local_path": "C:\\Users\\sarudpol\\AppData\\Local\\jaull\\models\\ornith-ai\\Ornith-1.5-9B-GGUF\\Ornith-1.5-9B-Q5_K_M.gguf",
+      "sha256": "e4d9634a3b6546a5c00a8680568fe1125f6c98c704ee51ae52ba07650fb4247d",
+      "is_downloaded": true,
+      "is_verified": true,
+      "outdated": null
+    },
+    "runtime": {
+      "runtime": "llama.cpp",
+      "command_preview": "llama-server --model Ornith-1.5-9B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 731 --device Vulkan1",
+      "python_snippet": null,
+      "flags": [
+        {
+          "name": "--model",
+          "value": "Ornith-1.5-9B-GGUF.Q5_K_M.gguf",
+          "source": "user_input",
+          "explanation": "Path to the .gguf file. Download it first with `huggingface-cli download` and pass the resulting local path."
+        },
+        {
+          "name": "--ctx-size",
+          "value": "4096",
+          "source": "estimate",
+          "explanation": "Context length used for the memory estimate."
+        },
+        {
+          "name": "--n-gpu-layers",
+          "value": "-1",
+          "source": "user_input",
+          "explanation": "GPU layer count set explicitly on the command line."
+        },
+        {
+          "name": "--fit-target",
+          "value": "731",
+          "source": "policy",
+          "explanation": "VRAM llama.cpp leaves free when it fits all layers: the estimate's reserve (D134) instead of llama.cpp's default 1024 MiB."
+        },
+        {
+          "name": "--device",
+          "value": "Vulkan1",
+          "source": "user_input",
+          "explanation": "Runtime device selected by the confirmed llama.cpp capability probe (vulkan)."
+        }
+      ],
+      "reasons": [
+        "Model fits in VRAM (comfortable); using --n-gpu-layers -1 (all).",
+        "Prompt-token batching uses the llama.cpp runtime default. The estimate's sequence batch size is not a --batch-size token limit."
+      ],
+      "warnings": [],
+      "confidence": "high",
+      "alternatives": []
+    },
+    "requested_backend": "vulkan",
+    "requested_device": "Vulkan1",
+    "gpu_layers": {
+      "count": null,
+      "full_offload": true
+    },
+    "request": {
+      "artifact": {
+        "repo_id": "ornith-ai/Ornith-1.5-9B-GGUF",
+        "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+        "filename": "Ornith-1.5-9B-Q5_K_M.gguf",
+        "format": "gguf",
+        "quantization": "Q5_K_M",
+        "size_bytes": 6642544576,
+        "local_path": "C:\\Users\\sarudpol\\AppData\\Local\\jaull\\models\\ornith-ai\\Ornith-1.5-9B-GGUF\\Ornith-1.5-9B-Q5_K_M.gguf",
+        "sha256": "e4d9634a3b6546a5c00a8680568fe1125f6c98c704ee51ae52ba07650fb4247d",
+        "is_downloaded": true,
+        "is_verified": true,
+        "outdated": null
+      },
+      "runtime": {
+        "runtime": "llama.cpp",
+        "command_preview": "llama-server --model Ornith-1.5-9B-GGUF.Q5_K_M.gguf --ctx-size 4096 --n-gpu-layers -1 --fit-target 731 --device Vulkan1",
+        "python_snippet": null,
+        "flags": [
+          {
+            "name": "--model",
+            "value": "Ornith-1.5-9B-GGUF.Q5_K_M.gguf",
+            "source": "user_input",
+            "explanation": "Path to the .gguf file. Download it first with `huggingface-cli download` and pass the resulting local path."
+          },
+          {
+            "name": "--ctx-size",
+            "value": "4096",
+            "source": "estimate",
+            "explanation": "Context length used for the memory estimate."
+          },
+          {
+            "name": "--n-gpu-layers",
+            "value": "-1",
+            "source": "user_input",
+            "explanation": "GPU layer count set explicitly on the command line."
+          },
+          {
+            "name": "--fit-target",
+            "value": "731",
+            "source": "policy",
+            "explanation": "VRAM llama.cpp leaves free when it fits all layers: the estimate's reserve (D134) instead of llama.cpp's default 1024 MiB."
+          },
+          {
+            "name": "--device",
+            "value": "Vulkan1",
+            "source": "user_input",
+            "explanation": "Runtime device selected by the confirmed llama.cpp capability probe (vulkan)."
+          }
+        ],
+        "reasons": [
+          "Model fits in VRAM (comfortable); using --n-gpu-layers -1 (all).",
+          "Prompt-token batching uses the llama.cpp runtime default. The estimate's sequence batch size is not a --batch-size token limit."
+        ],
+        "warnings": [],
+        "confidence": "high",
+        "alternatives": []
+      },
+      "backend": "vulkan",
+      "device": "Vulkan1",
+      "gpu_layers": {
+        "count": null,
+        "full_offload": true
+      },
+      "context_length": null,
+      "prefill_sizes": [
+        512
+      ],
+      "generation_sizes": [
+        128
+      ],
+      "repetitions": 5,
+      "timeout_seconds": 900.0,
+      "notes": []
+    },
+    "observation": {
+      "success": true,
+      "measurements": [
+        {
+          "kind": "prefill",
+          "tokens": 512,
+          "mean_tokens_per_second": 1879.71,
+          "stddev_tokens_per_second": 0.95,
+          "mean_duration_seconds": null,
+          "stddev_duration_seconds": null,
+          "repetitions": 5,
+          "source_label": "pp512",
+          "raw_backend": "Vulkan",
+          "raw_device": "Vulkan1",
+          "raw_ngl": "-1"
+        },
+        {
+          "kind": "generation",
+          "tokens": 128,
+          "mean_tokens_per_second": 50.6,
+          "stddev_tokens_per_second": 0.03,
+          "mean_duration_seconds": null,
+          "stddev_duration_seconds": null,
+          "repetitions": 5,
+          "source_label": "tg128",
+          "raw_backend": "Vulkan",
+          "raw_device": "Vulkan1",
+          "raw_ngl": "-1"
+        }
+      ],
+      "repetitions": 5,
+      "duration_seconds": 18.932083800027613,
+      "protocol": {
+        "build_commit": "d854d98ba",
+        "build_number": 11889,
+        "n_threads": 8,
+        "n_batch": 512,
+        "n_ubatch": 512,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "flash_attn": "off",
+        "load_mode": "mmap",
+        "warmup": "ran",
+        "thread_policy": "physical_cores"
+      },
+      "methodology": "llama_bench_v2",
+      "model_load_seconds": null,
+      "warmup_seconds": null,
+      "time_to_first_token_seconds": null,
+      "time_to_first_token_stddev_seconds": null,
+      "generation_latency_seconds": null,
+      "generation_latency_stddev_seconds": null,
+      "peak_ram_bytes": 5996617728,
+      "peak_vram_bytes": null,
+      "min_available_ram_bytes": 13848125440,
+      "system_swap_in_bytes": null,
+      "system_swap_out_bytes": null,
+      "command": [
+        "C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\sarudpol\\AppData\\Local\\jaull\\models\\ornith-ai\\Ornith-1.5-9B-GGUF\\Ornith-1.5-9B-Q5_K_M.gguf",
+        "-dev",
+        "Vulkan1",
+        "-ngl",
+        "-1",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-fa",
+        "off",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-lm",
+        "mmap",
+        "-t",
+        "8",
+        "-oe",
+        "jsonl",
+        "--progress"
+      ],
+      "exit_code": 0,
+      "failure_reason": null,
+      "message": null,
+      "raw_stdout": "| model                          |       size |     params | backend    | ngl | n_batch |  fa | dev          |         lm |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --: | ------------ | ---------: | --------------: | -------------------: |\n| qwen35 9B Q5_K - Medium        |   6.18 GiB |     9.20 B | Vulkan     |  -1 |     512 |   0 | Vulkan1      |       mmap |           pp512 |       1879.71 ± 0.95 |\n| qwen35 9B Q5_K - Medium        |   6.18 GiB |     9.20 B | Vulkan     |  -1 |     512 |   0 | Vulkan1      |       mmap |           tg128 |         50.60 ± 0.03 |\n\nbuild: d854d98ba (11889)\n",
+      "raw_stderr": "load_backend: loaded RPC backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-rpc.dll\nggml_vulkan: Found 2 Vulkan devices:\nggml_vulkan: 0 = AMD Radeon(TM) Graphics (AMD proprietary driver) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none\nggml_vulkan: 1 = Intel(R) Arc(TM) Pro B60 Graphics (Intel Corporation) | uma: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat\nload_backend: loaded Vulkan backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-vulkan.dll\nload_backend: loaded CPU backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-cpu-haswell.dll\nllama-bench: benchmark 1/2: starting\nllama-bench: benchmark 1/2: warmup prompt run\nllama-bench: benchmark 1/2: prompt run 1/5\nllama-bench: benchmark 1/2: prompt run 2/5\nllama-bench: benchmark 1/2: prompt run 3/5\nllama-bench: benchmark 1/2: prompt run 4/5\nllama-bench: benchmark 1/2: prompt run 5/5\n{\"build_commit\": \"d854d98ba\", \"build_number\": 11889, \"cpu_info\": \"AMD Ryzen 7 5700G with Radeon Graphics         \", \"gpu_info\": \"AMD Radeon(TM) Graphics, Intel(R) Arc(TM) Pro B60 Graphics\", \"backends\": \"Vulkan\", \"model_filename\": \"C:\\\\Users\\\\sarudpol\\\\AppData\\\\Local\\\\jaull\\\\models\\\\ornith-ai\\\\Ornith-1.5-9B-GGUF\\\\Ornith-1.5-9B-Q5_K_M.gguf\", \"model_type\": \"qwen35 9B Q5_K - Medium\", \"model_size\": 6631575552, \"model_n_params\": 9197093888, \"n_batch\": 512, \"n_ubatch\": 512, \"n_threads\": 8, \"cpu_mask\": \"0x0\", \"cpu_strict\": false, \"poll\": 50, \"type_k\": \"f16\", \"type_v\": \"f16\", \"n_gpu_layers\": -1, \"n_cpu_moe\": 0, \"split_mode\": \"layer\", \"main_gpu\": 0, \"no_kv_offload\": false, \"flash_attn\": 0, \"devices\": \"Vulkan1\", \"tensor_split\": \"0.00\", \"tensor_buft_overrides\": \"none\", \"load_mode\": \"mmap\", \"lazy_mode\": \"auto\", \"embeddings\": false, \"no_op_offload\": 0, \"no_host\": false, \"repack\": true, \"fit_target\": 0, \"fit_min_ctx\": 0, \"n_prompt\": 512, \"n_gen\": 0, \"n_depth\": 0, \"test_time\": \"2026-12-15T09:51:16Z\", \"avg_ns\": 272382760, \"stddev_ns\": 138142, \"avg_ts\": 1879.708192, \"stddev_ts\": 0.952864, \"samples_ns\": [ 272416900, 272611000, 272304400, 272289700, 272291800 ],\"samples_ts\": [ 1879.47, 1878.13, 1880.25, 1880.35, 1880.34 ]}\nllama-bench: benchmark 2/2: starting\nllama-bench: benchmark 2/2: warmup generation run\nllama-bench: benchmark 2/2: generation run 1/5\nllama-bench: benchmark 2/2: generation run 2/5\nllama-bench: benchmark 2/2: generation run 3/5\nllama-bench: benchmark 2/2: generation run 4/5\nllama-bench: benchmark 2/2: generation run 5/5\n{\"build_commit\": \"d854d98ba\", \"build_number\": 11889, \"cpu_info\": \"AMD Ryzen 7 5700G with Radeon Graphics         \", \"gpu_info\": \"AMD Radeon(TM) Graphics, Intel(R) Arc(TM) Pro B60 Graphics\", \"backends\": \"Vulkan\", \"model_filename\": \"C:\\\\Users\\\\sarudpol\\\\AppData\\\\Local\\\\jaull\\\\models\\\\ornith-ai\\\\Ornith-1.5-9B-GGUF\\\\Ornith-1.5-9B-Q5_K_M.gguf\", \"model_type\": \"qwen35 9B Q5_K - Medium\", \"model_size\": 6631575552, \"model_n_params\": 9197093888, \"n_batch\": 512, \"n_ubatch\": 512, \"n_threads\": 8, \"cpu_mask\": \"0x0\", \"cpu_strict\": false, \"poll\": 50, \"type_k\": \"f16\", \"type_v\": \"f16\", \"n_gpu_layers\": -1, \"n_cpu_moe\": 0, \"split_mode\": \"layer\", \"main_gpu\": 0, \"no_kv_offload\": false, \"flash_attn\": 0, \"devices\": \"Vulkan1\", \"tensor_split\": \"0.00\", \"tensor_buft_overrides\": \"none\", \"load_mode\": \"mmap\", \"lazy_mode\": \"auto\", \"embeddings\": false, \"no_op_offload\": 0, \"no_host\": false, \"repack\": true, \"fit_target\": 0, \"fit_min_ctx\": 0, \"n_prompt\": 0, \"n_gen\": 128, \"n_depth\": 0, \"test_time\": \"2026-12-15T09:51:18Z\", \"avg_ns\": 2529422520, \"stddev_ns\": 1301441, \"avg_ts\": 50.604447, \"stddev_ts\": 0.026040, \"samples_ns\": [ 2530935200, 2530032300, 2528425700, 2529975000, 2527744400 ],\"samples_ts\": [ 50.5742, 50.5922, 50.6244, 50.5934, 50.638 ]}\n"
+    },
+    "llama_bench_capability": {
+      "binary_path": "C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\llama-bench.exe",
+      "binary_status": "available",
+      "version_text": "load_backend: loaded RPC backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-rpc.dll\nggml_vulkan: Found 2 Vulkan devices:\nggml_vulkan: 0 = AMD Radeon(TM) Graphics (AMD proprietary driver) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none\nggml_vulkan: 1 = Intel(R) Arc(TM) Pro B60 Graphics (Intel Corporation) | uma: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat\nload_backend: loaded Vulkan backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-vulkan.dll\nload_backend: loaded CPU backend from C:\\Users\\sarudpol\\AppData\\Local\\jaull\\runtimes\\llama.cpp\\b11889-windows-x86_64-vulkan\\ggml-cpu-haswell.dll\nversion: 0.7.0-dev (build 11889, commit d854d98ba)\nbuilt with Clang 20.1.8 for Windows x86_64",
+      "probe_source": "llama-bench --version",
+      "message": null
+    },
+    "runtime_capability": null,
+    "notes": []
+  }
+}

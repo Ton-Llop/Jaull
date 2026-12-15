@@ -1,0 +1,164 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Tess-4.5-27B-Q4_K_M.gguf",
+              "sha256": "7a3157e2d4ab96a2abcee99a986bea11cfe282b58815ec676c5abe7e6a92d8dc",
+              "size_bytes": 16547399904
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_M",
+          "total_bytes": 16547399904
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Tess-4.5-27B-Q6_K.gguf",
+              "sha256": "515a2a0339bbb6fa9083cf347755c1a08acb735a43ec1e20f6c361da9491f43b",
+              "size_bytes": 22082529504
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K",
+          "total_bytes": 22082529504
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Tess-4.5-27B-Q8_0.gguf",
+              "sha256": "5e97564e427b8672c7e69e119534600b29cb1c1677381cd355be3d140c8aae7a",
+              "size_bytes": 28595763424
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_0",
+          "total_bytes": 28595763424
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 1891
+      },
+      {
+        "lfs": false,
+        "path": "LICENSE",
+        "sha256": null,
+        "size_bytes": 11544
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 3358
+      },
+      {
+        "lfs": true,
+        "path": "Tess-4.5-27B-Q4_K_M.gguf",
+        "sha256": "7a3157e2d4ab96a2abcee99a986bea11cfe282b58815ec676c5abe7e6a92d8dc",
+        "size_bytes": 16547399904
+      },
+      {
+        "lfs": true,
+        "path": "Tess-4.5-27B-Q6_K.gguf",
+        "sha256": "515a2a0339bbb6fa9083cf347755c1a08acb735a43ec1e20f6c361da9491f43b",
+        "size_bytes": 22082529504
+      },
+      {
+        "lfs": true,
+        "path": "Tess-4.5-27B-Q8_0.gguf",
+        "sha256": "5e97564e427b8672c7e69e119534600b29cb1c1677381cd355be3d140c8aae7a",
+        "size_bytes": 28595763424
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-Tess-4.5-27B-F16.gguf",
+        "sha256": "ae93dc35b2bf3a7730fa518db6f1e8d7c624363643f61d85eef8655b671257bb",
+        "size_bytes": 927606816
+      },
+      {
+        "lfs": true,
+        "path": "mtp-Tess-4.5-27B-Q4_K_M.gguf",
+        "sha256": "c10495dc535704ca4c108e324418c5be7e740d32ca72c88155ce7173d3538d29",
+        "size_bytes": 2032384160
+      },
+      {
+        "lfs": true,
+        "path": "mtp-Tess-4.5-27B-Q8_0.gguf",
+        "sha256": "7525b7b83c95822e1b9bcc20477e80adc1e33629074d552d9f2e1f5c63bf5ad9",
+        "size_bytes": 3164006560
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "Tess-4.5-27B-Q4_K_M.gguf",
+      "Tess-4.5-27B-Q6_K.gguf",
+      "Tess-4.5-27B-Q8_0.gguf",
+      "mmproj-Tess-4.5-27B-F16.gguf",
+      "mtp-Tess-4.5-27B-Q4_K_M.gguf",
+      "mtp-Tess-4.5-27B-Q8_0.gguf"
+    ],
+    "repo": {
+      "author": "migtissera",
+      "downloads": 1896132,
+      "gated": false,
+      "last_modified": "2026-11-08T04:31:25Z",
+      "library_name": "gguf",
+      "license": "apache-2.0",
+      "likes": 76,
+      "pipeline_tag": "image-text-to-text",
+      "private": false,
+      "repo_id": "migtissera/Tess-4.5-27B-GGUF",
+      "tags": [
+        "gguf",
+        "tess",
+        "llama.cpp",
+        "agentic",
+        "coding",
+        "reasoning",
+        "mtp",
+        "image-text-to-text",
+        "en",
+        "base_model:migtissera/Tess-4.5-27B",
+        "base_model:quantized:migtissera/Tess-4.5-27B",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us",
+        "conversational"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 73349707161,
+    "warnings": [
+      "Repository contains 3 GGUF artifact representations (Q4_K_M, Q6_K, Q8_0); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "migtissera/Tess-4.5-27B-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:35.214889+00:00",
+  "repo_id": "migtissera/Tess-4.5-27B-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

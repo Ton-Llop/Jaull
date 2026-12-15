@@ -1,0 +1,594 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "BF16/gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+              "sha256": "56fb42adfb78ab308cd81675bc0f6ce4d4f3d9cccfbff4e9b053713eed976374",
+              "size_bytes": 49923215552
+            },
+            {
+              "lfs": true,
+              "path": "BF16/gemma-4-26B-A4B-it-BF16-00002-of-00002.gguf",
+              "sha256": "c79ca03db75b9a8644cf7dca80c248f4957324410547a88cfb5b0c07875516da",
+              "size_bytes": 581922272
+            }
+          ],
+          "is_complete": true,
+          "is_split": true,
+          "quantization": "BF16",
+          "total_bytes": 50505137824
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ2_M.gguf",
+              "sha256": "3fe245f4436ab44c103291222e81c514e53ca382871b555df24fea11e36b3c3a",
+              "size_bytes": 10014755296
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ2_M",
+          "total_bytes": 10014755296
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ2_XXS.gguf",
+              "sha256": "52f98e6fc6df62438dff8f57ac049f60b4c36acf93786b6aeeedc129acc02343",
+              "size_bytes": 9922480608
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ2_XXS",
+          "total_bytes": 9922480608
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+              "sha256": "878be93f9c238ea853b3fd1eb602637ce3cf1cddea56dc345d9a7bf2d6093e29",
+              "size_bytes": 11289671136
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_S",
+          "total_bytes": 11289671136
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf",
+              "sha256": "3b7aec683e176e1d957d007e0fb590611d82aec4db358d99b7f9714b6bc7bfc2",
+              "size_bytes": 11416548832
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_XXS",
+          "total_bytes": 11416548832
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+              "sha256": "eeb867f279ea5a3d52a0dc15fe8ada677b3328a328530957f3f9a5da93cb10b8",
+              "size_bytes": 13613037280
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ4_NL",
+          "total_bytes": 13613037280
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+              "sha256": "babd1e389d386352f71600765d37390f7dc993fbfad6725caccf996ffe34aecf",
+              "size_bytes": 13597177568
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ4_XS",
+          "total_bytes": 13597177568
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+              "sha256": "2a1d26dfe6ea00a467940a5728316af6edb366bbdba950d65b85d232392fb658",
+              "size_bytes": 10546934240
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q2_K_XL",
+          "total_bytes": 10546934240
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+              "sha256": "811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052",
+              "size_bytes": 12728497888
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_M",
+          "total_bytes": 12728497888
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf",
+              "sha256": "90a918830420e6a36e01c0d219e563f1d0ca7f223dffd90ad4e02ef4f3253fde",
+              "size_bytes": 12907280096
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_XL",
+          "total_bytes": 12907280096
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+              "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+              "size_bytes": 16947541728
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_M",
+          "total_bytes": 16947541728
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+              "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+              "size_bytes": 16487610080
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_S",
+          "total_bytes": 16487610080
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+              "sha256": "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c",
+              "size_bytes": 17010980576
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_XL",
+          "total_bytes": 17010980576
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+              "sha256": "769d386a69d43782321c1bad04d41d29a2e84b2c06e6a277cd99fd6265ec0e80",
+              "size_bytes": 21150365408
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_M",
+          "total_bytes": 21150365408
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q5_K_S.gguf",
+              "sha256": "ce87883f935900407ce0cb4b1fc4d423b6af8c2970392387cc4bc0ae8e572825",
+              "size_bytes": 18850707168
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_S",
+          "total_bytes": 18850707168
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q5_K_XL.gguf",
+              "sha256": "d7553b64566bcb0b8b7d712e12e80213f3f02e756ab17099628925ce2e39e597",
+              "size_bytes": 21217769184
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_XL",
+          "total_bytes": 21217769184
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q6_K.gguf",
+              "sha256": "76bf3eee49cca5b076b34a4b575ecd505dabc470512b46f1207b4f9da08385f0",
+              "size_bytes": 23172478688
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K",
+          "total_bytes": 23172478688
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q6_K_XL.gguf",
+              "sha256": "b01ee10a1423c17f9c4384f1fc569726b8782c5403557ff138ceb9468ca49d6b",
+              "size_bytes": 23295391456
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K_XL",
+          "total_bytes": 23295391456
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-Q8_0.gguf",
+              "sha256": "5f7cbd0f4564e84342fc34321a09acb54b1a3da9215124e5bf444baa6dda152c",
+              "size_bytes": 26859861728
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_0",
+          "total_bytes": 26859861728
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf",
+              "sha256": "d4bf9791d727d7b88aeea89aba309c68086a4d51cf337047c4e51dde7e243058",
+              "size_bytes": 27636232928
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_K_XL",
+          "total_bytes": 27636232928
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "gemma-4-26B-A4B-it-MXFP4_MOE.gguf",
+              "sha256": "a8908250f2a72a5824382d488158f12b65effa24e6c6b1244e5b4818ac0a1459",
+              "size_bytes": 16551048928
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "unknown",
+          "total_bytes": 16551048928
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 4448
+      },
+      {
+        "lfs": true,
+        "path": "BF16/gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+        "sha256": "56fb42adfb78ab308cd81675bc0f6ce4d4f3d9cccfbff4e9b053713eed976374",
+        "size_bytes": 49923215552
+      },
+      {
+        "lfs": true,
+        "path": "BF16/gemma-4-26B-A4B-it-BF16-00002-of-00002.gguf",
+        "sha256": "c79ca03db75b9a8644cf7dca80c248f4957324410547a88cfb5b0c07875516da",
+        "size_bytes": 581922272
+      },
+      {
+        "lfs": false,
+        "path": "MTP/README.md",
+        "sha256": null,
+        "size_bytes": 2175
+      },
+      {
+        "lfs": true,
+        "path": "MTP/mtp-gemma-4-26B-A4B-it-BF16.gguf",
+        "sha256": "01cdef467d12d51474b821542eb113cd8ac6ac3649b2a9f5f0a6f3a2eacd59a0",
+        "size_bytes": 855228576
+      },
+      {
+        "lfs": true,
+        "path": "MTP/mtp-gemma-4-26B-A4B-it-F16.gguf",
+        "sha256": "36bf2f6710cf06ff1a5d026cca49ba88bd3451d8588a484ca5a79c5e30aa45f2",
+        "size_bytes": 855228576
+      },
+      {
+        "lfs": true,
+        "path": "MTP/mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+        "sha256": "6326fb9f5e487aa8dcdd313a091e3c67724cb2a666ec3b7d2895b5b26d93ed1b",
+        "size_bytes": 461766816
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 28516
+      },
+      {
+        "lfs": false,
+        "path": "config.json",
+        "sha256": null,
+        "size_bytes": 3861
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-MXFP4_MOE.gguf",
+        "sha256": "a8908250f2a72a5824382d488158f12b65effa24e6c6b1244e5b4818ac0a1459",
+        "size_bytes": 16551048928
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-Q8_0.gguf",
+        "sha256": "5f7cbd0f4564e84342fc34321a09acb54b1a3da9215124e5bf444baa6dda152c",
+        "size_bytes": 26859861728
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ2_M.gguf",
+        "sha256": "3fe245f4436ab44c103291222e81c514e53ca382871b555df24fea11e36b3c3a",
+        "size_bytes": 10014755296
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ2_XXS.gguf",
+        "sha256": "52f98e6fc6df62438dff8f57ac049f60b4c36acf93786b6aeeedc129acc02343",
+        "size_bytes": 9922480608
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+        "sha256": "878be93f9c238ea853b3fd1eb602637ce3cf1cddea56dc345d9a7bf2d6093e29",
+        "size_bytes": 11289671136
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf",
+        "sha256": "3b7aec683e176e1d957d007e0fb590611d82aec4db358d99b7f9714b6bc7bfc2",
+        "size_bytes": 11416548832
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+        "sha256": "eeb867f279ea5a3d52a0dc15fe8ada677b3328a328530957f3f9a5da93cb10b8",
+        "size_bytes": 13613037280
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+        "sha256": "babd1e389d386352f71600765d37390f7dc993fbfad6725caccf996ffe34aecf",
+        "size_bytes": 13597177568
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+        "sha256": "2a1d26dfe6ea00a467940a5728316af6edb366bbdba950d65b85d232392fb658",
+        "size_bytes": 10546934240
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+        "sha256": "811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052",
+        "size_bytes": 12728497888
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf",
+        "sha256": "90a918830420e6a36e01c0d219e563f1d0ca7f223dffd90ad4e02ef4f3253fde",
+        "size_bytes": 12907280096
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+        "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f",
+        "size_bytes": 16947541728
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+        "sha256": "675de4b188a3072c9da8260fe2eddfdb7d03b16f615b6619021989d929a51b2b",
+        "size_bytes": 16487610080
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+        "sha256": "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c",
+        "size_bytes": 17010980576
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+        "sha256": "769d386a69d43782321c1bad04d41d29a2e84b2c06e6a277cd99fd6265ec0e80",
+        "size_bytes": 21150365408
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q5_K_S.gguf",
+        "sha256": "ce87883f935900407ce0cb4b1fc4d423b6af8c2970392387cc4bc0ae8e572825",
+        "size_bytes": 18850707168
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q5_K_XL.gguf",
+        "sha256": "d7553b64566bcb0b8b7d712e12e80213f3f02e756ab17099628925ce2e39e597",
+        "size_bytes": 21217769184
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q6_K.gguf",
+        "sha256": "76bf3eee49cca5b076b34a4b575ecd505dabc470512b46f1207b4f9da08385f0",
+        "size_bytes": 23172478688
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q6_K_XL.gguf",
+        "sha256": "b01ee10a1423c17f9c4384f1fc569726b8782c5403557ff138ceb9468ca49d6b",
+        "size_bytes": 23295391456
+      },
+      {
+        "lfs": true,
+        "path": "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf",
+        "sha256": "d4bf9791d727d7b88aeea89aba309c68086a4d51cf337047c4e51dde7e243058",
+        "size_bytes": 27636232928
+      },
+      {
+        "lfs": true,
+        "path": "imatrix_unsloth.gguf_file",
+        "sha256": "8065033ecc77d819b6bca2fe1ae5e0b0e63b2ab2cb1221663a7d7265ee7f28e9",
+        "size_bytes": 56941536
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-BF16.gguf",
+        "sha256": "41926ed5f1403cf5add23b0684992805ea6f97253096132e769e65646b8cef9d",
+        "size_bytes": 1194828256
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-F16.gguf",
+        "sha256": "418a6d8723067cd712235facbbc5cba6c8fbbd413fc1292d2aace5a027d5a42f",
+        "size_bytes": 1193058784
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-F32.gguf",
+        "sha256": "ec31640a1f68fd7883e3ef7ef1afdc98d8b42867ff49ea16649a000447bcf163",
+        "size_bytes": 2291200480
+      },
+      {
+        "lfs": true,
+        "path": "mtp-gemma-4-26B-A4B-it.gguf",
+        "sha256": "6326fb9f5e487aa8dcdd313a091e3c67724cb2a666ec3b7d2895b5b26d93ed1b",
+        "size_bytes": 461766816
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "config.json",
+      "BF16/gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+      "BF16/gemma-4-26B-A4B-it-BF16-00002-of-00002.gguf",
+      "MTP/mtp-gemma-4-26B-A4B-it-BF16.gguf",
+      "MTP/mtp-gemma-4-26B-A4B-it-F16.gguf",
+      "MTP/mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+      "gemma-4-26B-A4B-it-MXFP4_MOE.gguf",
+      "gemma-4-26B-A4B-it-Q8_0.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ2_M.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ2_XXS.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+      "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+      "gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+      "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+      "gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf",
+      "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "gemma-4-26B-A4B-it-UD-Q4_K_S.gguf",
+      "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+      "gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+      "gemma-4-26B-A4B-it-UD-Q5_K_S.gguf",
+      "gemma-4-26B-A4B-it-UD-Q5_K_XL.gguf",
+      "gemma-4-26B-A4B-it-UD-Q6_K.gguf",
+      "gemma-4-26B-A4B-it-UD-Q6_K_XL.gguf",
+      "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf",
+      "mmproj-BF16.gguf",
+      "mmproj-F16.gguf",
+      "mmproj-F32.gguf",
+      "mtp-gemma-4-26B-A4B-it.gguf"
+    ],
+    "repo": {
+      "author": "unsloth",
+      "downloads": 6048109,
+      "gated": false,
+      "last_modified": "2026-07-17T13:00:49Z",
+      "library_name": null,
+      "license": "apache-2.0",
+      "likes": 1406,
+      "pipeline_tag": "image-text-to-text",
+      "private": false,
+      "repo_id": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "tags": [
+        "gguf",
+        "gemma4",
+        "unsloth",
+        "gemma",
+        "google",
+        "image-text-to-text",
+        "base_model:google/gemma-4-26B-A4B-it",
+        "base_model:quantized:google/gemma-4-26B-A4B-it",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us",
+        "imatrix",
+        "conversational"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 393091567480,
+    "warnings": [
+      "Repository contains 21 GGUF artifact representations (BF16, IQ2_M, IQ2_XXS, IQ3_S, IQ3_XXS, IQ4_NL, IQ4_XS, Q2_K_XL, Q3_K_M, Q3_K_XL, Q4_K_M, Q4_K_S, Q4_K_XL, Q5_K_M, Q5_K_S, Q5_K_XL, Q6_K, Q6_K_XL, Q8_0, Q8_K_XL, unknown); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "unsloth/gemma-4-26B-A4B-it-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:34.877368+00:00",
+  "repo_id": "unsloth/gemma-4-26B-A4B-it-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

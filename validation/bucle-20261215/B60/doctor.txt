@@ -1,0 +1,38 @@
+﻿uv : Using CPython 3.14.9
+At C:\Users\sarudpol\bucle-b60.ps1:54 char:1
++ uv run jaull doctor 2>&1 | Out-File -Encoding utf8 (Join-Path $out "d ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using CPython 3.14.9:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Creating virtual environment at: .venv
+   Building jaull @ file:///C:/Users/sarudpol/jaull-bucle
+      Built jaull @ file:///C:/Users/sarudpol/jaull-bucle
+Installed 65 packages in 6.63s
+                                                         Doctor                                                         
+┌─────────────────────────────┬────────┬───────────────────────────────────────────────────────────────────────────────┐
+│ Check                       │ Status │ Detail                                                                        │
+├─────────────────────────────┼────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ Python version              │ OK     │ 3.14.9                                                                        │
+│ Internet reachable          │ OK     │ ok                                                                            │
+│ Hugging Face API reachable  │ OK     │ huggingface.co:443                                                            │
+│ NVML library                │ OK     │ installed                                                                     │
+│ NVIDIA GPU                  │ WARN   │ not detected                                                                  │
+│ Accelerators                │ OK     │ AMD Radeon(TM) Graphics (integrated; cuda: unavailable, vulkan: available,    │
+│                             │        │ hip: unknown) | Intel(R) Arc(TM) Pro B60 Graphics (dedicated; cuda:           │
+│                             │        │ unavailable, vulkan: available, hip: unavailable)                             │
+│ Preferred backend           │ OK     │ vulkan · Intel(R) Arc(TM) Pro B60 Graphics                                    │
+│ llama.cpp runtime           │ OK     │ source=managed; version: 0.7.0-dev (build 11889, commit d854d98ba); devices:  │
+│                             │        │ vulkan                                                                        │
+│ Execution ready             │ OK     │ yes · selected_backend_exposed                                                │
+│ Transformers runtime        │ OK     │ source=current_environment;                                                   │
+│                             │        │ python=C:\Users\sarudpol\jaull-bucle\.venv\Scripts\python.exe;                │
+│                             │        │ torch=2.13.0+cpu; transformers=5.15.0                                         │
+│ CPU fallback                │ OK     │ available                                                                     │
+│ Cache writable              │ OK     │ C:\Users\sarudpol\.cache\huggingface                                          │
+│ Dependency: typer           │ OK     │ 0.27.0                                                                        │
+│ Dependency: rich            │ OK     │ unknown                                                                       │
+│ Dependency: pydantic        │ OK     │ 2.13.4                                                                        │
+│ Dependency: huggingface_hub │ OK     │ 1.26.0                                                                        │
+│ Dependency: psutil          │ OK     │ 7.2.2                                                                         │
+└─────────────────────────────┴────────┴───────────────────────────────────────────────────────────────────────────────┘

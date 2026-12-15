@@ -1,0 +1,590 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-f32.gguf",
+              "sha256": "d6455a43be1f09218bddaf143cb05d5b8b4c2fe73289004238ab81a29a554ed3",
+              "size_bytes": 32128885888
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "F32",
+          "total_bytes": 32128885888
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-IQ2_M.gguf",
+              "sha256": "849856e1e7eff8ea7425a2a4cee50f3d547165194f50ea3112c9fc07cb08daad",
+              "size_bytes": 2948285856
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ2_M",
+          "total_bytes": 2948285856
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-IQ3_M.gguf",
+              "sha256": "e15a3e54436cb7de4b201c084ae59755627908341faa15bfc1f2259b8ae63e96",
+              "size_bytes": 3784828320
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_M",
+          "total_bytes": 3784828320
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-IQ3_XS.gguf",
+              "sha256": "c57b55244c1bb8e754c7d2d07bfb37cf3c65838d56d602269c33096adb5707b1",
+              "size_bytes": 3518752160
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ3_XS",
+          "total_bytes": 3518752160
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-IQ4_NL.gguf",
+              "sha256": "45040d3661c30312547cdea52549b25847cea77305a3fc911699ff676c006486",
+              "size_bytes": 4677993888
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ4_NL",
+          "total_bytes": 4677993888
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-IQ4_XS.gguf",
+              "sha256": "ca364e65589a519b537a2b4eff6b4f5f9c2c0ea0b62d6070c73c366087ba00a3",
+              "size_bytes": 4447667616
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "IQ4_XS",
+          "total_bytes": 4447667616
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q2_K.gguf",
+              "sha256": "3f7f9265554ac91f1fb31c1b63b9cada4362533dfaa3f6e8dfc33c48d36909ce",
+              "size_bytes": 3179136416
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q2_K",
+          "total_bytes": 3179136416
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q2_K_L.gguf",
+              "sha256": "e793fcb27ff29334877bb9a51491f5fd9d32013394c181f1714a0702e5cc7822",
+              "size_bytes": 3692160416
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q2_K_L",
+          "total_bytes": 3692160416
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf",
+              "sha256": "81ec07b5cee309925d9720dddc8376be14df5b82bbec2ff359f2adc017fa0efc",
+              "size_bytes": 4321961376
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_L",
+          "total_bytes": 4321961376
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf",
+              "sha256": "6be122b5c8f2a33974953e58e0ffd2be505661acc6f4caf733e4bca130e89fea",
+              "size_bytes": 4018922912
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_M",
+          "total_bytes": 4018922912
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_S.gguf",
+              "sha256": "756c317e12ce5a57ab095df69b1ae8dd2f51d5f8660ba500999912d0638689c6",
+              "size_bytes": 3664504224
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_S",
+          "total_bytes": 3664504224
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_XL.gguf",
+              "sha256": "5d4752a684325bbc9dfb18713fd78bafad30d74798d6e422775d9d292472f32e",
+              "size_bytes": 4781630880
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q3_K_XL",
+          "total_bytes": 4781630880
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_4_4.gguf",
+              "sha256": "89f6957664441a4dd927e8f72fc4accb5008fd310f4af35f8f4e9d25de3e307d",
+              "size_bytes": 4661216672
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_0_4_4",
+          "total_bytes": 4661216672
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_4_8.gguf",
+              "sha256": "b9384fb0c903c9a4e2533133a5ba9b3cf7ca8894d2496a1746978443c6eefa47",
+              "size_bytes": 4661216672
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_0_4_8",
+          "total_bytes": 4661216672
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_8_8.gguf",
+              "sha256": "0efffa698e2c92958e4a4351519ab9b83609666a0fba819336158cdc9cf9cd5b",
+              "size_bytes": 4661216672
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_0_8_8",
+          "total_bytes": 4661216672
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_L.gguf",
+              "sha256": "51f7096352114e61ebf9673edb1ad5c040b2945d9d23e0463c84dfbd174cc285",
+              "size_bytes": 5310637472
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_L",
+          "total_bytes": 5310637472
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+              "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+              "size_bytes": 4920739232
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_M",
+          "total_bytes": 4920739232
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf",
+              "sha256": "7b04439ae150b98bb52c219bcbbd6838d0e8d796d5295560d7d9c1f3fa836578",
+              "size_bytes": 4692673952
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_S",
+          "total_bytes": 4692673952
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_L.gguf",
+              "sha256": "a46abe91db41bba3b76ce3e3b4e7dffe5a414ae229d51c6be15b12cac70665ac",
+              "size_bytes": 6057223584
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_L",
+          "total_bytes": 6057223584
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+              "sha256": "14e10feba0c82a55da198dcd69d137206ad22d116a809926d27fa5f2398c69c7",
+              "size_bytes": 5732992416
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_M",
+          "total_bytes": 5732992416
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf",
+              "sha256": "99deaedac85547c2560a415eedd3019fa5a17b43b809ae526788852061d05614",
+              "size_bytes": 5599298976
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q5_K_S",
+          "total_bytes": 5599298976
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf",
+              "sha256": "33981adf6bae52c503fb5c24f72539010632f7ed290a56c1315a8cd50adca587",
+              "size_bytes": 6596011424
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K",
+          "total_bytes": 6596011424
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q6_K_L.gguf",
+              "sha256": "9bf5598b3cc6c5804c520aa6349266d2e2c9a22402e157bd9b187dc34806dad6",
+              "size_bytes": 6850471328
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q6_K_L",
+          "total_bytes": 6850471328
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+              "sha256": "9da71c45c90a821809821244d4971e5e5dfad7eb091f0b8ff0546392393b6283",
+              "size_bytes": 8540775840
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_0",
+          "total_bytes": 8540775840
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 3459
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-IQ2_M.gguf",
+        "sha256": "849856e1e7eff8ea7425a2a4cee50f3d547165194f50ea3112c9fc07cb08daad",
+        "size_bytes": 2948285856
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-IQ3_M.gguf",
+        "sha256": "e15a3e54436cb7de4b201c084ae59755627908341faa15bfc1f2259b8ae63e96",
+        "size_bytes": 3784828320
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-IQ3_XS.gguf",
+        "sha256": "c57b55244c1bb8e754c7d2d07bfb37cf3c65838d56d602269c33096adb5707b1",
+        "size_bytes": 3518752160
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-IQ4_NL.gguf",
+        "sha256": "45040d3661c30312547cdea52549b25847cea77305a3fc911699ff676c006486",
+        "size_bytes": 4677993888
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-IQ4_XS.gguf",
+        "sha256": "ca364e65589a519b537a2b4eff6b4f5f9c2c0ea0b62d6070c73c366087ba00a3",
+        "size_bytes": 4447667616
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q2_K.gguf",
+        "sha256": "3f7f9265554ac91f1fb31c1b63b9cada4362533dfaa3f6e8dfc33c48d36909ce",
+        "size_bytes": 3179136416
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q2_K_L.gguf",
+        "sha256": "e793fcb27ff29334877bb9a51491f5fd9d32013394c181f1714a0702e5cc7822",
+        "size_bytes": 3692160416
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf",
+        "sha256": "81ec07b5cee309925d9720dddc8376be14df5b82bbec2ff359f2adc017fa0efc",
+        "size_bytes": 4321961376
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf",
+        "sha256": "6be122b5c8f2a33974953e58e0ffd2be505661acc6f4caf733e4bca130e89fea",
+        "size_bytes": 4018922912
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_S.gguf",
+        "sha256": "756c317e12ce5a57ab095df69b1ae8dd2f51d5f8660ba500999912d0638689c6",
+        "size_bytes": 3664504224
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q3_K_XL.gguf",
+        "sha256": "5d4752a684325bbc9dfb18713fd78bafad30d74798d6e422775d9d292472f32e",
+        "size_bytes": 4781630880
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_4_4.gguf",
+        "sha256": "89f6957664441a4dd927e8f72fc4accb5008fd310f4af35f8f4e9d25de3e307d",
+        "size_bytes": 4661216672
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_4_8.gguf",
+        "sha256": "b9384fb0c903c9a4e2533133a5ba9b3cf7ca8894d2496a1746978443c6eefa47",
+        "size_bytes": 4661216672
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_0_8_8.gguf",
+        "sha256": "0efffa698e2c92958e4a4351519ab9b83609666a0fba819336158cdc9cf9cd5b",
+        "size_bytes": 4661216672
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_L.gguf",
+        "sha256": "51f7096352114e61ebf9673edb1ad5c040b2945d9d23e0463c84dfbd174cc285",
+        "size_bytes": 5310637472
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+        "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+        "size_bytes": 4920739232
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf",
+        "sha256": "7b04439ae150b98bb52c219bcbbd6838d0e8d796d5295560d7d9c1f3fa836578",
+        "size_bytes": 4692673952
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_L.gguf",
+        "sha256": "a46abe91db41bba3b76ce3e3b4e7dffe5a414ae229d51c6be15b12cac70665ac",
+        "size_bytes": 6057223584
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+        "sha256": "14e10feba0c82a55da198dcd69d137206ad22d116a809926d27fa5f2398c69c7",
+        "size_bytes": 5732992416
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf",
+        "sha256": "99deaedac85547c2560a415eedd3019fa5a17b43b809ae526788852061d05614",
+        "size_bytes": 5599298976
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf",
+        "sha256": "33981adf6bae52c503fb5c24f72539010632f7ed290a56c1315a8cd50adca587",
+        "size_bytes": 6596011424
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q6_K_L.gguf",
+        "sha256": "9bf5598b3cc6c5804c520aa6349266d2e2c9a22402e157bd9b187dc34806dad6",
+        "size_bytes": 6850471328
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+        "sha256": "9da71c45c90a821809821244d4971e5e5dfad7eb091f0b8ff0546392393b6283",
+        "size_bytes": 8540775840
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct-f32.gguf",
+        "sha256": "d6455a43be1f09218bddaf143cb05d5b8b4c2fe73289004238ab81a29a554ed3",
+        "size_bytes": 32128885888
+      },
+      {
+        "lfs": true,
+        "path": "Meta-Llama-3.1-8B-Instruct.imatrix",
+        "sha256": "c1168e188d31be78999ac20e941dcb75f348bd90985860a09696d024a1f8ad4c",
+        "size_bytes": 4988170
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 27669
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "Meta-Llama-3.1-8B-Instruct-IQ2_M.gguf",
+      "Meta-Llama-3.1-8B-Instruct-IQ3_M.gguf",
+      "Meta-Llama-3.1-8B-Instruct-IQ3_XS.gguf",
+      "Meta-Llama-3.1-8B-Instruct-IQ4_NL.gguf",
+      "Meta-Llama-3.1-8B-Instruct-IQ4_XS.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q2_K.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q2_K_L.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q3_K_S.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q3_K_XL.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_0_4_4.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_0_4_8.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_0_8_8.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_K_L.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q5_K_L.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q6_K_L.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+      "Meta-Llama-3.1-8B-Instruct-f32.gguf"
+    ],
+    "repo": {
+      "author": "bartowski",
+      "downloads": 463859,
+      "gated": false,
+      "last_modified": "2024-12-01T04:12:27Z",
+      "library_name": null,
+      "license": "llama3.1",
+      "likes": 444,
+      "pipeline_tag": "text-generation",
+      "private": false,
+      "repo_id": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "tags": [
+        "gguf",
+        "facebook",
+        "meta",
+        "pytorch",
+        "llama",
+        "llama-3",
+        "text-generation",
+        "en",
+        "de",
+        "fr",
+        "it",
+        "pt",
+        "hi",
+        "es",
+        "th",
+        "base_model:meta-llama/Llama-3.1-8B-Instruct",
+        "base_model:quantized:meta-llama/Llama-3.1-8B-Instruct",
+        "license:llama3.1",
+        "endpoints_compatible",
+        "region:us",
+        "conversational"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 143454223490,
+    "warnings": [
+      "Repository contains 24 GGUF artifact representations (F32, IQ2_M, IQ3_M, IQ3_XS, IQ4_NL, IQ4_XS, Q2_K, Q2_K_L, Q3_K_L, Q3_K_M, Q3_K_S, Q3_K_XL, Q4_0_4_4, Q4_0_4_8, Q4_0_8_8, Q4_K_L, Q4_K_M, Q4_K_S, Q5_K_L, Q5_K_M, Q5_K_S, Q6_K, Q6_K_L, Q8_0); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:36.818948+00:00",
+  "repo_id": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

@@ -1,0 +1,63 @@
+{
+  "cache_key": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF\u0000Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf\u00005599298976\u0000last_modified\u00002024-12-01T04:12:27+00:00",
+  "cache_key_kind": "last_modified",
+  "cached_at": "2026-12-15T09:26:46.621600+00:00",
+  "filename": "Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf",
+  "header": {
+    "architecture": "llama",
+    "block_count": 32,
+    "context_length": 131072,
+    "embedding_length": 4096,
+    "file_type": 16,
+    "head_count": 32,
+    "head_count_kv": 8,
+    "is_complete": false,
+    "name": "Meta Llama 3.1 8B Instruct",
+    "quantization_version": null,
+    "raw_kv": {
+      "general.architecture": "llama",
+      "general.basename": "Meta-Llama-3.1",
+      "general.file_type": 16,
+      "general.finetune": "Instruct",
+      "general.languages": [
+        "en",
+        "de",
+        "fr",
+        "it",
+        "pt",
+        "hi",
+        "es",
+        "th"
+      ],
+      "general.license": "llama3.1",
+      "general.name": "Meta Llama 3.1 8B Instruct",
+      "general.size_label": "8B",
+      "general.tags": [
+        "facebook",
+        "meta",
+        "pytorch",
+        "llama",
+        "llama-3",
+        "text-generation"
+      ],
+      "general.type": "model",
+      "llama.attention.head_count": 32,
+      "llama.attention.head_count_kv": 8,
+      "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+      "llama.block_count": 32,
+      "llama.context_length": 131072,
+      "llama.embedding_length": 4096,
+      "llama.feed_forward_length": 14336,
+      "llama.rope.dimension_count": 128,
+      "llama.rope.freq_base": 500000.0,
+      "llama.vocab_size": 128256
+    },
+    "rope_dim": 128,
+    "size_label": "8B",
+    "source_repository": null
+  },
+  "repo_id": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "revision_hint": "2024-12-01T04:12:27+00:00",
+  "schema_version": 3,
+  "size_bytes": 5599298976
+}

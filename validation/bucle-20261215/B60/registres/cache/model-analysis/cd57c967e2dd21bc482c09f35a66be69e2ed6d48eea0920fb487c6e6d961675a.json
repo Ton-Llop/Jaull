@@ -1,0 +1,149 @@
+{
+  "analysis": {
+    "classification": {
+      "detected_types": [
+        "gguf"
+      ],
+      "formats": [
+        "gguf"
+      ],
+      "gguf_variants": [
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Qwen3VL-8B-Instruct-F16.gguf",
+              "sha256": "2715c1a097f1943fb88ad59c7c0e9288a7a50c84d60cf18c6227bd9a40520972",
+              "size_bytes": 16388044896
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "F16",
+          "total_bytes": 16388044896
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+              "sha256": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2",
+              "size_bytes": 5027784800
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q4_K_M",
+          "total_bytes": 5027784800
+        },
+        {
+          "files": [
+            {
+              "lfs": true,
+              "path": "Qwen3VL-8B-Instruct-Q8_0.gguf",
+              "sha256": "0d264b3941185d00a74f75c4245521dae088ff1efc90ab8d1754e83f5844adb0",
+              "size_bytes": 8709519456
+            }
+          ],
+          "is_complete": true,
+          "is_split": false,
+          "quantization": "Q8_0",
+          "total_bytes": 8709519456
+        }
+      ],
+      "primary_type": "gguf"
+    },
+    "config": null,
+    "declared_size_label": null,
+    "files": [
+      {
+        "lfs": false,
+        "path": ".gitattributes",
+        "sha256": null,
+        "size_bytes": 1863
+      },
+      {
+        "lfs": true,
+        "path": "Qwen3VL-8B-Instruct-F16.gguf",
+        "sha256": "2715c1a097f1943fb88ad59c7c0e9288a7a50c84d60cf18c6227bd9a40520972",
+        "size_bytes": 16388044896
+      },
+      {
+        "lfs": true,
+        "path": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+        "sha256": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2",
+        "size_bytes": 5027784800
+      },
+      {
+        "lfs": true,
+        "path": "Qwen3VL-8B-Instruct-Q8_0.gguf",
+        "sha256": "0d264b3941185d00a74f75c4245521dae088ff1efc90ab8d1754e83f5844adb0",
+        "size_bytes": 8709519456
+      },
+      {
+        "lfs": false,
+        "path": "README.md",
+        "sha256": null,
+        "size_bytes": 7851
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+        "sha256": "ca524100ebf825c9a870db1c580d03879e0da0ab2541697e2458e64891cf9d38",
+        "size_bytes": 1159029824
+      },
+      {
+        "lfs": true,
+        "path": "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf",
+        "sha256": "c6ba85508d82f42590e6eb77d5340369ab6fecf107a7561d809523d8aa5f3bfd",
+        "size_bytes": 752289728
+      }
+    ],
+    "relevant_files": [
+      "README.md",
+      "Qwen3VL-8B-Instruct-F16.gguf",
+      "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "Qwen3VL-8B-Instruct-Q8_0.gguf",
+      "mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+      "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf"
+    ],
+    "repo": {
+      "author": "Qwen",
+      "downloads": 3060064,
+      "gated": false,
+      "last_modified": "2025-11-01T03:21:00Z",
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "likes": 236,
+      "pipeline_tag": "image-text-to-text",
+      "private": false,
+      "repo_id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+      "tags": [
+        "transformers",
+        "gguf",
+        "image-text-to-text",
+        "arxiv:2505.09388",
+        "arxiv:2502.13923",
+        "arxiv:2409.12191",
+        "arxiv:2308.12966",
+        "base_model:Qwen/Qwen3-VL-8B-Instruct",
+        "base_model:quantized:Qwen/Qwen3-VL-8B-Instruct",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us",
+        "conversational"
+      ]
+    },
+    "safetensors_summary": null,
+    "total_size_bytes": 32036678418,
+    "warnings": [
+      "Repository contains 3 GGUF artifact representations (F16, Q4_K_M, Q8_0); only one is loaded at a time."
+    ]
+  },
+  "cache_key": "Qwen/Qwen3-VL-8B-Instruct-GGUF\u0000ttl\u0000unknown",
+  "cache_key_kind": "ttl",
+  "cached_at": "2026-12-15T09:26:36.526519+00:00",
+  "repo_id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+  "revision_hint": "unknown",
+  "schema_version": 8
+}

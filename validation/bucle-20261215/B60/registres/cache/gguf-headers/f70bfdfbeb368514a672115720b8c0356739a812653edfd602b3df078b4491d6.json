@@ -1,0 +1,52 @@
+{
+  "cache_key": "Qwen/Qwen3-VL-8B-Instruct-GGUF\u0000Qwen3VL-8B-Instruct-F16.gguf\u000016388044896\u0000last_modified\u00002025-11-01T03:21:00+00:00",
+  "cache_key_kind": "last_modified",
+  "cached_at": "2026-12-15T09:26:42.401944+00:00",
+  "filename": "Qwen3VL-8B-Instruct-F16.gguf",
+  "header": {
+    "architecture": "qwen3vl",
+    "block_count": 36,
+    "context_length": 262144,
+    "embedding_length": 4096,
+    "file_type": 1,
+    "head_count": 32,
+    "head_count_kv": 8,
+    "is_complete": false,
+    "name": "Qwen3Vl 8b Instruct",
+    "quantization_version": 2,
+    "raw_kv": {
+      "general.architecture": "qwen3vl",
+      "general.basename": "qwen3vl",
+      "general.file_type": 1,
+      "general.finetune": "instruct",
+      "general.name": "Qwen3Vl 8b Instruct",
+      "general.quantization_version": 2,
+      "general.size_label": "8B",
+      "general.type": "model",
+      "qwen3vl.attention.head_count": 32,
+      "qwen3vl.attention.head_count_kv": 8,
+      "qwen3vl.attention.key_length": 128,
+      "qwen3vl.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+      "qwen3vl.attention.value_length": 128,
+      "qwen3vl.block_count": 36,
+      "qwen3vl.context_length": 262144,
+      "qwen3vl.embedding_length": 4096,
+      "qwen3vl.feed_forward_length": 12288,
+      "qwen3vl.n_deepstack_layers": 3,
+      "qwen3vl.rope.dimension_sections": [
+        24,
+        20,
+        20,
+        0
+      ],
+      "qwen3vl.rope.freq_base": 5000000.0
+    },
+    "rope_dim": null,
+    "size_label": "8B",
+    "source_repository": null
+  },
+  "repo_id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+  "revision_hint": "2025-11-01T03:21:00+00:00",
+  "schema_version": 3,
+  "size_bytes": 16388044896
+}
