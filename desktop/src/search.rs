@@ -159,7 +159,12 @@ fn progress_steps(event: &Value) -> Vec<Step> {
 
 fn show_report(window: &AppWindow, report: &Value, ram_total: f32) {
     let cards = recommendation_cards(report, ram_total);
-    if cards.is_empty() {
+    let hidden = report["recommendations"].as_array().map_or(0, Vec::len) - cards.len();
+    if cards.is_empty() && hidden > 0 {
+        window.set_search_status(
+            "Every model Jaull found for these needs runs with Transformers (PyTorch), which this app does not include. The terminal version of Jaull shows them.".into(),
+        );
+    } else if cards.is_empty() {
         let why: Vec<String> = report["no_results_reason"].as_array().into_iter().flatten().map(text).collect();
         let why = if why.is_empty() { "No model fits these needs.".to_string() } else { why.join(" ") };
         window.set_search_status(why.into());
@@ -245,7 +250,9 @@ fn recommendation_cards(report: &Value, ram_total: f32) -> Vec<Rec> {
         .as_array()
         .into_iter()
         .flatten()
-        .map(|rec| {
+        .filter(|rec| runnable(rec))
+        .enumerate()
+        .map(|(position, rec)| {
             let quant = rec["artifact"]["quantization"].as_str().unwrap_or("");
             let needs = gib(&rec["memory"]["memory"]["total_bytes"]);
             let context = rec["memory"]["inference_configuration"]["context_length"].as_u64();
@@ -267,7 +274,8 @@ fn recommendation_cards(report: &Value, ram_total: f32) -> Vec<Rec> {
                 quant: SharedString::from(quant),
                 // The server starts with the context this card's memory was estimated for.
                 context: SharedString::from(context.map(|c| c.to_string()).unwrap_or_default()),
-                rank: SharedString::from(rec["rank"].as_u64().map_or("?".into(), |r| r.to_string())),
+                // Numbered after the plans this app cannot run are left out.
+                rank: SharedString::from((position + 1).to_string()),
                 name: SharedString::from(text(&rec["repo_id"])),
                 fit: SharedString::from(fit_words(rec["compatibility"].as_str().unwrap_or(""))),
                 fit_key: SharedString::from(rec["compatibility"].as_str().unwrap_or("unknown")),
@@ -291,6 +299,14 @@ fn recommendation_cards(report: &Value, ram_total: f32) -> Vec<Rec> {
         .collect()
 }
 
+/// A plan this app can start, measure and serve: a GGUF file for llama.cpp. Jaull also
+/// recommends Transformers plans, which need PyTorch; the installer does not ship it, so the
+/// app leaves them out of its list instead of offering buttons that would fail.
+fn runnable(rec: &Value) -> bool {
+    rec["runtime_assessment"]["runtime"].as_str().unwrap_or("llama.cpp") == "llama.cpp"
+        && rec["artifact"]["format"].as_str().unwrap_or("gguf").eq_ignore_ascii_case("gguf")
+}
+
 /// Jaull's D135 estimate for a CPU plan, labelled as one; empty when it has none.
 fn predicted_speed(rec: &Value) -> String {
     match rec["predicted_speed"]["tokens_per_second"].as_f64() {
@@ -301,8 +317,29 @@ fn predicted_speed(rec: &Value) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{memory_pools, predicted_speed};
+    use super::{memory_pools, predicted_speed, recommendation_cards, runnable};
     use serde_json::json;
+
+    #[test]
+    fn only_gguf_plans_for_llama_cpp_can_run_here() {
+        let gguf = json!({"runtime_assessment": {"runtime": "llama.cpp"}, "artifact": {"format": "gguf"}});
+        let transformers = json!({"runtime_assessment": {"runtime": "transformers"}, "artifact": {"format": "unknown"}});
+        assert!(runnable(&gguf));
+        assert!(!runnable(&transformers));
+    }
+
+    #[test]
+    fn plans_the_app_cannot_run_are_left_out_and_the_rest_renumbered() {
+        let gguf = |repo: &str| json!({"repo_id": repo, "runtime_assessment": {"runtime": "llama.cpp"}, "artifact": {"format": "gguf"}});
+        let report = json!({"recommendations": [
+            gguf("a/one-GGUF"),
+            {"repo_id": "Qwen/Qwen2.5-7B-Instruct", "runtime_assessment": {"runtime": "transformers"}, "artifact": {"format": "unknown"}},
+            gguf("b/two-GGUF"),
+        ]});
+        let cards = recommendation_cards(&report, 16.0);
+        let shown: Vec<(String, String)> = cards.iter().map(|c| (c.rank.to_string(), c.repo.to_string())).collect();
+        assert_eq!(shown, [("1".into(), "a/one-GGUF".into()), ("2".into(), "b/two-GGUF".into())]);
+    }
 
     #[test]
     fn a_predicted_speed_is_labelled_as_an_estimate() {
