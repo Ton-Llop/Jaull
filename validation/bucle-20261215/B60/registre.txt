@@ -24,4 +24,4 @@
 10:56:08 llista despres balanced feta
 10:56:11 fitxers creats per la prova i esborrats: 138 (6 models)
 10:56:12 dades de Jaull restaurades: 277 fitxers, 0 diferents de l'inici
-10:56:20 còpia de Jaull de la prova esborrada. Resultats a C:\Users\sarudpol\jaull-bucle-resultats\bucle-20261215\B60
+10:56:20 còpia de Jaull de la prova esborrada. Resultats a C:\Users\<usuari>\jaull-bucle-resultats\bucle-20261215\B60

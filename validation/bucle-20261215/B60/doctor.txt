@@ -1,13 +1,13 @@
 ﻿uv : Using CPython 3.14.9
-At C:\Users\sarudpol\bucle-b60.ps1:54 char:1
+At C:\Users\<usuari>\bucle-b60.ps1:54 char:1
 + uv run jaull doctor 2>&1 | Out-File -Encoding utf8 (Join-Path $out "d ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (Using CPython 3.14.9:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 Creating virtual environment at: .venv
-   Building jaull @ file:///C:/Users/sarudpol/jaull-bucle
-      Built jaull @ file:///C:/Users/sarudpol/jaull-bucle
+   Building jaull @ file:///C:/Users/<usuari>/jaull-bucle
+      Built jaull @ file:///C:/Users/<usuari>/jaull-bucle
 Installed 65 packages in 6.63s
                                                          Doctor                                                         
 ┌─────────────────────────────┬────────┬───────────────────────────────────────────────────────────────────────────────┐
@@ -26,10 +26,10 @@ Installed 65 packages in 6.63s
 │                             │        │ vulkan                                                                        │
 │ Execution ready             │ OK     │ yes · selected_backend_exposed                                                │
 │ Transformers runtime        │ OK     │ source=current_environment;                                                   │
-│                             │        │ python=C:\Users\sarudpol\jaull-bucle\.venv\Scripts\python.exe;                │
+│                             │        │ python=C:\Users\<usuari>\jaull-bucle\.venv\Scripts\python.exe;                │
 │                             │        │ torch=2.13.0+cpu; transformers=5.15.0                                         │
 │ CPU fallback                │ OK     │ available                                                                     │
-│ Cache writable              │ OK     │ C:\Users\sarudpol\.cache\huggingface                                          │
+│ Cache writable              │ OK     │ C:\Users\<usuari>\.cache\huggingface                                          │
 │ Dependency: typer           │ OK     │ 0.27.0                                                                        │
 │ Dependency: rich            │ OK     │ unknown                                                                       │
 │ Dependency: pydantic        │ OK     │ 2.13.4                                                                        │
