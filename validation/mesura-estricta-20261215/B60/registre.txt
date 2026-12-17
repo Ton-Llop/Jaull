@@ -1,0 +1,19 @@
+﻿11:33:24 dades de Jaull: 278 fitxers abans de la prova
+11:33:29 benchmark unsloth/Qwen3.6-35B-A3B-GGUF IQ4_XS (1/3)
+11:34:58 benchmark unsloth/Qwen3.6-35B-A3B-GGUF IQ4_XS (2/3)
+11:36:14 benchmark unsloth/Qwen3.6-35B-A3B-GGUF IQ4_XS (3/3)
+11:37:16 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q4_K_M (1/3)
+11:38:41 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q4_K_M (2/3)
+11:39:41 benchmark unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF Q4_K_M (3/3)
+11:40:40 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q8_0 (1/3)
+11:45:33 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q8_0 (2/3)
+11:46:23 benchmark ornith-ai/Ornith-1.5-9B-GGUF Q8_0 (3/3)
+11:47:12 benchmark unsloth/Qwen3.8-27B-GGUF Q4_K_M (1/3)
+11:56:46 benchmark unsloth/Qwen3.8-27B-GGUF Q4_K_M (2/3)
+11:58:21 benchmark unsloth/Qwen3.8-27B-GGUF Q4_K_M (3/3)
+11:59:59 benchmark bartowski/Qwen2.5-32B-Instruct-GGUF Q4_K_M (1/3)
+12:11:14 benchmark bartowski/Qwen2.5-32B-Instruct-GGUF Q4_K_M (2/3)
+12:12:57 benchmark bartowski/Qwen2.5-32B-Instruct-GGUF Q4_K_M (3/3)
+12:14:57 fitxers creats per la prova i esborrats: 30 (3 models)
+12:14:57 dades de Jaull restaurades: 277 fitxers, 0 diferents de l'inici
+12:15:06 còpia de Jaull de la prova esborrada. Resultats a C:\Users\<usuari>\jaull-bucle-resultats\mesura-estricta-20261215\B60
